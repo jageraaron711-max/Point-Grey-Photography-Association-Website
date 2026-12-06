@@ -1,0 +1,258 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif: "Playfair Display", "Noto Serif SC", Georgia, Cambria, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-pg-navy: #0B1F3F;
+  --color-pg-navy-deep: #07152D;
+  --color-pg-slate: #475569;
+  --color-pg-paper: #F8FAFC;
+  --color-pg-hairline: #E2E8F0;
+  --color-pg-cyan: #00B4D8;
+  --color-pg-gold: #B89758;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: #0B1F3F;
+    background-color: #FFFFFF;
+    color-scheme: light;
+    scroll-behavior: smooth;
+  }
+
+  html.dark {
+    color: #F1F5F9;
+    background-color: #071120;
+    color-scheme: dark;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
+
+/* Subtle archival dot paper background used sparingly on Contact & Media Kit canvases */
+.bg-archival-grid {
+  background-image: radial-gradient(#CBD5E1 0.85px, transparent 0.85px);
+  background-size: 24px 24px;
+}
+
+html.dark .bg-archival-grid {
+  background-image: radial-gradient(#1E3352 0.9px, transparent 0.9px);
+}
+
+/* ============================================================================
+   RESTRAINED EDITORIAL DARK MODE (FOLLOWS SYSTEM PREFERENCE OR MANUAL TOGGLE)
+   Maps existing PGPA paper-white & navy utility tokens to a deep slate-navy
+   editorial surface system while protecting studio product trays, QR codes,
+   emblem marks, and white CTAs inside dark banners.
+   ============================================================================ */
+html.dark body {
+  background-color: #071120;
+  color: #F1F5F9;
+}
+
+html.dark .bg-white:not([data-keep-light="true"]) {
+  background-color: #0B172A;
+}
+
+html.dark .bg-white\/95:not([data-keep-light="true"]) {
+  background-color: rgba(11, 23, 42, 0.94);
+}
+
+html.dark .bg-\[\#F8FAFC\] {
+  background-color: #102038;
+}
+
+html.dark .bg-\[\#F8FAFC\]\/60 {
+  background-color: rgba(16, 32, 56, 0.65);
+}
+
+html.dark .hover\:bg-\[\#F8FAFC\]:hover {
+  background-color: #152947;
+}
+
+html.dark .hover\:bg-\[\#F8FAFC\]\/60:hover {
+  background-color: rgba(21, 41, 71, 0.72);
+}
+
+html.dark .bg-\[\#0B1F3F\] {
+  background-color: #16376B;
+}
+
+html.dark .hover\:bg-\[\#163464\]:hover {
+  background-color: #1E4687;
+}
+
+html.dark .bg-\[\#07152D\] {
+  background-color: #0D1E3B;
+}
+
+html.dark .text-\[\#0B1F3F\] {
+  color: #F1F5F9;
+}
+
+html.dark .hover\:text-\[\#0B1F3F\]:hover {
+  color: #FFFFFF;
+}
+
+html.dark .text-\[\#475569\] {
+  color: #CBD5E1;
+}
+
+html.dark .text-\[\#64748B\] {
+  color: #94A3B8;
+}
+
+html.dark .text-\[\#94A3B8\] {
+  color: #7C92B0;
+}
+
+html.dark .border-\[\#E2E8F0\] {
+  border-color: #1E3250;
+}
+
+html.dark .border-\[\#CBD5E1\] {
+  border-color: #2B4368;
+}
+
+html.dark .border-\[\#0B1F3F\] {
+  border-color: #38BDF8;
+}
+
+html.dark .border-\[\#0B1F3F\]\/20,
+html.dark .border-\[\#0B1F3F\]\/25 {
+  border-color: rgba(56, 189, 248, 0.32);
+}
+
+html.dark .hover\:border-\[\#0B1F3F\]:hover {
+  border-color: #38BDF8;
+}
+
+html.dark .divide-\[\#E2E8F0\] > :not(:last-child) {
+  border-color: #1E3250;
+}
+
+html.dark .focus\:border-\[\#0B1F3F\]:focus {
+  border-color: #38BDF8;
+}
+
+/* Status pills & alerts in dark mode */
+html.dark .bg-emerald-50 {
+  background-color: rgba(16, 185, 129, 0.14);
+}
+html.dark .border-emerald-200 {
+  border-color: rgba(52, 211, 153, 0.35);
+}
+html.dark .text-emerald-700 {
+  color: #6EE7B7;
+}
+
+html.dark .bg-amber-50 {
+  background-color: rgba(245, 158, 11, 0.14);
+}
+html.dark .border-amber-200 {
+  border-color: rgba(251, 191, 36, 0.35);
+}
+html.dark .text-amber-800,
+html.dark .text-amber-900 {
+  color: #FCD34D;
+}
+
+html.dark .text-red-700 {
+  color: #FCA5A5;
+}
+
+/* Keep white buttons inside dark editorial callout banners crisp white with deep navy ink */
+html.dark .bg-\[\#0B1F3F\] a.bg-white,
+html.dark .bg-\[\#0B1F3F\] button.bg-white,
+html.dark .bg-\[\#07152D\] a.bg-white,
+html.dark .bg-\[\#07152D\] button.bg-white {
+  background-color: #FFFFFF;
+  color: #0B1F3F;
+}
+
+html.dark .bg-\[\#0B1F3F\] a.bg-white svg,
+html.dark .bg-\[\#0B1F3F\] button.bg-white svg,
+html.dark .bg-\[\#07152D\] a.bg-white svg,
+html.dark .bg-\[\#07152D\] button.bg-white svg {
+  color: #0B1F3F;
+}
+
+/* Keep protected studio product trays, emblem crest, and WeChat QR crisp white */
+html.dark [data-keep-light="true"] {
+  background-color: #FFFFFF !important;
+  border-color: #CBD5E1;
+}
+
+/* Accessible focus ring discipline */
+:focus-visible {
+  outline: 2px solid #00B4D8;
+  outline-offset: 2px;
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Strict 1-Page US Letter Media Kit Print Stylesheet */
+@media print {
+  @page {
+    size: letter portrait;
+    margin: 0.45in;
+  }
+
+  html,
+  html.dark,
+  body,
+  html.dark body {
+    background: #FFFFFF !important;
+    color: #0B1F3F !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .media-kit-page-wrap {
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #FFFFFF !important;
+    min-height: auto !important;
+  }
+
+  .media-kit-sheet {
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

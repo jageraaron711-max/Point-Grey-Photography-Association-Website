@@ -1,0 +1,6 @@
+{
+  "name": "Point Grey Photography Association (PGPA)",
+  "description": "Youth & student-led non-profit visual media association in Vancouver, BC specializing in sports and urban still photography and documentary filmmaking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
