@@ -1062,11 +1062,11 @@ export const UI_COPY = {
     home: { en: 'Home', zh: '首页' },
     about: { en: 'About', zh: '关于协会' },
     coverage: { en: 'Coverage', zh: '报道范围' },
-    equipment: { en: 'Equipment', zh: '设备与制作' },
+    equipment: { en: 'Equipment', zh: '器材租赁' },
     archive: { en: 'Editorial Archive', zh: '影像档案' },
     activities: { en: 'Activities', zh: '协会活动' },
     academy: { en: 'Academy', zh: '摄影学院' },
-    gear: { en: 'Equipment', zh: '设备与制作' },
+    gear: { en: 'Equipment', zh: '器材租赁' },
     press: { en: 'Press & Media', zh: '媒体合作' },
     join: { en: 'Join Us', zh: '加入我们' },
     pgNews: { en: 'Visual Newsroom', zh: '视觉新闻室' },
@@ -1571,226 +1571,12 @@ export const GEAR_PAYMENT_METHODS: Array<{
 ];
 
 export const GEAR_INVENTORY: GearInventoryByCategory = {
-  body: [
-    {
-      id: 'body-a7r6',
-      code: 'BODY-01',
-      category: 'body',
-      subcategory: 'sony-body',
-      brand: 'Sony',
-      availability: 'available',
-      dailyRateCad: 40,
-      imageUrl: '/assets/aistudio/a7r6_6ad335fa.webp',
-      name: {
-        en: 'Sony A7R VI (a7r6)',
-        zh: 'Sony A7R VI (a7r6) 全画幅微单机身',
-      },
-      subtitle: {
-        en: 'High-resolution full-frame flagship for architectural, landscape & crop-ready sports coverage',
-        zh: '高像素全画幅旗舰机身，兼顾建筑风景精细画质与体育长焦裁切空间',
-      },
-      mountOrFormat: {
-        en: 'Sony E-Mount · Full-Frame',
-        zh: 'Sony 索尼 E 卡口 · 全画幅',
-      },
-      specs: [
-        { en: 'Dual card slots + weather-sealed body', zh: '双卡槽备份 + 防尘防滴机身' },
-        { en: 'Includes 2× NP-FZ100 batteries & charger', zh: '含 2 块原装电池与充电器' },
-      ],
-      notes: {
-        en: 'Bring your own high-speed SD or CFexpress Type A cards for high-burst RAW shoots.',
-        zh: '高速连拍 RAW 建议自备高速 SD 或 CFexpress Type A 存储卡。',
-      },
-    },
-    {
-      id: 'body-a7m5',
-      code: 'BODY-02',
-      category: 'body',
-      subcategory: 'sony-body',
-      brand: 'Sony',
-      availability: 'available',
-      dailyRateCad: 30,
-      imageUrl: '/assets/aistudio/a7m5_87cb962b.webp',
-      name: {
-        en: 'Sony A7 V (a7m5)',
-        zh: 'Sony A7 V (a7m5) 全画幅均衡机身',
-      },
-      subtitle: {
-        en: 'Balanced all-round full-frame hybrid body for matchday stills, urban essays & 4K video',
-        zh: '平面与 4K 视频兼顾的全能主力机身，适配赛事报道与城市专题',
-      },
-      mountOrFormat: {
-        en: 'Sony E-Mount · Full-Frame Hybrid',
-        zh: 'Sony 索尼 E 卡口 · 全画幅双修',
-      },
-      specs: [
-        { en: 'Fast subject-tracking AF & 4K 10-bit video', zh: '高速主体追焦 + 4K 10-bit 视频录制' },
-        { en: 'Includes 2× NP-FZ100 batteries & strap', zh: '含 2 块电池与快拆肩带' },
-      ],
-      notes: {
-        en: 'Versatile pairing with 24-105mm or 100-400mm for multi-venue assignments.',
-        zh: '推荐搭配 24-105mm 或 100-400mm 执行全天赛事与街拍任务。',
-      },
-    },
-    {
-      id: 'body-a6700',
-      code: 'BODY-03',
-      category: 'body',
-      subcategory: 'sony-body',
-      brand: 'Sony',
-      availability: 'available',
-      dailyRateCad: 15,
-      imageUrl: '/assets/aistudio/460123_72ee969d.webp',
-      name: {
-        en: 'Sony A6700 (a6700)',
-        zh: 'Sony A6700 (a6700) APS-C 轻量机身',
-      },
-      subtitle: {
-        en: 'Compact APS-C body with 1.5× telephoto reach & AI autofocus — ideal secondary or student kit',
-        zh: '轻便 APS-C 机身，具备 1.5 倍等效长焦增距与 AI 追焦，适合副机及入门实践',
-      },
-      mountOrFormat: {
-        en: 'Sony E-Mount · APS-C (1.5× Crop)',
-        zh: 'Sony 索尼 E 卡口 · APS-C 画幅',
-      },
-      specs: [
-        { en: '4K 60p/120p 10-bit + 5-axis IBIS', zh: '4K 10-bit 视频 + 机身五轴防抖' },
-        { en: 'Lightweight compact handling + 2 batteries', zh: '轻量化便携机身 + 双电池' },
-      ],
-      notes: {
-        en: 'Extends 200-600mm to 300-900mm equivalent reach for outdoor field sports.',
-        zh: '搭配 200-600mm 可获得等效 300-900mm 超远摄焦段。',
-      },
-    },
-  ],
-  lens: [
-    {
-      id: 'lens-200-600',
-      code: 'LENS-01',
-      category: 'lens',
-      subcategory: 'sony-zoom',
-      brand: 'Sony',
-      availability: 'available',
-      dailyRateCad: 25,
-      imageUrl: '/assets/aistudio/200-600_34b42c14.webp',
-      name: {
-        en: 'Sony FE 200-600mm F5.6-6.3 G OSS',
-        zh: 'Sony FE 200-600mm F5.6-6.3 G OSS 超长焦变焦',
-      },
-      subtitle: {
-        en: 'Internal-zoom super-telephoto built for soccer, baseball & stadium sidelines',
-        zh: '内变焦超长焦大炮，专为足球、棒球与大型露天球场边线抓拍打造',
-      },
-      mountOrFormat: {
-        en: 'Sony E-Mount · Super-Telephoto Zoom',
-        zh: 'Sony 索尼 · 超长焦变焦',
-      },
-      specs: [
-        { en: 'Internal zoom + 3-mode Optical SteadyShot', zh: '内变焦结构 + 三模式光学防抖' },
-        { en: 'Includes tripod collar, hood & padded bag', zh: '含脚架环、遮光罩与便携镜头包' },
-      ],
-      notes: {
-        en: 'Ideal for Swangard, Nat Bailey, Thunderbird Stadium & Langley Events Centre.',
-        zh: '强烈推荐用于 Swangard、Nat Bailey、UBC 雷鸟球场及兰里球场。',
-      },
-    },
-    {
-      id: 'lens-100-400',
-      code: 'LENS-02',
-      category: 'lens',
-      subcategory: 'sony-zoom',
-      brand: 'Sony',
-      availability: 'available',
-      dailyRateCad: 25,
-      imageUrl: '/assets/aistudio/images_9c41f908.jpeg',
-      name: {
-        en: 'Sony FE 100-400mm F4.5-5.6 GM OSS',
-        zh: 'Sony FE 100-400mm F4.5-5.6 GM OSS 长焦变焦',
-      },
-      subtitle: {
-        en: 'Agile G Master telephoto zoom for fast handheld sidelines & indoor/outdoor sports',
-        zh: '轻捷高锐度 G 大师长焦变焦，适合手持快速移动的赛场与室内外体育报道',
-      },
-      mountOrFormat: {
-        en: 'Sony E-Mount · G Master Telephoto Zoom',
-        zh: 'Sony 索尼 · G 大师长焦变焦',
-      },
-      specs: [
-        { en: 'Dual linear + DDSSM fast autofocus', zh: '高速精准自动对焦 + 防尘防滴' },
-        { en: 'Compact handheld balance + tripod foot', zh: '手持机动性出色，含脚架环与遮光罩' },
-      ],
-      notes: {
-        en: 'Great handheld reach for Rogers Arena, BC Place & Point Grey Soccer Turf.',
-        zh: '非常适合 Rogers Arena、BC Place 及 Point Grey 足球场灵活走位拍摄。',
-      },
-    },
-    {
-      id: 'lens-24-105',
-      code: 'LENS-03',
-      category: 'lens',
-      subcategory: 'sony-zoom',
-      brand: 'Sony',
-      availability: 'available',
-      dailyRateCad: 25,
-      imageUrl: '/assets/aistudio/78666_original_local_1200x1050_v3_converted_d2961776.webp',
-      name: {
-        en: 'Sony FE 24-105mm F4 G OSS',
-        zh: 'Sony FE 24-105mm F4 G OSS 标准变焦',
-      },
-      subtitle: {
-        en: 'All-in-one editorial zoom covering wide venue atmosphere, urban streets & BTS video',
-        zh: '一镜走天下恒定 F4 标准变焦，覆盖球场全景、城市建筑街拍与幕后纪实视频',
-      },
-      mountOrFormat: {
-        en: 'Sony E-Mount · Standard Zoom',
-        zh: 'Sony 索尼 · 标准变焦',
-      },
-      specs: [
-        { en: 'Constant F4 + built-in OSS stabilization', zh: '恒定 F4 光圈 + 镜身光学防抖' },
-        { en: 'Includes hood, caps & protective filter', zh: '含原厂遮光罩、前后盖与保护镜' },
-      ],
-      notes: {
-        en: 'Most versatile single-lens pick for community events and urban monographs.',
-        zh: '社区活动报道、城市建筑专题及双机位广角副镜的首选。',
-      },
-    },
-    {
-      id: 'lens-14',
-      code: 'LENS-04',
-      category: 'lens',
-      subcategory: 'sony-prime',
-      brand: 'Sony',
-      availability: 'available',
-      dailyRateCad: 15,
-      imageUrl: '/assets/aistudio/101633_original_local_1200x1050_v3_converted_d4696872.webp',
-      name: {
-        en: 'Sony FE 14mm F1.8 GM (Ultra-Wide Prime)',
-        zh: 'Sony FE 14mm F1.8 GM 超广角定焦',
-      },
-      subtitle: {
-        en: 'Ultra-wide fast prime for dramatic stadium architecture, Vancouver skyline & night scenes',
-        zh: 'G 大师大光圈超广角定焦，适用于球场穹顶、温哥华建筑天际线与暗光夜景纪实',
-      },
-      mountOrFormat: {
-        en: 'Sony E-Mount · Ultra-Wide Prime',
-        zh: 'Sony 索尼 · 超广角定焦',
-      },
-      specs: [
-        { en: 'Rectilinear edge sharpness + bright F1.8', zh: '低畸变边缘锐度 + F1.8 弱光大光圈' },
-        { en: 'Ultra-lightweight (~460g) with soft case', zh: '轻巧便携，附原厂镜头软包' },
-      ],
-      notes: {
-        en: 'Ideal for Coal Harbour architecture, BC Place roof wide shots & twilight landscapes.',
-        zh: '非常适合煤港建筑群、BC Place 全景及黄昏/蓝调城市风景拍摄。',
-      },
-    },
-  ],
-  accessories: [
+  dji: [
     {
       id: 'dji-mavic-3-pro',
       code: 'DJI-01',
-      category: 'accessories',
-      subcategory: 'dji',
+      category: 'dji',
+      subcategory: 'dji-system',
       brand: 'DJI',
       availability: 'available',
       dailyRateCad: 225,
@@ -1804,7 +1590,7 @@ export const GEAR_INVENTORY: GearInventoryByCategory = {
         zh: '哈苏 4/3 CMOS 主摄 + 双长焦旗舰航拍套装，配带屏遥控器与多块飞行电池',
       },
       mountOrFormat: {
-        en: 'DJI Aerial · 5.1K / 4K 120fps Apple ProRes / D-Log M',
+        en: 'DJI Aerial · 5.1K / 4K 120fps D-Log M',
         zh: 'DJI 航拍无人机 · 哈苏三摄 · 带屏控与多电套装',
       },
       specs: [
@@ -1819,8 +1605,8 @@ export const GEAR_INVENTORY: GearInventoryByCategory = {
     {
       id: 'dji-rs4-pro',
       code: 'DJI-02',
-      category: 'accessories',
-      subcategory: 'dji',
+      category: 'dji',
+      subcategory: 'dji-system',
       brand: 'DJI',
       availability: 'available',
       dailyRateCad: 100,
@@ -1842,15 +1628,15 @@ export const GEAR_INVENTORY: GearInventoryByCategory = {
         { en: 'Includes tripod grip, quick-release plate & case', zh: '含原厂三脚架手柄、快装板与收纳包' },
       ],
       notes: {
-        en: 'Built for smooth matchday documentaries, commercial b-roll & dynamic tracking shots.',
-        zh: '适合赛事纪录短片跟拍、城市动态运镜与影视级稳定画面。',
+        en: 'Built for smooth matchday documentaries, event recaps & dynamic tracking shots.',
+        zh: '适合赛事纪录短片跟拍、活动动态运镜与影视级稳定画面。',
       },
     },
     {
       id: 'dji-action-6',
       code: 'DJI-03',
-      category: 'accessories',
-      subcategory: 'dji',
+      category: 'dji',
+      subcategory: 'dji-system',
       brand: 'DJI',
       availability: 'available',
       dailyRateCad: 60,
@@ -1879,8 +1665,8 @@ export const GEAR_INVENTORY: GearInventoryByCategory = {
     {
       id: 'dji-action-5-pro',
       code: 'DJI-04',
-      category: 'accessories',
-      subcategory: 'dji',
+      category: 'dji',
+      subcategory: 'dji-system',
       brand: 'DJI',
       availability: 'available',
       dailyRateCad: 60,
@@ -1902,8 +1688,427 @@ export const GEAR_INVENTORY: GearInventoryByCategory = {
         { en: 'Dual front/rear OLED screens + magnetic mount', zh: '前后双 OLED 彩屏 + 磁吸快拆底座' },
       ],
       notes: {
-        en: 'Pairs easily with Action 6 for dual-angle BTS, ski/outdoor action & locker-room reels.',
+        en: 'Pairs easily with Action 6 for dual-angle BTS, outdoor action & event reels.',
         zh: '可与 Action 6 组成双机位花絮套装，适合滑雪、赛场多视角及 Vlog 记录。',
+      },
+    },
+  ],
+  camera: [
+    {
+      id: 'body-a7r6',
+      code: 'CAM-01',
+      category: 'camera',
+      subcategory: 'sony-camera',
+      brand: 'Sony',
+      availability: 'available',
+      dailyRateCad: 40,
+      imageUrl: '/assets/aistudio/a7r6_6ad335fa.webp',
+      name: {
+        en: 'Sony A7R VI (a7r6)',
+        zh: 'Sony A7R VI (a7r6) 全画幅微单机身',
+      },
+      subtitle: {
+        en: 'High-resolution full-frame flagship for architectural, editorial & crop-ready sports coverage',
+        zh: '高像素全画幅旗舰机身，兼顾精细画质与体育长焦裁切空间',
+      },
+      mountOrFormat: {
+        en: 'Sony E-Mount · Full-Frame',
+        zh: 'Sony 索尼 E 卡口 · 全画幅',
+      },
+      specs: [
+        { en: 'Dual card slots + weather-sealed body', zh: '双卡槽备份 + 防尘防滴机身' },
+        { en: 'Includes 2× NP-FZ100 batteries & charger', zh: '含 2 块原装电池与充电器' },
+      ],
+      notes: {
+        en: 'Bring your own high-speed SD or CFexpress Type A cards for high-burst RAW shoots.',
+        zh: '高速连拍 RAW 建议自备高速 SD 或 CFexpress Type A 存储卡。',
+      },
+    },
+    {
+      id: 'body-a7m5',
+      code: 'CAM-02',
+      category: 'camera',
+      subcategory: 'sony-camera',
+      brand: 'Sony',
+      availability: 'available',
+      dailyRateCad: 30,
+      imageUrl: '/assets/aistudio/a7m5_87cb962b.webp',
+      name: {
+        en: 'Sony A7 V (a7m5)',
+        zh: 'Sony A7 V (a7m5) 全画幅均衡机身',
+      },
+      subtitle: {
+        en: 'Balanced all-round full-frame hybrid body for matchday stills, youth events & 4K video',
+        zh: '平面与 4K 视频兼顾的全能主力机身，适配赛事报道与活动拍摄',
+      },
+      mountOrFormat: {
+        en: 'Sony E-Mount · Full-Frame Hybrid',
+        zh: 'Sony 索尼 E 卡口 · 全画幅双修',
+      },
+      specs: [
+        { en: 'Fast subject-tracking AF & 4K 10-bit video', zh: '高速主体追焦 + 4K 10-bit 视频录制' },
+        { en: 'Includes 2× NP-FZ100 batteries & strap', zh: '含 2 块电池与快拆肩带' },
+      ],
+      notes: {
+        en: 'Versatile pairing with 24-105mm or 100-400mm for multi-venue assignments.',
+        zh: '推荐搭配 24-105mm 或 100-400mm 执行全天赛事与活动拍摄。',
+      },
+    },
+    {
+      id: 'body-a6700',
+      code: 'CAM-03',
+      category: 'camera',
+      subcategory: 'sony-camera',
+      brand: 'Sony',
+      availability: 'available',
+      dailyRateCad: 15,
+      imageUrl: '/assets/aistudio/460123_72ee969d.webp',
+      name: {
+        en: 'Sony A6700 (a6700)',
+        zh: 'Sony A6700 (a6700) APS-C 轻量机身',
+      },
+      subtitle: {
+        en: 'Compact APS-C body with 1.5× telephoto reach & AI autofocus — ideal secondary or student kit',
+        zh: '轻便 APS-C 机身，具备 1.5 倍等效长焦增距与 AI 追焦，适合副机及入门实践',
+      },
+      mountOrFormat: {
+        en: 'Sony E-Mount · APS-C (1.5× Crop)',
+        zh: 'Sony 索尼 E 卡口 · APS-C 画幅',
+      },
+      specs: [
+        { en: '4K 60p/120p 10-bit + 5-axis IBIS', zh: '4K 10-bit 视频 + 机身五轴防抖' },
+        { en: 'Lightweight compact handling + 2 batteries', zh: '轻量化便携机身 + 双电池' },
+      ],
+      notes: {
+        en: 'Extends 200-600mm to 300-900mm equivalent reach for outdoor field sports.',
+        zh: '搭配 200-600mm 可获得等效 300-900mm 超远摄焦段。',
+      },
+    },
+    {
+      id: 'cam-canon-film',
+      code: 'CAM-04',
+      category: 'camera',
+      subcategory: 'canon-film',
+      brand: 'Canon',
+      availability: 'by-request',
+      dailyRateCad: null,
+      name: {
+        en: 'Canon 35mm Film SLR Camera',
+        zh: '佳能 135 胶片单反相机',
+      },
+      subtitle: {
+        en: 'Classic Canon 35mm analog SLR body for documentary essays, behind-the-scenes stills & youth film workshops',
+        zh: '经典佳能 135 胶片单反机身，适合人文纪实、赛场花絮与胶片摄影实践',
+      },
+      mountOrFormat: {
+        en: 'Canon 35mm Film SLR · Analog',
+        zh: '佳能 135 胶片单反 · 胶片系统',
+      },
+      specs: [
+        { en: 'Compatible with Canon zoom optics & 35mm film rolls', zh: '可搭配佳能变焦镜头与 135 胶卷使用' },
+        { en: 'Confirm exact body availability & rate by email', zh: '勾选后通过邮件确认具体机型档期与费用' },
+      ],
+      notes: {
+        en: 'Film stock can be added separately from the Accessories → Film Stock section.',
+        zh: '如需配套 135 胶卷，可在下方“配件 → 胶卷”中一并勾选。',
+      },
+    },
+    {
+      id: 'cam-instant-polaroid',
+      code: 'CAM-05',
+      category: 'camera',
+      subcategory: 'instant-camera',
+      brand: 'Instant',
+      availability: 'by-request',
+      dailyRateCad: null,
+      name: {
+        en: 'Instant / Polaroid Camera Kit',
+        zh: '拍立得即时成像相机',
+      },
+      subtitle: {
+        en: 'Tactile instant-print camera for youth conferences, behind-the-scenes portraits & community events',
+        zh: '即时成像拍立得相机，适合青年峰会、人物幕后纪念与社区活动现场出片',
+      },
+      mountOrFormat: {
+        en: 'Instant Print Camera · Film Packs Optional',
+        zh: '即时成像拍立得 · 相纸按需另配',
+      },
+      specs: [
+        { en: 'Simple point-and-shoot instant prints on site', zh: '操作简便，现场拍摄即时显影成片' },
+        { en: 'Confirm instant film pack count at booking', zh: '预约时请注明所需相纸盒数及活动日期' },
+      ],
+      notes: {
+        en: 'Instant film packs are settled separately based on actual usage.',
+        zh: '机身借用与相纸耗材费用按预约需求当面确认。',
+      },
+    },
+  ],
+  lens: [
+    {
+      id: 'lens-200-600',
+      code: 'LENS-01',
+      category: 'lens',
+      subcategory: 'sony-zoom',
+      brand: 'Sony',
+      availability: 'available',
+      dailyRateCad: 25,
+      imageUrl: '/assets/aistudio/200-600_34b42c14.webp',
+      name: {
+        en: 'Sony FE 200-600mm F5.6-6.3 G OSS',
+        zh: 'Sony FE 200-600mm F5.6-6.3 G OSS 超长焦变焦',
+      },
+      subtitle: {
+        en: 'Internal-zoom super-telephoto built for football, soccer, baseball & stadium sidelines',
+        zh: '内变焦超长焦大炮，专为橄榄球、足球、棒球与大型体育场边线抓拍打造',
+      },
+      mountOrFormat: {
+        en: 'Sony E-Mount · Super-Telephoto Zoom',
+        zh: 'Sony 索尼 · 变焦镜头',
+      },
+      specs: [
+        { en: 'Internal zoom + 3-mode Optical SteadyShot', zh: '内变焦结构 + 三模式光学防抖' },
+        { en: 'Includes tripod collar, hood & padded bag', zh: '含脚架环、遮光罩与便携镜头包' },
+      ],
+      notes: {
+        en: 'Ideal for BC Place, Swangard, Nat Bailey & Thunderbird Stadium.',
+        zh: '强烈推荐用于 BC Place、Swangard、Nat Bailey 及 UBC 雷鸟球场。',
+      },
+    },
+    {
+      id: 'lens-100-400',
+      code: 'LENS-02',
+      category: 'lens',
+      subcategory: 'sony-zoom',
+      brand: 'Sony',
+      availability: 'available',
+      dailyRateCad: 25,
+      imageUrl: '/assets/aistudio/images_9c41f908.jpeg',
+      name: {
+        en: 'Sony FE 100-400mm F4.5-5.6 GM OSS',
+        zh: 'Sony FE 100-400mm F4.5-5.6 GM OSS 长焦变焦',
+      },
+      subtitle: {
+        en: 'Agile G Master telephoto zoom for fast handheld sidelines & indoor/outdoor sports',
+        zh: '轻捷高锐度 G 大师长焦变焦，适合手持快速移动的赛场与室内外体育报道',
+      },
+      mountOrFormat: {
+        en: 'Sony E-Mount · G Master Telephoto Zoom',
+        zh: 'Sony 索尼 · 变焦镜头',
+      },
+      specs: [
+        { en: 'Dual linear + DDSSM fast autofocus', zh: '高速精准自动对焦 + 防尘防滴' },
+        { en: 'Compact handheld balance + tripod foot', zh: '手持机动性出色，含脚架环与遮光罩' },
+      ],
+      notes: {
+        en: 'Great handheld reach for Rogers Arena, BC Place & indoor courts.',
+        zh: '非常适合 Rogers Arena、BC Place 及室内外球场灵活走位拍摄。',
+      },
+    },
+    {
+      id: 'lens-24-105',
+      code: 'LENS-03',
+      category: 'lens',
+      subcategory: 'sony-zoom',
+      brand: 'Sony',
+      availability: 'available',
+      dailyRateCad: 25,
+      imageUrl: '/assets/aistudio/78666_original_local_1200x1050_v3_converted_d2961776.webp',
+      name: {
+        en: 'Sony FE 24-105mm F4 G OSS',
+        zh: 'Sony FE 24-105mm F4 G OSS 标准变焦',
+      },
+      subtitle: {
+        en: 'All-in-one editorial zoom covering wide venue atmosphere, youth conferences & BTS video',
+        zh: '一镜走天下恒定 F4 标准变焦，覆盖会场全景、青年活动与幕后纪实视频',
+      },
+      mountOrFormat: {
+        en: 'Sony E-Mount · Standard Zoom',
+        zh: 'Sony 索尼 · 变焦镜头',
+      },
+      specs: [
+        { en: 'Constant F4 + built-in OSS stabilization', zh: '恒定 F4 光圈 + 镜身光学防抖' },
+        { en: 'Includes hood, caps & protective filter', zh: '含原厂遮光罩、前后盖与保护镜' },
+      ],
+      notes: {
+        en: 'Most versatile single-lens pick for MUN conferences, events & interviews.',
+        zh: '模联大会、青年商赛及双机位广角副镜的首选。',
+      },
+    },
+    {
+      id: 'lens-14',
+      code: 'LENS-04',
+      category: 'lens',
+      subcategory: 'sony-prime',
+      brand: 'Sony',
+      availability: 'available',
+      dailyRateCad: 15,
+      imageUrl: '/assets/aistudio/101633_original_local_1200x1050_v3_converted_d4696872.webp',
+      name: {
+        en: 'Sony FE 14mm F1.8 GM (Ultra-Wide Prime)',
+        zh: 'Sony FE 14mm F1.8 GM 超广角定焦',
+      },
+      subtitle: {
+        en: 'Ultra-wide fast prime for dramatic stadium architecture, packed venues & low-light scenes',
+        zh: 'G 大师大光圈超广角定焦，适用于球场穹顶、大型会场与暗光夜景纪实',
+      },
+      mountOrFormat: {
+        en: 'Sony E-Mount · Ultra-Wide Prime',
+        zh: 'Sony 索尼 · 定焦镜头',
+      },
+      specs: [
+        { en: 'Rectilinear edge sharpness + bright F1.8', zh: '低畸变边缘锐度 + F1.8 弱光大光圈' },
+        { en: 'Ultra-lightweight (~460g) with soft case', zh: '轻巧便携，附原厂镜头软包' },
+      ],
+      notes: {
+        en: 'Ideal for BC Place roof wide shots, auditorium scale & gimbal cinema.',
+        zh: '非常适合 BC Place 全景、大型会场空间及稳定器广角运镜。',
+      },
+    },
+    {
+      id: 'lens-canon-zoom',
+      code: 'LENS-05',
+      category: 'lens',
+      subcategory: 'canon-zoom',
+      brand: 'Canon',
+      availability: 'by-request',
+      dailyRateCad: null,
+      name: {
+        en: 'Canon Zoom Lens',
+        zh: '佳能变焦镜头',
+      },
+      subtitle: {
+        en: 'Versatile Canon zoom optics paired with our Canon 35mm film camera for street and event shoots',
+        zh: '适配佳能胶片机的实用变焦镜头，覆盖日常纪实与活动焦段',
+      },
+      mountOrFormat: {
+        en: 'Canon Mount · Zoom Lens',
+        zh: 'Canon 佳能 · 变焦镜头',
+      },
+      specs: [
+        { en: 'Front/rear caps & protective filter included', zh: '含前后镜头盖与保护滤镜' },
+        { en: 'Confirm exact focal range & mount on request', zh: '预约时确认具体焦段、卡口与机身匹配' },
+      ],
+      notes: {
+        en: 'Recommended as a paired kit with the Canon 35mm Film SLR.',
+        zh: '建议与“相机 → 佳能胶片机”搭配借用。',
+      },
+    },
+  ],
+  accessories: [
+    {
+      id: 'acc-tripod-monopod',
+      code: 'ACC-01',
+      category: 'accessories',
+      subcategory: 'tripod-monopod',
+      brand: 'Support',
+      availability: 'by-request',
+      dailyRateCad: null,
+      name: {
+        en: 'Tripod & Sideline Monopod',
+        zh: '三脚架与赛场独脚架',
+      },
+      subtitle: {
+        en: 'Sturdy tripod for locked-off interviews/time-lapses and sideline monopod for 200-600mm telephoto sports',
+        zh: '稳固三脚架（专访/定机位）与便携独脚架（适配 200-600mm 赛场长时间端持）',
+      },
+      mountOrFormat: {
+        en: 'Arca-Swiss / Standard 1/4"-20 & 3/8"',
+        zh: '阿卡快装 / 标准云台接口',
+      },
+      specs: [
+        { en: 'Specify tripod, monopod, or both in shoot notes', zh: '请在申请说明中注明需要三脚架或独脚架' },
+        { en: 'Balanced for heavy telephoto zooms and video heads', zh: '稳定承载长焦镜头与视频机位' },
+      ],
+      notes: {
+        en: 'Highly recommended when renting the Sony FE 200-600mm G OSS.',
+        zh: '借用 Sony FE 200-600mm 超长焦时强烈建议随单加选独脚架。',
+      },
+    },
+    {
+      id: 'acc-battery',
+      code: 'ACC-02',
+      category: 'accessories',
+      subcategory: 'battery',
+      brand: 'Power',
+      availability: 'by-request',
+      dailyRateCad: null,
+      name: {
+        en: 'Extra Camera & DJI Battery Packs',
+        zh: '备用相机与 DJI 电池组',
+      },
+      subtitle: {
+        en: 'Additional Sony NP-FZ100 batteries, DJI flight/action batteries & multi-bay chargers for full-day assignments',
+        zh: '索尼 NP-FZ100 备用电池、DJI 飞行/运动相机电池及多槽充电器，保障全天高强度拍摄续航',
+      },
+      mountOrFormat: {
+        en: 'Sony NP-FZ100 · DJI Intelligent Batteries',
+        zh: '索尼 NP-FZ100 · DJI 电池与充电器',
+      },
+      specs: [
+        { en: 'Delivered fully charged before handover', zh: '温哥华交接前均充满电并完成电量检查' },
+        { en: 'Note required battery type & quantity in form', zh: '请在申请表单注明所需电池型号与数量' },
+      ],
+      notes: {
+        en: 'Essential add-on for multi-match tournaments and full-day conferences.',
+        zh: '适合多场连拍赛事、全天模联大会或低温户外拍摄增配。',
+      },
+    },
+    {
+      id: 'acc-grip',
+      code: 'ACC-03',
+      category: 'accessories',
+      subcategory: 'grip',
+      brand: 'Rig',
+      availability: 'by-request',
+      dailyRateCad: null,
+      name: {
+        en: 'Vertical Battery Grip & Handheld Grip',
+        zh: '机身竖拍手柄与手持提壶手柄',
+      },
+      subtitle: {
+        en: 'Ergonomic vertical camera grip for portrait sports shooting and underslung gimbal handles for low-angle video',
+        zh: '提升长焦竖拍手感的机身电池手柄，以及适配稳定器低角度跟拍的手持提壶手柄',
+      },
+      mountOrFormat: {
+        en: 'Sony Body Grip · DJI RS Sling Handle',
+        zh: '机身竖拍手柄 · 稳定器手持手柄',
+      },
+      specs: [
+        { en: 'Improves balance with 100-400mm / 200-600mm', zh: '显著改善搭配长焦镜头时的竖拍重心平衡' },
+        { en: 'Confirm body or gimbal pairing when requesting', zh: '按所借机身或稳定器型号随单配发' },
+      ],
+      notes: {
+        en: 'Available as a companion add-on with Sony cameras or DJI RS 4 Pro.',
+        zh: '可作为索尼机身或 DJI RS 4 Pro 的配套手柄一并预约。',
+      },
+    },
+    {
+      id: 'acc-film-roll',
+      code: 'ACC-04',
+      category: 'accessories',
+      subcategory: 'film-roll',
+      brand: '35mm Film',
+      availability: 'by-request',
+      dailyRateCad: null,
+      name: {
+        en: '35mm Color & B&W Film Rolls',
+        zh: '135 彩色负片 / 黑白胶卷',
+      },
+      subtitle: {
+        en: 'Fresh 35mm film rolls available alongside Canon film camera rentals for documentary and street projects',
+        zh: '适配佳能 135 胶片机的彩色负片与黑白胶卷耗材配套，按实际领用卷数确认',
+      },
+      mountOrFormat: {
+        en: '35mm / 135 Format · 36 Exposures',
+        zh: '135 标准胶卷 · 36 张/卷',
+      },
+      specs: [
+        { en: 'Confirm ISO speed & roll count in request notes', zh: '预约时请注明所需感光度（ISO）及卷数' },
+        { en: 'Settled at cost upon pickup in Vancouver', zh: '胶卷属消耗品，温哥华取件时按实核算' },
+      ],
+      notes: {
+        en: 'Pairs directly with our Canon 35mm Film SLR kit.',
+        zh: '推荐与“相机 → 佳能胶片机”组合领用。',
       },
     },
   ],
@@ -1922,7 +2127,7 @@ export const GEAR_LENDING_POLICIES: Array<{
     },
     body: {
       en: 'All equipment loan requests are reviewed directly by Aaron Peng (jageraaron711@gmail.com). Priority goes to PGPA members, Vancouver youth creators, and non-profit assignments.',
-      zh: '所有器材借用申请均由联席总主编 Aaron Peng（jageraaron711@gmail.com）统一核验安排，优先服务 PGPA 成员与大温青年非营利采编任务。',
+      zh: '所有器材借用申请均由创始人兼总编辑 Aaron Peng（jageraaron711@gmail.com）统一核验安排，优先服务 PGPA 成员与大温青年非营利采编任务。',
     },
   },
   {
@@ -1932,7 +2137,7 @@ export const GEAR_LENDING_POLICIES: Array<{
       zh: '支持微信支付、现金与 e-Transfer 结算',
     },
     body: {
-      en: 'Daily equipment rates (CAD) support battery maintenance, optical cleaning, and gear upkeep. We accept Interac e-Transfer, WeChat Pay (微信支付), and CAD Cash at Point Grey / Vancouver pickup.',
+      en: 'Daily equipment rates (CAD) support battery maintenance, optical cleaning, and gear upkeep. We accept Interac e-Transfer, WeChat Pay (微信支付), and CAD Cash at Vancouver pickup.',
       zh: '器材日租金（加元 CAD）用于协会器材保养、清洁与损耗维护。全面支持 Interac e-Transfer、微信支付（WeChat Pay）及温哥华当面现金结算。',
     },
   },
@@ -1943,62 +2148,88 @@ export const GEAR_LENDING_POLICIES: Array<{
       zh: '温哥华当面点验与安全使用规范',
     },
     body: {
-      en: 'Bodies, lenses, and accessories are inspected together at pickup and return in Vancouver. Borrowers are responsible for weather protection, sensor/glass safety, and punctual return.',
-      zh: '相机、镜头与配件均在温哥华当面点验交接，借用期间须妥善做好防雨、防摔与镜片保护，并按约定时间准时归还。',
+      en: 'Bodies, lenses, DJI kits, and accessories are inspected together at pickup and return in Vancouver. Borrowers are responsible for weather protection, sensor/glass safety, and punctual return.',
+      zh: '相机、镜头、DJI 设备与配件均在温哥华当面点验交接，借用期间须妥善做好防雨、防摔与镜片保护，并按约定时间准时归还。',
     },
   },
 ];
 
 export const GEAR_UI_COPY = {
-  index: 'GEAR LENDING /',
+  index: 'EQUIPMENT LENDING /',
   title: {
     en: 'Equipment Lending',
-    zh: '器材租借清单',
+    zh: '器材租赁清单',
   },
   subtitle: {
-    en: 'Sony E-Mount cameras, Sony zoom & prime lenses, and DJI aerial, gimbal & action kits available for Metro Vancouver shoots. Select items below to email your request directly to jageraaron711@gmail.com.',
-    zh: '提供索尼（Sony）相机机身、索尼变焦与定焦镜头，以及 DJI 航拍、稳定器与运动相机套装。在下方清单表中按分类勾选器材并填写日期，提交后直接发送至 jageraaron711@gmail.com，支持微信支付、现金与 e-Transfer。',
+    en: 'Organized clearly into four sections: DJI, Cameras (Sony, Canon Film, Instant), Lenses (Sony Zoom, Sony Prime, Canon Zoom), and Accessories (Tripods & Monopods, Batteries, Grips, Film). For rental availability or inquiries, contact jageraaron711@gmail.com directly.',
+    zh: '按四大板块清晰分类：DJI 专区、相机（索尼相机、佳能胶片机、拍立得）、镜头（索尼变焦镜头、索尼定焦、佳能变焦）与配件（三脚架与独脚架、电池、手柄、胶卷）。如需了解档期或租借咨询，请直接联系 jageraaron711@gmail.com。',
   },
   categories: {
-    all: { en: 'All Equipment', zh: '全部器材' },
-    body: { en: 'Cameras', zh: '相机类' },
-    lens: { en: 'Lenses', zh: '镜头类' },
-    accessories: { en: 'DJI', zh: 'DJI 器材' },
+    all: { en: 'All Sections', zh: '全部板块' },
+    dji: { en: 'DJI', zh: 'DJI 专区' },
+    camera: { en: 'Cameras', zh: '相机' },
+    lens: { en: 'Lenses', zh: '镜头' },
+    accessories: { en: 'Accessories', zh: '配件' },
+  },
+  sectionDescriptions: {
+    dji: {
+      en: 'Aerial cinema drones, carbon-fiber gimbals, and weatherproof action cameras.',
+      zh: '航拍无人机、专业三轴碳纤维稳定器及旗舰运动相机独立板块。',
+    },
+    camera: {
+      en: 'Sony Alpha digital bodies, Canon 35mm film SLR, and Instant / Polaroid cameras.',
+      zh: '包含索尼相机、佳能胶片机与拍立得三大机身子类。',
+    },
+    lens: {
+      en: 'Sony E-Mount zoom & prime lenses plus Canon zoom optics.',
+      zh: '包含索尼变焦镜头、索尼定焦与佳能变焦三大镜头子类。',
+    },
+    accessories: {
+      en: 'Field support, extra power, ergonomic grips, and 35mm film rolls.',
+      zh: '包含三脚架与独脚架、电池、手柄与胶卷四大配件子类。',
+    },
   },
   subcategories: {
-    all: { en: 'All Types', zh: '全部子类' },
-    'sony-body': { en: 'Sony Cameras', zh: '索尼相机' },
-    'sony-zoom': { en: 'Sony Zoom', zh: '索尼变焦' },
-    'sony-prime': { en: 'Sony Prime', zh: '索尼定焦' },
-    dji: { en: 'DJI', zh: 'DJI' },
+    all: { en: 'All Subtypes', zh: '全部子类' },
+    'dji-system': { en: 'DJI Aerial, Gimbal & Action', zh: 'DJI 航拍 / 稳定器 / 运动相机' },
+    'sony-camera': { en: 'Sony Cameras', zh: '索尼相机' },
+    'canon-film': { en: 'Canon Film Cameras', zh: '佳能胶片机' },
+    'instant-camera': { en: 'Instant / Polaroid', zh: '拍立得' },
+    'sony-zoom': { en: 'Sony Zoom Lenses', zh: '索尼变焦镜头' },
+    'sony-prime': { en: 'Sony Prime Lenses', zh: '索尼定焦' },
+    'canon-zoom': { en: 'Canon Zoom Lenses', zh: '佳能变焦' },
+    'tripod-monopod': { en: 'Tripods & Monopods', zh: '三脚架与独脚架' },
+    battery: { en: 'Batteries', zh: '电池' },
+    grip: { en: 'Grips', zh: '手柄' },
+    'film-roll': { en: 'Film Stock', zh: '胶卷' },
   },
   availability: {
-    available: { en: 'Available', zh: '可预约' },
-    'by-request': { en: 'By Request', zh: '按需审定' },
+    available: { en: 'Available', zh: '现货可借' },
+    'by-request': { en: 'By Request', zh: '按需预约' },
     'on-assignment': { en: 'On Assignment', zh: '外借中' },
   },
   searchPlaceholder: {
-    en: 'Search Sony a7r6, 200-600mm, DJI...',
-    zh: '搜索索尼 a7r6、200-600mm、DJI...',
+    en: 'Search DJI, Sony, Canon, Polaroid, tripod, film...',
+    zh: '搜索 DJI、索尼、佳能、拍立得、三脚架、胶卷...',
   },
   availableOnly: {
-    en: 'Available only',
-    zh: '仅看当前可借',
+    en: 'In-stock priced only',
+    zh: '仅看现货明码标价',
   },
   addToRequest: {
     en: 'Add',
-    zh: '勾选',
+    zh: '勾选租借',
   },
   selectedInRequest: {
     en: 'Selected',
-    zh: '已选',
+    zh: '已勾选',
   },
   slip: {
     kicker: { en: 'EQUIPMENT LOAN REQUEST', zh: '器材租借申请单' },
     heading: { en: 'Email Request to Aaron Peng', zh: '提交器材借用申请' },
     emptyBag: {
-      en: 'Select any Camera, Lens, or Accessory row from the table to calculate daily rates and submit your loan request.',
-      zh: '在左侧器材表中勾选任意相机、镜头或配件，即可自动核算预估费用并发送借用申请至 jageraaron711@gmail.com。',
+      en: 'Select any DJI kit, Camera, Lens, or Accessory from the sections on the left to calculate daily rates and prepare your loan request.',
+      zh: '在左侧四大板块中勾选任意 DJI、相机、镜头或配件，即可自动核算预估费用并生成发送至 jageraaron711@gmail.com 的租借申请。',
     },
     clearAll: { en: 'Clear', zh: '清空' },
     nameLabel: { en: 'Full Name', zh: '申请人姓名' },

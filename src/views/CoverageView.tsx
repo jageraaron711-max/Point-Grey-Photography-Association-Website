@@ -6,7 +6,6 @@ import { COVERAGE_ORGANIZATIONS, COVERAGE_TIERS } from '../data/institutionalDat
 import type { Language } from '../utils/archiveFilter';
 import {
   filterCoverageOrganizations,
-  type CoverageStatus,
   type CoverageTierId,
 } from '../utils/institutional';
 
@@ -16,12 +15,11 @@ interface CoverageViewProps {
 
 export function CoverageView({ lang }: CoverageViewProps) {
   const [selectedTier, setSelectedTier] = useState<'all' | CoverageTierId>('all');
-  const [selectedStatus, setSelectedStatus] = useState<'all' | CoverageStatus>('all');
 
   const filteredOrgs = filterCoverageOrganizations(
     COVERAGE_ORGANIZATIONS,
     selectedTier,
-    selectedStatus,
+    'all',
     false
   );
 
@@ -73,19 +71,18 @@ export function CoverageView({ lang }: CoverageViewProps) {
           <Info className="w-4 h-4 text-[#00B4D8] shrink-0 mt-0.5" aria-hidden="true" />
           <p className="leading-relaxed">
             <strong className="text-[#0B1F3F] font-semibold">
-              {lang === 'zh' ? '编辑独立与资质说明：' : 'Editorial Honesty Notice: '}
+              {lang === 'zh' ? '编辑独立声明：' : 'Editorial Independence Notice: '}
             </strong>
             {lang === 'zh'
-              ? '以下所列球队、联赛、院校及青年活动代表 PGPA 的计划报道范围与新闻关注方向，不代表官方合作伙伴关系，亦不暗示已自动取得全部赛事媒体资质。创始人过往个人拍摄经验与新协会已完成报道均已清晰区分标注。'
-              : 'Teams, leagues, universities, and conferences listed on this page represent PGPA’s editorial coverage scope and planned reporting targets. Listing a coverage target does not imply official partnership, endorsement, or automatic media accreditation.'}
+              ? '以下所列球队、联赛、院校及青年活动代表 PGPA 的核心报道范围与新闻关注方向，不代表官方合作伙伴关系或背书。'
+              : 'Teams, leagues, universities, and conferences listed on this page represent PGPA’s editorial coverage scope and reporting beats, and do not imply official partnership or endorsement.'}
           </p>
         </div>
       </section>
 
-      {/* Filter Bar */}
+      {/* Tier Filter Bar */}
       <section className="bg-white border-b border-[#E2E8F0] sticky top-16 z-30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          {/* Tier Filter */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Coverage tier filters">
             <button
               type="button"
@@ -113,30 +110,6 @@ export function CoverageView({ lang }: CoverageViewProps) {
               </button>
             ))}
           </div>
-
-          {/* Status Filter */}
-          <div className="flex items-center gap-1.5 shrink-0 font-mono text-xs">
-            {(
-              [
-                { id: 'all', label: { en: 'All Status', zh: '全部状态' } },
-                { id: 'covered', label: { en: 'Actual Coverage', zh: '已完成实拍' } },
-                { id: 'planned', label: { en: 'Planned Coverage', zh: '计划报道' } },
-              ] as const
-            ).map((opt) => (
-              <button
-                key={opt.id}
-                type="button"
-                onClick={() => setSelectedStatus(opt.id)}
-                className={`px-2.5 py-1.5 rounded transition-colors cursor-pointer ${
-                  selectedStatus === opt.id
-                    ? 'bg-[#00B4D8]/15 text-[#0B1F3F] font-semibold border border-[#00B4D8]'
-                    : 'text-[#64748B] hover:text-[#0B1F3F] border border-transparent'
-                }`}
-              >
-                {t(opt.label, lang)}
-              </button>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -159,7 +132,7 @@ export function CoverageView({ lang }: CoverageViewProps) {
                   <p className="text-sm text-[#475569]">{t(tier.description, lang)}</p>
                 </div>
                 <span className="font-mono text-xs text-[#64748B]">
-                  {tierOrgs.length} {lang === 'zh' ? '项报道对象' : 'entries'}
+                  {tierOrgs.length} {lang === 'zh' ? '项报道范围' : 'beats'}
                 </span>
               </div>
 
@@ -170,32 +143,33 @@ export function CoverageView({ lang }: CoverageViewProps) {
                     className="bg-white border border-[#E2E8F0] p-6 flex flex-col justify-between space-y-4 hover:border-[#0B1F3F] transition-colors"
                   >
                     <div className="space-y-3">
-                      <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-wider">
-                        <span className="text-[#64748B]">{t(org.leagueOrCategory, lang)}</span>
-                        <span
-                          className={
-                            org.status === 'covered'
-                              ? 'px-2 py-0.5 bg-[#0B1F3F] text-white font-semibold'
-                              : 'px-2 py-0.5 border border-[#E2E8F0] text-[#475569]'
-                          }
-                        >
-                          {org.status === 'covered'
-                            ? lang === 'zh'
-                              ? '已实拍报道'
-                              : 'ACTUAL COVERAGE'
-                            : lang === 'zh'
-                              ? '计划报道'
-                              : 'PLANNED COVERAGE'}
-                        </span>
-                      </div>
+                      <p className="font-mono text-[10px] uppercase tracking-wider text-[#64748B]">
+                        {t(org.leagueOrCategory, lang)}
+                      </p>
 
-                      <div>
-                        <h3 className="font-serif text-xl font-bold text-[#0B1F3F]">
-                          {t(org.name, lang)}
-                        </h3>
-                        <p className="font-mono text-[11px] text-[#00B4D8] mt-0.5">
-                          {t(org.sportOrEventType, lang)}
-                        </p>
+                      <div className="flex items-center gap-3.5">
+                        {org.logoUrl && (
+                          <div
+                            data-keep-light="true"
+                            className="w-14 h-14 rounded bg-white border border-[#E2E8F0] p-1.5 flex items-center justify-center shrink-0"
+                          >
+                            <img
+                              src={org.logoUrl}
+                              alt={`${org.name.en} logo`}
+                              loading="lazy"
+                              decoding="async"
+                              className="w-full h-full object-contain"
+                            />
+                          </div>
+                        )}
+                        <div className="min-w-0">
+                          <h3 className="font-serif text-xl font-bold text-[#0B1F3F] leading-snug">
+                            {t(org.name, lang)}
+                          </h3>
+                          <p className="font-mono text-[11px] text-[#00B4D8] mt-0.5">
+                            {t(org.sportOrEventType, lang)}
+                          </p>
+                        </div>
                       </div>
 
                       <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
@@ -217,71 +191,39 @@ export function CoverageView({ lang }: CoverageViewProps) {
                           </ul>
                         </div>
                       )}
-
-                      {org.coveragePreviewNote && (
-                        <p className="text-[11px] text-[#64748B] bg-[#F8FAFC] border-l-2 border-[#00B4D8] px-3 py-2 leading-relaxed">
-                          {t(org.coveragePreviewNote, lang)}
-                        </p>
-                      )}
                     </div>
 
-                    <div className="pt-3 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
-                      {org.localStorySlug ? (
-                        <Link
-                          to={`/work/${org.localStorySlug}`}
-                          className="inline-flex items-center gap-1 text-[#0B1F3F] font-semibold hover:text-[#00B4D8]"
-                        >
-                          <span>{lang === 'zh' ? '实拍预览' : 'Preview Frame'}</span>
-                          <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                        </Link>
-                      ) : (
-                        <span className="text-[11px] text-[#64748B]">
-                          {org.priorMemberWork
-                            ? lang === 'zh'
-                              ? '含成员过往经验'
-                              : 'Prior member experience'
-                            : lang === 'zh'
-                              ? '待资质 / 档期确认'
-                              : 'Subject to accreditation'}
-                        </span>
-                      )}
+                    {(org.localStorySlug || org.newsroomUrl) && (
+                      <div className="pt-3 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+                        {org.localStorySlug && (
+                          <Link
+                            to={`/work/${org.localStorySlug}`}
+                            className="inline-flex items-center gap-1 text-[#0B1F3F] font-semibold hover:text-[#00B4D8]"
+                          >
+                            <span>{lang === 'zh' ? '精选画面' : 'Featured Frame'}</span>
+                            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                          </Link>
+                        )}
 
-                      {org.newsroomUrl && (
-                        <a
-                          href={org.newsroomUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-[#00B4D8] hover:text-[#0B1F3F]"
-                        >
-                          <span>{lang === 'zh' ? '新闻室' : 'Newsroom'}</span>
-                          <ExternalLink className="w-3 h-3" aria-hidden="true" />
-                        </a>
-                      )}
-                    </div>
+                        {org.newsroomUrl && (
+                          <a
+                            href={org.newsroomUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 text-[#00B4D8] hover:text-[#0B1F3F] ml-auto"
+                          >
+                            <span>{lang === 'zh' ? '新闻室' : 'Newsroom'}</span>
+                            <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                          </a>
+                        )}
+                      </div>
+                    )}
                   </article>
                 ))}
               </div>
             </div>
           );
         })}
-
-        {filteredOrgs.length === 0 && (
-          <div className="border border-[#E2E8F0] bg-[#F8FAFC] p-10 text-center space-y-3">
-            <p className="font-serif text-xl font-bold text-[#0B1F3F]">
-              {lang === 'zh' ? '当前筛选条件下暂无对应条目' : 'No coverage entries match the selected filter'}
-            </p>
-            <button
-              type="button"
-              onClick={() => {
-                setSelectedTier('all');
-                setSelectedStatus('all');
-              }}
-              className="px-4 py-2 rounded bg-[#0B1F3F] text-white text-xs font-mono cursor-pointer"
-            >
-              {lang === 'zh' ? '重置筛选条件' : 'Reset Filters'}
-            </button>
-          </div>
-        )}
 
         {/* Invitation / Event Coverage CTA */}
         <div className="bg-[#0B1F3F] text-white p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">

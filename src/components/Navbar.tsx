@@ -54,9 +54,6 @@ export function Navbar({
 
   const isRouteActive = (path: string) => {
     if (path === '/') return location.pathname === '/';
-    if (path === '/equipment') {
-      return location.pathname === '/equipment' || location.pathname === '/gear';
-    }
     if (path === '/press') {
       return (
         location.pathname === '/press' ||
@@ -71,9 +68,7 @@ export function Navbar({
     { path: '/', label: t(UI_COPY.nav.home, lang) },
     { path: '/about', label: t(UI_COPY.nav.about, lang) },
     { path: '/coverage', label: t(UI_COPY.nav.coverage, lang) },
-    { path: '/equipment', label: t(UI_COPY.nav.equipment, lang) },
     { path: '/activities', label: t(UI_COPY.nav.activities, lang) },
-    { path: '/academy', label: t(UI_COPY.nav.academy, lang) },
     { path: '/press', label: t(UI_COPY.nav.press, lang) },
     { path: '/join', label: t(UI_COPY.nav.join, lang) },
   ];

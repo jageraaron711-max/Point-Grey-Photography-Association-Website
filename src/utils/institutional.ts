@@ -31,6 +31,7 @@ export interface CoverageOrganization {
   id: string;
   tier: CoverageTierId;
   name: BilingualText;
+  logoUrl?: string;
   leagueOrCategory: BilingualText;
   sportOrEventType: BilingualText;
   editorialFocus: BilingualText;

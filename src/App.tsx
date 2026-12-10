@@ -19,10 +19,8 @@ import { AboutView } from './views/AboutView';
 import { CoverageView } from './views/CoverageView';
 import { WorkDetailView } from './views/WorkDetailView';
 import { ActivitiesView } from './views/ActivitiesView';
-import { AcademyContestsView } from './views/AcademyContestsView';
 import { PressAboutView } from './views/PressAboutView';
 import { ContactView } from './views/ContactView';
-import { GearLendingView } from './views/GearLendingView';
 import { JoinView } from './views/JoinView';
 import { PoliciesView } from './views/PoliciesView';
 import { InternalWorkspaceView } from './views/InternalWorkspaceView';
@@ -139,17 +137,11 @@ function AppShell() {
           <Route path="/" element={<HomeView lang={lang} />} />
           <Route path="/about" element={<AboutView lang={lang} />} />
           <Route path="/coverage" element={<CoverageView lang={lang} />} />
-          <Route
-            path="/equipment"
-            element={<GearLendingView lang={lang} onCopySuccess={showToast} />}
-          />
-          <Route
-            path="/gear"
-            element={<GearLendingView lang={lang} onCopySuccess={showToast} />}
-          />
-          <Route path="/gears" element={<Navigate to="/equipment" replace />} />
+          <Route path="/equipment" element={<Navigate to="/" replace />} />
+          <Route path="/gear" element={<Navigate to="/" replace />} />
+          <Route path="/gears" element={<Navigate to="/" replace />} />
           <Route path="/activities" element={<ActivitiesView lang={lang} />} />
-          <Route path="/academy" element={<AcademyContestsView lang={lang} />} />
+          <Route path="/academy" element={<Navigate to="/" replace />} />
           <Route
             path="/press"
             element={<PressAboutView lang={lang} onCopySuccess={showToast} />}

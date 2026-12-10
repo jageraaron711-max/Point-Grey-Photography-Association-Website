@@ -16,9 +16,7 @@ export function Footer({ lang }: FooterProps) {
     { to: '/', label: t(UI_COPY.nav.home, lang) },
     { to: '/about', label: t(UI_COPY.nav.about, lang) },
     { to: '/coverage', label: t(UI_COPY.nav.coverage, lang) },
-    { to: '/equipment', label: t(UI_COPY.nav.equipment, lang) },
     { to: '/activities', label: t(UI_COPY.nav.activities, lang) },
-    { to: '/academy', label: t(UI_COPY.nav.academy, lang) },
     { to: '/press', label: t(UI_COPY.nav.press, lang) },
     { to: '/join', label: t(UI_COPY.nav.join, lang) },
   ];

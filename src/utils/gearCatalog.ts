@@ -1,9 +1,20 @@
 import type { BilingualText, Language } from './archiveFilter';
 
-export type GearCategory = 'body' | 'lens' | 'accessories';
+export type GearCategory = 'dji' | 'camera' | 'lens' | 'accessories';
 export type GearCategoryFilter = 'all' | GearCategory;
 
-export type GearSubcategory = 'sony-body' | 'sony-zoom' | 'sony-prime' | 'dji';
+export type GearSubcategory =
+  | 'dji-system'
+  | 'sony-camera'
+  | 'canon-film'
+  | 'instant-camera'
+  | 'sony-zoom'
+  | 'sony-prime'
+  | 'canon-zoom'
+  | 'tripod-monopod'
+  | 'battery'
+  | 'grip'
+  | 'film-roll';
 
 export type GearSubcategoryFilter = 'all' | GearSubcategory;
 
@@ -20,8 +31,8 @@ export interface GearItem {
   availability: GearAvailability;
   /** Daily lending fee in CAD, or null for complimentary add-on / by-request quote */
   dailyRateCad: number | null;
-  /** Local uploaded product photo path */
-  imageUrl: string;
+  /** Optional local uploaded product photo path */
+  imageUrl?: string;
   name: BilingualText;
   subtitle: BilingualText;
   mountOrFormat: BilingualText;
@@ -30,7 +41,8 @@ export interface GearItem {
 }
 
 export interface GearInventoryByCategory {
-  body: GearItem[];
+  dji: GearItem[];
+  camera: GearItem[];
   lens: GearItem[];
   accessories: GearItem[];
 }
@@ -60,40 +72,64 @@ export interface RentalEstimate {
   hasQuoteItems: boolean;
 }
 
+export interface GroupedGearSection {
+  category: GearCategory;
+  items: GearItem[];
+  subgroups: {
+    subcategory: GearSubcategory;
+    items: GearItem[];
+  }[];
+}
+
+export const GEAR_SECTION_ORDER: GearCategory[] = ['dji', 'camera', 'lens', 'accessories'];
+
 export const CATEGORY_SUBCATEGORIES: Record<GearCategory, GearSubcategory[]> = {
-  body: ['sony-body'],
-  lens: ['sony-zoom', 'sony-prime'],
-  accessories: ['dji'],
+  dji: ['dji-system'],
+  camera: ['sony-camera', 'canon-film', 'instant-camera'],
+  lens: ['sony-zoom', 'sony-prime', 'canon-zoom'],
+  accessories: ['tripod-monopod', 'battery', 'grip', 'film-roll'],
 };
 
 const VALID_SUBCATEGORIES = new Set<GearSubcategory>([
-  'sony-body',
+  'dji-system',
+  'sony-camera',
+  'canon-film',
+  'instant-camera',
   'sony-zoom',
   'sony-prime',
-  'dji',
+  'canon-zoom',
+  'tripod-monopod',
+  'battery',
+  'grip',
+  'film-roll',
 ]);
 
 export function flattenGearInventory(inventory: GearInventoryByCategory): GearItem[] {
-  return [...inventory.body, ...inventory.lens, ...inventory.accessories].filter(
-    (item) => Boolean(item.imageUrl && item.imageUrl.trim())
-  );
+  return [
+    ...inventory.dji,
+    ...inventory.camera,
+    ...inventory.lens,
+    ...inventory.accessories,
+  ];
 }
 
 export function parseGearCategoryParam(search: string): GearCategoryFilter {
   const params = new URLSearchParams(search);
   const raw = params.get('category');
-  if (raw === 'body' || raw === 'lens' || raw === 'accessories') {
+  if (raw === 'dji' || raw === 'camera' || raw === 'lens' || raw === 'accessories') {
     return raw;
   }
-  if (raw === 'bodies' || raw === 'cameras') return 'body';
+  if (raw === 'body' || raw === 'bodies' || raw === 'cameras') return 'camera';
   if (raw === 'lenses') return 'lens';
-  if (raw === 'assets') return 'accessories';
+  if (raw === 'assets' || raw === 'accessory') return 'accessories';
   return 'all';
 }
 
 export function parseGearSubcategoryParam(search: string): GearSubcategoryFilter {
   const params = new URLSearchParams(search);
   const raw = params.get('sub');
+  if (raw === 'sony-body') return 'sony-camera';
+  if (raw === 'dji') return 'dji-system';
   if (raw && VALID_SUBCATEGORIES.has(raw as GearSubcategory)) {
     return raw as GearSubcategory;
   }
@@ -101,38 +137,50 @@ export function parseGearSubcategoryParam(search: string): GearSubcategoryFilter
 }
 
 export function getParentCategoryForSubcategory(sub: GearSubcategory): GearCategory {
-  if (sub === 'sony-body') return 'body';
-  if (sub === 'sony-zoom' || sub === 'sony-prime') return 'lens';
+  if (sub === 'dji-system') return 'dji';
+  if (sub === 'sony-camera' || sub === 'canon-film' || sub === 'instant-camera') return 'camera';
+  if (sub === 'sony-zoom' || sub === 'sony-prime' || sub === 'canon-zoom') return 'lens';
   return 'accessories';
 }
 
 export function getGearCategoryCounts(items: GearItem[]): {
   total: number;
-  body: number;
+  dji: number;
+  camera: number;
   lens: number;
   accessories: number;
   subcategories: Record<GearSubcategory, number>;
 } {
-  let body = 0;
+  let dji = 0;
+  let camera = 0;
   let lens = 0;
   let accessories = 0;
   const subcategories: Record<GearSubcategory, number> = {
-    'sony-body': 0,
+    'dji-system': 0,
+    'sony-camera': 0,
+    'canon-film': 0,
+    'instant-camera': 0,
     'sony-zoom': 0,
     'sony-prime': 0,
-    dji: 0,
+    'canon-zoom': 0,
+    'tripod-monopod': 0,
+    battery: 0,
+    grip: 0,
+    'film-roll': 0,
   };
 
   for (const item of items) {
-    if (item.category === 'body') body += 1;
+    if (item.category === 'dji') dji += 1;
+    else if (item.category === 'camera') camera += 1;
     else if (item.category === 'lens') lens += 1;
     else if (item.category === 'accessories') accessories += 1;
+
     if (item.subcategory in subcategories) {
       subcategories[item.subcategory] += 1;
     }
   }
 
-  return { total: items.length, body, lens, accessories, subcategories };
+  return { total: items.length, dji, camera, lens, accessories, subcategories };
 }
 
 export function filterGearItems(
@@ -160,6 +208,7 @@ export function filterGearItems(
     const haystack = [
       item.code,
       item.brand,
+      item.category,
       item.subcategory,
       item.name.en,
       item.name.zh,
@@ -177,6 +226,30 @@ export function filterGearItems(
 
     return haystack.includes(q);
   });
+}
+
+export function groupGearBySectionAndSubcategory(items: GearItem[]): GroupedGearSection[] {
+  const sections: GroupedGearSection[] = [];
+
+  for (const category of GEAR_SECTION_ORDER) {
+    const categoryItems = items.filter((item) => item.category === category);
+    if (categoryItems.length === 0) continue;
+
+    const subgroups = CATEGORY_SUBCATEGORIES[category]
+      .map((subcategory) => ({
+        subcategory,
+        items: categoryItems.filter((item) => item.subcategory === subcategory),
+      }))
+      .filter((group) => group.items.length > 0);
+
+    sections.push({
+      category,
+      items: categoryItems,
+      subgroups,
+    });
+  }
+
+  return sections;
 }
 
 export function calculateRentalDays(startDate: string, endDate: string): number {
@@ -224,8 +297,8 @@ export function validateGearRequest(input: GearRequestFormInput): GearRequestVal
 
   if (input.selectedIds.length === 0) {
     errors.selectedIds = {
-      en: 'Select at least one camera body, lens, or accessory to submit a loan request.',
-      zh: '请先在左侧器材表中至少选择一项相机、镜头或配件。',
+      en: 'Select at least one DJI system, camera, lens, or accessory to submit a loan request.',
+      zh: '请先在左侧器材清单中至少勾选一项 DJI 设备、相机、镜头或配件。',
     };
   }
 
@@ -320,7 +393,7 @@ export function formatGearRequestSummary(
               }`
           ),
           `预估费用：$${estimate.estimatedTotalCad} CAD（日租金合计 $${estimate.dailySubtotalCad} × ${estimate.days} 天${
-            estimate.hasQuoteItems ? '，另含随单配套项' : ''
+            estimate.hasQuoteItems ? '，另含按需确认项' : ''
           }）`,
           `拍摄 / 外拍说明：${input.purpose.trim()}`,
         ]
@@ -344,7 +417,7 @@ export function formatGearRequestSummary(
           `Estimated Total: $${estimate.estimatedTotalCad} CAD ($${estimate.dailySubtotalCad}/day × ${
             estimate.days
           } day${estimate.days > 1 ? 's' : ''}${
-            estimate.hasQuoteItems ? ' + add-on item(s)' : ''
+            estimate.hasQuoteItems ? ' + by-request item(s)' : ''
           })`,
           `Shoot / Assignment Note: ${input.purpose.trim()}`,
         ];

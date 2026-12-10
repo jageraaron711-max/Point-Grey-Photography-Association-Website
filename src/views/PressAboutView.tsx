@@ -18,7 +18,6 @@ import {
   t,
 } from '../data/siteConfig';
 import {
-  DEPARTMENTS_DATA,
   GOVERNANCE_OVERSIGHT,
   INSTITUTIONAL_IDENTITY,
   INSTITUTIONAL_POLICIES,
@@ -248,17 +247,17 @@ export function PressAboutView({ lang, onCopySuccess }: PressAboutViewProps) {
               {lang === 'zh' ? '01 · 编辑与管理名录' : '01 · VERIFIED MASTHEAD'}
             </p>
             <h2 className="font-serif text-3xl font-bold text-[#0B1F3F]">
-              {lang === 'zh' ? '已确认核心负责人与部门治理状态' : 'Confirmed Leadership & Departmental Oversight'}
+              {lang === 'zh' ? '已确认核心负责人' : 'Confirmed Executive Leadership'}
             </h2>
             <p className="text-sm text-[#475569] leading-relaxed">
               {lang === 'zh'
                 ? '为便于赛事主办方核验出勤记者与官方信函，本名录严格仅列出已确认的负责人信息。'
-                : 'To give communications directors reliable verification, this masthead publishes only confirmed executive leadership and transparent departmental statuses.'}
+                : 'To give communications directors reliable verification, this masthead publishes only confirmed executive leadership.'}
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            <article className="lg:col-span-6 border border-[#0B1F3F] p-6 sm:p-7 bg-white space-y-4">
+          <div className="max-w-3xl">
+            <article className="border border-[#0B1F3F] p-6 sm:p-7 bg-white space-y-4">
               <div className="flex items-center gap-4">
                 <div className="w-12 h-12 rounded bg-[#0B1F3F] text-white font-serif font-bold text-lg flex items-center justify-center shrink-0">
                   {GOVERNANCE_OVERSIGHT.executiveLead.initials}
@@ -300,31 +299,6 @@ export function PressAboutView({ lang, onCopySuccess }: PressAboutViewProps) {
                 </a>
               </div>
             </article>
-
-            <div className="lg:col-span-6 border border-[#E2E8F0] bg-[#F8FAFC] p-6 sm:p-7 space-y-4">
-              <p className="font-mono text-[11px] uppercase tracking-wider text-[#64748B] font-semibold">
-                {lang === 'zh' ? '部门负责人状态一览' : 'DEPARTMENT LEADERSHIP STATUS'}
-              </p>
-              <div className="divide-y divide-[#E2E8F0]">
-                {DEPARTMENTS_DATA.map((dept) => (
-                  <div key={dept.id} className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs">
-                    <span className="font-semibold text-[#0B1F3F]">{t(dept.name, lang)}</span>
-                    <span className="font-mono text-[#64748B]">
-                      {dept.leadName
-                        ? `${dept.leadName} (${lang === 'zh' ? '直接分管' : 'Executive Oversight'})`
-                        : lang === 'zh'
-                          ? '待确认任命'
-                          : 'Pending Confirmation'}
-                    </span>
-                  </div>
-                ))}
-              </div>
-              <p className="text-xs text-[#64748B] pt-2">
-                {lang === 'zh'
-                  ? '理事会（Board of Directors）治理架构正配合 BC 省非营利组织注册筹备中。'
-                  : 'Board of Directors governance structure is in formation alongside BC non-profit society registration preparation.'}
-              </p>
-            </div>
           </div>
         </section>
 

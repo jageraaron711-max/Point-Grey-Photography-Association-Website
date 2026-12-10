@@ -98,8 +98,8 @@ export function AboutView({ lang }: AboutViewProps) {
                   </p>
                   <p className="text-[#475569]">
                     {lang === 'zh'
-                      ? '承载机构介绍、组织治理、报道方向、专业设备展示、协会活动、PGPA Academy、媒体合作与青年招募。'
-                      : 'Institutional identity, governance structure, coverage scope, equipment capabilities, activities, Academy, media relations, and recruitment.'}
+                      ? '承载机构介绍、组织治理、报道方向、协会活动、媒体合作与青年招募。'
+                      : 'Institutional identity, governance structure, coverage scope, activities, media relations, and youth recruitment.'}
                   </p>
                 </div>
                 <div className="space-y-1">

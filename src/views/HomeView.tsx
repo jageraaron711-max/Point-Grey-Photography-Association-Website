@@ -11,12 +11,10 @@ import {
 } from 'lucide-react';
 import { EXTERNAL_LINKS, t } from '../data/siteConfig';
 import {
-  ACADEMY_TRAINING_TRACKS,
   CORE_FOCUS_PILLARS,
   COVERAGE_ORGANIZATIONS,
   COVERAGE_TIERS,
   DEPARTMENTS_DATA,
-  EQUIPMENT_SHOWCASE_ITEMS,
   FEATURED_MEDIA_FRAMES,
   GOVERNANCE_OVERSIGHT,
   HERO_IMAGES,
@@ -49,13 +47,6 @@ export function HomeView({ lang }: HomeViewProps) {
     0,
     2
   );
-
-  const previewEquipment = [
-    EQUIPMENT_SHOWCASE_ITEMS.find((i) => i.id === 'eq-a7r6'),
-    EQUIPMENT_SHOWCASE_ITEMS.find((i) => i.id === 'eq-200-600'),
-    EQUIPMENT_SHOWCASE_ITEMS.find((i) => i.id === 'eq-rs4pro'),
-    EQUIPMENT_SHOWCASE_ITEMS.find((i) => i.id === 'eq-mavic3pro'),
-  ].filter((item): item is NonNullable<typeof item> => Boolean(item));
 
   const whoWeAreAttributes = [
     {
@@ -102,19 +93,10 @@ export function HomeView({ lang }: HomeViewProps) {
       code: '06',
       title: { en: 'Youth Development', zh: '青年培养与实践' },
       desc: {
-        en: 'Workshops, accreditation literacy, and real field mentorship through PGPA Academy.',
-        zh: '通过 PGPA Academy 工作坊、资质合规培训与一线带教培养新人。',
+        en: 'Workshops, accreditation literacy, and hands-on field mentorship for emerging youth creators.',
+        zh: '通过实务工作坊、资质合规培训与一线带教培养新一代青年创作者。',
       },
     },
-  ];
-
-  const capabilityCategories = [
-    { en: 'Photography Systems', zh: '全画幅摄影系统' },
-    { en: 'Cinema & Hybrid Video', zh: '影视与双修摄制' },
-    { en: 'Super-Telephoto Optics', zh: '超长焦与定焦光学' },
-    { en: 'Stabilization & Aerial', zh: '三轴稳定与航拍' },
-    { en: 'Field Audio & Lighting', zh: '同期收音与布光规划' },
-    { en: 'Editorial Post Workflow', zh: '新闻选片与 4K 后期' },
   ];
 
   const pressHubItems = [
@@ -509,8 +491,8 @@ export function HomeView({ lang }: HomeViewProps) {
               </p>
               <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#0B1F3F] tracking-tight">
                 {lang === 'zh'
-                  ? '大温哥华体育与青年赛事报道体系'
-                  : 'Planned & Active Coverage Across Metro Vancouver'}
+                  ? '大温哥华体育与青年赛事报道范围'
+                  : 'Our Coverage Across Metro Vancouver'}
               </h2>
             </div>
 
@@ -542,14 +524,30 @@ export function HomeView({ lang }: HomeViewProps) {
                       {t(tier.description, lang)}
                     </p>
                   </div>
-                  <div className="lg:col-span-8 flex flex-wrap gap-x-6 gap-y-2.5 items-center pt-1">
+                  <div className="lg:col-span-8 flex flex-wrap gap-x-6 gap-y-3 items-center pt-1">
                     {orgs.map((org) => (
-                      <div key={org.id} className="inline-flex items-baseline gap-1.5">
-                        <span className="text-sm font-medium text-[#0B1F3F]">
-                          {t(org.name, lang)}
-                        </span>
-                        <span className="font-mono text-[10px] uppercase text-[#64748B]">
-                          ({org.leagueOrCategory.en.split('/')[0].trim()})
+                      <div key={org.id} className="inline-flex items-center gap-2">
+                        {org.logoUrl && (
+                          <span
+                            data-keep-light="true"
+                            className="w-7 h-7 rounded bg-white border border-[#E2E8F0] p-0.5 inline-flex items-center justify-center shrink-0"
+                          >
+                            <img
+                              src={org.logoUrl}
+                              alt={`${org.name.en} logo`}
+                              loading="lazy"
+                              decoding="async"
+                              className="w-full h-full object-contain"
+                            />
+                          </span>
+                        )}
+                        <span className="inline-flex items-baseline gap-1.5">
+                          <span className="text-sm font-medium text-[#0B1F3F]">
+                            {t(org.name, lang)}
+                          </span>
+                          <span className="font-mono text-[10px] uppercase text-[#64748B]">
+                            ({org.leagueOrCategory.en.split('/')[0].trim()})
+                          </span>
                         </span>
                       </div>
                     ))}
@@ -561,8 +559,8 @@ export function HomeView({ lang }: HomeViewProps) {
 
           <p className="text-xs text-[#64748B]">
             {lang === 'zh'
-              ? '透明声明：上述联赛、俱乐部与青年活动列表反映 PGPA 的编辑报道范围与计划报道对象，不代表官方合作伙伴关系或已自动获得所有赛事媒体资质。'
-              : 'Transparency Notice: Organizations listed above represent PGPA’s editorial coverage scope and planned targets, and do not imply official partnerships or automatic league accreditation.'}
+              ? '透明声明：上述联赛、俱乐部与青年活动列表反映 PGPA 的编辑报道范围，不代表官方合作伙伴关系或背书。'
+              : 'Transparency Notice: Organizations listed above represent PGPA’s editorial coverage scope and reporting beats, and do not imply official partnerships or endorsement.'}
           </p>
         </div>
       </section>
@@ -856,188 +854,75 @@ export function HomeView({ lang }: HomeViewProps) {
       </section>
 
       {/* =====================================================================
-          SECTION 8 — EQUIPMENT & PRODUCTION (Sony Alpha / Cinema Line Inspired)
+          SECTION 8 — ACTIVITIES
          ===================================================================== */}
-      <section className="bg-[#07152D] text-white border-b border-white/10">
+      <section className="bg-white border-b border-[#E2E8F0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20 space-y-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2 max-w-2xl">
               <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#00B4D8] font-semibold">
-                {lang === 'zh' ? '07 · 设备与影视制作能力' : '07 · EQUIPMENT & PRODUCTION'}
+                {lang === 'zh' ? '07 · 协会活动与实践' : '07 · ACTIVITIES'}
               </p>
-              <h2 className="font-serif text-3xl sm:text-4xl font-bold text-white tracking-tight">
-                {lang === 'zh'
-                  ? '专业影像系统与制作能力体系'
-                  : 'Field-Proven Imaging & Production Systems'}
+              <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#0B1F3F] tracking-tight">
+                {lang === 'zh' ? '工作坊、成员外拍与赛事实践' : 'Workshops, Outings & Field Assignments'}
               </h2>
-              <p className="text-sm text-slate-300 leading-relaxed">
-                {lang === 'zh'
-                  ? '基于 Sony Alpha 全画幅机身、G 大师超长焦光学与 DJI 影视稳定系统，支撑大温体育赛场与大型青年活动的多机位平面及纪录短片交付。'
-                  : 'Built around Sony Alpha full-frame imaging, super-telephoto sports optics, and DJI cinema stabilization to deliver reliable multi-angle coverage.'}
-              </p>
             </div>
 
             <Link
-              to="/equipment"
-              data-keep-light="true"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-white text-[#0B1F3F] text-sm font-semibold hover:bg-slate-100 transition-colors self-start md:self-auto"
+              to="/activities"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#0B1F3F] hover:text-[#00B4D8] transition-colors self-start md:self-auto"
             >
-              <span>{lang === 'zh' ? '探索全部设备与能力' : 'Explore Our Equipment'}</span>
+              <span>{lang === 'zh' ? '浏览全部协会活动' : 'Explore Activities'}</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
           </div>
 
-          {/* 6 Capability Pillars Strip */}
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
-            {capabilityCategories.map((cap, idx) => (
-              <div
-                key={idx}
-                className="px-4 py-3 border border-white/15 bg-white/[0.03] text-xs font-mono text-slate-200"
-              >
-                <span className="text-[#00B4D8] block text-[10px] mb-1">0{idx + 1}</span>
-                <span>{t(cap, lang)}</span>
-              </div>
-            ))}
-          </div>
-
-          {/* 4 Featured Equipment Systems on Clean White Studio Trays */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {previewEquipment.map((item) => (
-              <Link
-                key={item.id}
-                to="/equipment"
-                className="group border border-white/15 bg-[#0B1F3F]/75 hover:border-[#00B4D8] transition-colors flex flex-col"
-              >
-                <div
-                  data-keep-light="true"
-                  className="bg-white h-44 p-5 flex items-center justify-center overflow-hidden"
-                >
-                  {item.imageUrl && (
-                    <img
-                      src={item.imageUrl}
-                      alt={t(item.name, lang)}
-                      loading="lazy"
-                      className="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300"
-                    />
-                  )}
-                </div>
-                <div className="p-4 space-y-1.5 flex-1">
-                  <p className="font-mono text-[10px] uppercase tracking-wider text-[#7DD3FC]">
-                    {item.brand} · {item.code}
-                  </p>
-                  <h3 className="font-serif text-base font-bold text-white leading-snug">
-                    {t(item.name, lang)}
-                  </h3>
-                  <p className="text-xs text-slate-300 line-clamp-2">
-                    {t(item.primaryUse, lang)}
-                  </p>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* =====================================================================
-          SECTION 9 — ACTIVITIES & ACADEMY
-         ===================================================================== */}
-      <section className="bg-white border-b border-[#E2E8F0]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-            {/* Activities Summary */}
-            <div className="lg:col-span-7 space-y-6">
-              <div className="space-y-2">
-                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#00B4D8] font-semibold">
-                  {lang === 'zh' ? '08 · 协会活动与实践' : '08 · ACTIVITIES'}
-                </p>
-                <h2 className="font-serif text-3xl font-bold text-[#0B1F3F]">
-                  {lang === 'zh' ? '工作坊、成员外拍与赛事实践' : 'Workshops, Outings & Field Assignments'}
-                </h2>
-              </div>
-
-              <div className="space-y-4">
-                <p className="font-mono text-[11px] uppercase tracking-wider text-[#64748B]">
-                  {lang === 'zh' ? '近期计划活动 · UPCOMING' : 'UPCOMING ACTIVITIES'}
-                </p>
-                <div className="divide-y divide-[#E2E8F0] border-t border-b border-[#E2E8F0]">
-                  {upcomingActivities.map((act) => (
-                    <div key={act.id} className="py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
-                      <div className="space-y-1">
-                        <h3 className="font-serif text-base font-bold text-[#0B1F3F]">
-                          {t(act.title, lang)}
-                        </h3>
-                        <p className="text-xs text-[#475569]">{t(act.location, lang)}</p>
-                      </div>
-                      <span className="font-mono text-[11px] text-[#00B4D8] shrink-0">
-                        {act.date}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-
-                <p className="font-mono text-[11px] uppercase tracking-wider text-[#64748B] pt-2">
-                  {lang === 'zh' ? '已完成实践记录 · COMPLETED' : 'COMPLETED RECORD'}
-                </p>
-                <div className="divide-y divide-[#E2E8F0] border-t border-b border-[#E2E8F0]">
-                  {completedActivities.map((act) => (
-                    <div key={act.id} className="py-3.5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
-                      <span className="text-sm font-medium text-[#0B1F3F]">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+            <div className="space-y-4">
+              <p className="font-mono text-[11px] uppercase tracking-wider text-[#64748B]">
+                {lang === 'zh' ? '近期计划活动 · UPCOMING' : 'UPCOMING ACTIVITIES'}
+              </p>
+              <div className="divide-y divide-[#E2E8F0] border-t border-b border-[#E2E8F0]">
+                {upcomingActivities.map((act) => (
+                  <div
+                    key={act.id}
+                    className="py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2"
+                  >
+                    <div className="space-y-1">
+                      <h3 className="font-serif text-base font-bold text-[#0B1F3F]">
                         {t(act.title, lang)}
-                      </span>
-                      <span className="font-mono text-[11px] text-[#64748B] shrink-0">
-                        {act.date}
-                      </span>
+                      </h3>
+                      <p className="text-xs text-[#475569]">{t(act.location, lang)}</p>
                     </div>
-                  ))}
-                </div>
-              </div>
-
-              <div>
-                <Link
-                  to="/activities"
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-[#0B1F3F] hover:text-[#00B4D8] transition-colors"
-                >
-                  <span>{lang === 'zh' ? '浏览全部协会活动' : 'Explore Activities'}</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
-
-            {/* PGPA Academy Summary */}
-            <div className="lg:col-span-5 bg-[#F8FAFC] border border-[#E2E8F0] p-7 flex flex-col justify-between space-y-6">
-              <div className="space-y-3">
-                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#B89758] font-semibold">
-                  PGPA ACADEMY
-                </p>
-                <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#0B1F3F]">
-                  {lang === 'zh'
-                    ? '新一代青年视觉记者培养体系'
-                    : 'Youth Journalism & Filmmaking Training'}
-                </h2>
-                <p className="text-sm text-[#475569] leading-relaxed">
-                  {lang === 'zh'
-                    ? '面向大温哥华青年创作者，系统覆盖摄影基础、体育摄影、新闻摄影、影视制作、后期编辑、媒体资质合规、职业素养与导师带教八大方向。'
-                    : 'Structured youth development spanning eight practical tracks from camera fundamentals and sports photojournalism to accreditation literacy and mentorship.'}
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t border-[#E2E8F0]">
-                {ACADEMY_TRAINING_TRACKS.map((track) => (
-                  <div key={track.id} className="text-xs text-[#0B1F3F] flex items-baseline gap-2">
-                    <span className="font-mono text-[10px] text-[#00B4D8]">{track.code}</span>
-                    <span className="font-medium">{t(track.title, lang)}</span>
+                    <span className="font-mono text-[11px] text-[#00B4D8] shrink-0">
+                      {act.date}
+                    </span>
                   </div>
                 ))}
               </div>
+            </div>
 
-              <div>
-                <Link
-                  to="/academy"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-[#0B1F3F] text-white text-sm font-semibold hover:bg-[#132E5B] transition-colors"
-                >
-                  <span>{lang === 'zh' ? '进入 PGPA Academy' : 'PGPA Academy'}</span>
-                  <ArrowRight className="w-4 h-4 text-[#00B4D8]" aria-hidden="true" />
-                </Link>
+            <div className="space-y-4">
+              <p className="font-mono text-[11px] uppercase tracking-wider text-[#64748B]">
+                {lang === 'zh' ? '已完成实践记录 · COMPLETED' : 'COMPLETED RECORD'}
+              </p>
+              <div className="divide-y divide-[#E2E8F0] border-t border-b border-[#E2E8F0]">
+                {completedActivities.map((act) => (
+                  <div
+                    key={act.id}
+                    className="py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2"
+                  >
+                    <div className="space-y-1">
+                      <h3 className="font-serif text-base font-bold text-[#0B1F3F]">
+                        {t(act.title, lang)}
+                      </h3>
+                      <p className="text-xs text-[#475569]">{t(act.location, lang)}</p>
+                    </div>
+                    <span className="font-mono text-[11px] text-[#64748B] shrink-0">
+                      {act.date}
+                    </span>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
@@ -1045,14 +930,14 @@ export function HomeView({ lang }: HomeViewProps) {
       </section>
 
       {/* =====================================================================
-          SECTION 10 — PRESS & MEDIA
+          SECTION 9 — PRESS & MEDIA
          ===================================================================== */}
       <section className="bg-[#F8FAFC] border-b border-[#E2E8F0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20 space-y-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2 max-w-2xl">
               <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#00B4D8] font-semibold">
-                {lang === 'zh' ? '09 · 媒体与公关中心' : '09 · PRESS & MEDIA'}
+                {lang === 'zh' ? '08 · 媒体与公关中心' : '08 · PRESS & MEDIA'}
               </p>
               <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#0B1F3F] tracking-tight">
                 {lang === 'zh'
@@ -1096,14 +981,14 @@ export function HomeView({ lang }: HomeViewProps) {
       </section>
 
       {/* =====================================================================
-          SECTION 11 — JOIN PGPA
+          SECTION 10 — JOIN PGPA
          ===================================================================== */}
       <section className="bg-[#0B1F3F] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8 space-y-4">
               <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#7DD3FC] font-semibold">
-                {lang === 'zh' ? '10 · 加入 PGPA' : '10 · JOIN PGPA'}
+                {lang === 'zh' ? '09 · 加入 PGPA' : '09 · JOIN PGPA'}
               </p>
               <h2 className="font-serif text-3xl sm:text-4xl font-bold text-white tracking-tight">
                 {lang === 'zh'

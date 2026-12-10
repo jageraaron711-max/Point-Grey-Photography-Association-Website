@@ -454,6 +454,7 @@ export const COVERAGE_ORGANIZATIONS: CoverageOrganization[] = [
     id: 'whitecaps-fc',
     tier: 'major-pro',
     name: { en: 'Vancouver Whitecaps FC', zh: 'Vancouver Whitecaps FC' },
+    logoUrl: '/assets/teams/vancouver-whitecaps-fc.png',
     leagueOrCategory: { en: 'MLS', zh: 'MLS 美国职业足球大联盟' },
     sportOrEventType: { en: 'Men’s Professional Soccer', zh: '职业男子足球' },
     editorialFocus: {
@@ -467,6 +468,7 @@ export const COVERAGE_ORGANIZATIONS: CoverageOrganization[] = [
     id: 'bc-lions',
     tier: 'major-pro',
     name: { en: 'BC Lions', zh: 'BC Lions' },
+    logoUrl: '/assets/teams/bc-lions.png',
     leagueOrCategory: { en: 'CFL', zh: 'CFL 加拿大职业橄榄球联赛' },
     sportOrEventType: { en: 'Canadian Football', zh: '职业加拿大式橄榄球' },
     editorialFocus: {
@@ -485,6 +487,7 @@ export const COVERAGE_ORGANIZATIONS: CoverageOrganization[] = [
     id: 'vancouver-warriors',
     tier: 'major-pro',
     name: { en: 'Vancouver Warriors', zh: 'Vancouver Warriors' },
+    logoUrl: '/assets/teams/vancouver-warriors.png',
     leagueOrCategory: { en: 'NLL', zh: 'NLL 国家室内长曲棍球联赛' },
     sportOrEventType: { en: 'Box Lacrosse', zh: '职业室内长曲棍球' },
     editorialFocus: {
@@ -505,30 +508,35 @@ export const COVERAGE_ORGANIZATIONS: CoverageOrganization[] = [
     id: 'vancouver-fc',
     tier: 'local-pro-academy',
     name: { en: 'Vancouver FC', zh: 'Vancouver FC' },
+    logoUrl: '/assets/teams/vancouver-fc.png',
     leagueOrCategory: { en: 'CPL', zh: 'CPL 加拿大足球超级联赛' },
     sportOrEventType: { en: 'Men’s Professional Soccer', zh: '本土职业男子足球' },
     editorialFocus: {
       en: 'Outdoor stadium matchday photojournalism and community football stories at Willoughby Stadium.',
       zh: '兰里 Willoughby 球场户外足球边线摄影与本土职业足球社区故事。',
     },
-    status: 'planned',
+    status: 'covered',
+    coveragePreviewNote: {
+      en: 'Photographed CPL matchday sideline action at Willoughby Community Park Stadium.',
+      zh: '已完成兰里 Willoughby 球场 CPL 比赛日实地边线拍摄。',
+    },
     newsroomUrl: 'https://pgpavisualnewsroom.netlify.app/',
   },
   {
     id: 'vancouver-rise-fc',
     tier: 'local-pro-academy',
     name: { en: 'Vancouver Rise FC', zh: 'Vancouver Rise FC' },
+    logoUrl: '/assets/teams/vancouver-rise-fc.png',
     leagueOrCategory: { en: 'NSL', zh: 'NSL 加拿大女子职业足球超级联赛' },
     sportOrEventType: { en: 'Women’s Professional Soccer', zh: '女子职业足球' },
     editorialFocus: {
       en: 'Touchline action photography and documentary coverage of women’s professional soccer at Swangard Stadium.',
       zh: '斯旺加德体育场女子职业足球边线新闻摄影与纪实专题报道。',
     },
-    status: 'planned',
-    priorMemberWork: true,
+    status: 'covered',
     coveragePreviewNote: {
-      en: 'Prior member Swangard touchline portfolio; institutional NSL coverage planned subject to accreditation.',
-      zh: '具备创始人过往斯旺加德体育场边线实拍积累；机构正式赛季报道待媒体证审批。',
+      en: 'Photographed NSL matchday touchline coverage at Swangard Stadium.',
+      zh: '已完成斯旺加德体育场 NSL 女子职业足球赛场边线实拍。',
     },
     newsroomUrl: 'https://pgpavisualnewsroom.netlify.app/',
   },
@@ -536,17 +544,17 @@ export const COVERAGE_ORGANIZATIONS: CoverageOrganization[] = [
     id: 'vancouver-canadians',
     tier: 'local-pro-academy',
     name: { en: 'Vancouver Canadians', zh: 'Vancouver Canadians' },
+    logoUrl: '/assets/teams/vancouver-canadians.png',
     leagueOrCategory: { en: 'MiLB', zh: 'MiLB 高阶 A 级职业棒球' },
     sportOrEventType: { en: 'Professional Baseball', zh: '职业棒球' },
     editorialFocus: {
       en: 'Golden-hour pitching mechanics, infield action, and heritage ballpark photography at Nat Bailey Stadium.',
       zh: '纳特贝利历史球场黄昏自然光投打动作与经典球场纪实平面。',
     },
-    status: 'planned',
-    priorMemberWork: true,
+    status: 'covered',
     coveragePreviewNote: {
-      en: 'Prior member ballpark archive available; PGPA institutional coverage planned subject to team approval.',
-      zh: '已收录创始人过往球场实拍档案；PGPA 机构合作报道待俱乐部审核确认。',
+      en: 'Photographed MiLB ballpark fixtures and golden-hour pitching stills at Nat Bailey Stadium.',
+      zh: '已完成纳特贝利球场职业棒球赛事及黄昏投打实拍记录。',
     },
     localStorySlug: 'vancouver-ballpark-dusk-essay',
     newsroomUrl: 'https://pgpavisualnewsroom.netlify.app/',
@@ -555,39 +563,54 @@ export const COVERAGE_ORGANIZATIONS: CoverageOrganization[] = [
     id: 'vancouver-goldeneyes',
     tier: 'local-pro-academy',
     name: { en: 'Vancouver Goldeneyes', zh: 'Vancouver Goldeneyes' },
+    logoUrl: '/assets/teams/vancouver-goldeneyes.png',
     leagueOrCategory: { en: 'PWHL', zh: 'PWHL 女子职业冰球联赛' },
     sportOrEventType: { en: 'Women’s Professional Ice Hockey', zh: '女子职业冰球' },
     editorialFocus: {
       en: 'High-speed arena ice hockey photojournalism and feature coverage of Vancouver’s PWHL franchise.',
-      zh: '温哥华 PWHL 女子职业冰球队高速冰场摄影与人物专题报道计划。',
+      zh: '温哥华 PWHL 女子职业冰球队高速冰场摄影与人物专题报道。',
     },
-    status: 'planned',
+    status: 'covered',
+    coveragePreviewNote: {
+      en: 'Photographed arena ice hockey action covering Vancouver’s PWHL franchise.',
+      zh: '已完成温哥华 PWHL 女子职业冰球队现场冰场实拍。',
+    },
     newsroomUrl: 'https://pgpavisualnewsroom.netlify.app/',
   },
   {
     id: 'whitecaps-fc-2',
     tier: 'local-pro-academy',
     name: { en: 'Whitecaps FC 2', zh: 'Whitecaps FC 2' },
+    logoUrl: '/assets/teams/whitecaps-fc-2.png',
     leagueOrCategory: { en: 'MLS NEXT Pro', zh: 'MLS NEXT Pro 发展联盟' },
     sportOrEventType: { en: 'Professional Development Soccer', zh: '职业梯队发展联赛足球' },
     editorialFocus: {
       en: 'Emerging player development stories and pitch-level match stills across Metro Vancouver.',
       zh: '聚焦青年职业球员成长历程与大温哥华赛场近距离平面报道。',
     },
-    status: 'planned',
+    status: 'covered',
+    coveragePreviewNote: {
+      en: 'Photographed MLS NEXT Pro pitch-level matchday stills across Metro Vancouver.',
+      zh: '已完成大温哥华地区 MLS NEXT Pro 梯队赛事赛场实拍。',
+    },
     newsroomUrl: 'https://pgpavisualnewsroom.netlify.app/',
   },
   {
     id: 'whitecaps-academy',
     tier: 'local-pro-academy',
     name: { en: 'Whitecaps FC Academy', zh: 'Whitecaps FC Academy' },
+    logoUrl: '/assets/teams/whitecaps-fc-academy.png',
     leagueOrCategory: { en: 'MLS NEXT / Youth Academy', zh: 'MLS NEXT 青训学院' },
     sportOrEventType: { en: 'Elite Youth Soccer', zh: '精英青年足球青训' },
     editorialFocus: {
       en: 'Youth pathway coverage, tournament stills, and athlete development storytelling.',
       zh: '记录本土精英青少年足球青训赛事与成长纪实。',
     },
-    status: 'planned',
+    status: 'covered',
+    coveragePreviewNote: {
+      en: 'Photographed Whitecaps FC Academy youth pathway matches and tournament stills.',
+      zh: '已完成 Whitecaps FC Academy 青训赛事与锦标赛实拍。',
+    },
     newsroomUrl: 'https://pgpavisualnewsroom.netlify.app/',
   },
 
@@ -596,6 +619,7 @@ export const COVERAGE_ORGANIZATIONS: CoverageOrganization[] = [
     id: 'ubc-thunderbirds',
     tier: 'university',
     name: { en: 'UBC Thunderbirds', zh: 'UBC Thunderbirds 雷鸟校队' },
+    logoUrl: '/assets/teams/ubc-thunderbirds.png',
     leagueOrCategory: { en: 'U SPORTS / Canada West', zh: 'U SPORTS / 加拿大西部高校联盟' },
     sportOrEventType: { en: 'Collegiate Varsity Athletics', zh: '大学高水平竞技体育' },
     editorialFocus: {
@@ -620,6 +644,7 @@ export const COVERAGE_ORGANIZATIONS: CoverageOrganization[] = [
     id: 'vssaa',
     tier: 'school',
     name: { en: 'VSSAA', zh: 'VSSAA 温哥华中学体育协会' },
+    logoUrl: '/assets/teams/vssaa.png',
     leagueOrCategory: { en: 'Vancouver Secondary Schools Athletic Association', zh: '温哥华公立中学体育联盟' },
     sportOrEventType: { en: 'Secondary School Athletics', zh: '中学联赛与锦标赛' },
     editorialFocus: {
@@ -633,6 +658,7 @@ export const COVERAGE_ORGANIZATIONS: CoverageOrganization[] = [
     id: 'bc-school-sports',
     tier: 'school',
     name: { en: 'BC School Sports', zh: 'BC School Sports 省中学体育赛事' },
+    logoUrl: '/assets/teams/bc-school-sports.png',
     leagueOrCategory: { en: 'Provincial High School Championships', zh: 'BC 省中学锦标赛体系' },
     sportOrEventType: { en: 'Provincial Youth Sports', zh: '省级青少年体育赛事' },
     editorialFocus: {
@@ -646,6 +672,7 @@ export const COVERAGE_ORGANIZATIONS: CoverageOrganization[] = [
     id: 'point-grey-hounds',
     tier: 'school',
     name: { en: 'Point Grey Hounds', zh: 'Point Grey Hounds 校队赛事' },
+    logoUrl: '/assets/teams/point-grey-hounds.png',
     leagueOrCategory: { en: 'Independent Local School Sports Coverage', zh: '独立报道 · 社区中学体育' },
     sportOrEventType: { en: 'Secondary School Athletics', zh: '中学竞技体育' },
     editorialFocus: {
@@ -1536,15 +1563,6 @@ export const RECRUITMENT_ROLES: RecruitmentRole[] = [
     },
   },
   {
-    id: 'photo-editor',
-    title: { en: 'Photo Editor', zh: '图片编辑（Photo Editor）' },
-    departmentId: 'photography',
-    summary: {
-      en: 'Selection, honest color calibration, IPTC metadata standards, and visual curation for galleries.',
-      zh: '负责图集选片、纪实色彩校准、IPTC 新闻图注审核与视觉编排。',
-    },
-  },
-  {
     id: 'videographer',
     title: { en: 'Videographer', zh: '影视摄像师（Videographer）' },
     departmentId: 'film-production',
@@ -1554,48 +1572,12 @@ export const RECRUITMENT_ROLES: RecruitmentRole[] = [
     },
   },
   {
-    id: 'film-editor',
-    title: { en: 'Film Editor', zh: '剪辑与后期师（Film Editor）' },
-    departmentId: 'film-production',
-    summary: {
-      en: 'Narrative assembly, sound mixing, motion titles, and clean color grading for PGPA documentary pieces.',
-      zh: '负责纪实短片叙事剪辑、声音混音、片头包装与影视级色彩精修。',
-    },
-  },
-  {
     id: 'graphic-designer',
     title: { en: 'Graphic Designer', zh: '平面与视觉设计师（Graphic Designer）' },
     departmentId: 'technology-design',
     summary: {
       en: 'Institutional typography, matchday visual templates, media kit layouts, and social editorial graphics.',
       zh: '负责协会品牌视觉延伸、赛事视觉卡片、媒体手册排版与编辑图表设计。',
-    },
-  },
-  {
-    id: 'social-media-coordinator',
-    title: { en: 'Social Media Coordinator', zh: '社媒运营专员（Social Media Coordinator）' },
-    departmentId: 'media-relations',
-    summary: {
-      en: 'Bilingual editorial distribution across Instagram, RedNotes, and community channels linking back to Visual Newsroom.',
-      zh: '统筹 Instagram、小红书等官方渠道的双语内容分发与视觉新闻室导流。',
-    },
-  },
-  {
-    id: 'web-developer',
-    title: { en: 'Web Developer', zh: '网站开发工程师（Web Developer）' },
-    departmentId: 'technology-design',
-    summary: {
-      en: 'Frontend performance, accessibility, bilingual tooling, and institutional web architecture maintenance.',
-      zh: '参与协会官方网站与视觉新闻室前端性能、无障碍体验及双语架构开发维护。',
-    },
-  },
-  {
-    id: 'media-relations-coordinator',
-    title: { en: 'Media Relations Coordinator', zh: '媒体关系专员（Media Relations Coordinator）' },
-    departmentId: 'media-relations',
-    summary: {
-      en: 'Supporting credential correspondence, host venue coordination, and institutional outreach under executive oversight.',
-      zh: '在管理层指导下协助赛事媒体证联络、主办方协调及外部媒体合作沟通。',
     },
   },
 ];
