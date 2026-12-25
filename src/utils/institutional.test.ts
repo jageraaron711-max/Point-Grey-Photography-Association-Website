@@ -8,6 +8,7 @@ import {
   getActiveHeroImages,
   getNextHeroIndex,
   requiresGuardianConsent,
+  resolveActivityState,
   validateJoinApplication,
   type CoverageOrganization,
   type EquipmentShowcaseItem,
@@ -65,10 +66,10 @@ test('filterCoverageOrganizations excludes occasional coverage from default all 
       status: 'covered',
     },
     {
-      id: 'whitecaps',
+      id: 'vancouver-fc',
       tier: 'major-pro',
-      name: { en: 'Vancouver Whitecaps FC', zh: 'Vancouver Whitecaps FC' },
-      leagueOrCategory: { en: 'MLS', zh: 'MLS' },
+      name: { en: 'Vancouver FC', zh: 'Vancouver FC' },
+      leagueOrCategory: { en: 'CPL', zh: 'CPL' },
       sportOrEventType: { en: 'Soccer', zh: '足球' },
       editorialFocus: { en: 'Matchday editorial coverage', zh: '比赛日纪实报道' },
       status: 'planned',
@@ -123,37 +124,91 @@ test('filterEquipmentShowcase filters by category, ownershipStatus, and search q
   assert.equal(filterEquipmentShowcase(items, 'lenses', 'all', '').length, 0);
 });
 
-test('filterInstitutionalActivities separates upcoming, ongoing, completed, and cancelled', () => {
-  const acts: InstitutionalActivity[] = [
-    {
-      id: 'a1',
-      status: 'upcoming',
-      category: 'workshops',
-      title: { en: 'Sideline Workshop', zh: '赛场工作坊' },
-      date: '2027-01-18',
-      location: { en: 'Vancouver', zh: '温哥华' },
-      description: { en: 'Workshop', zh: '工作坊' },
-      organizer: { en: 'PGPA', zh: 'PGPA' },
-      registrationStatus: { en: 'Open', zh: '开放报名' },
-      participationRequirements: { en: 'Open to youth', zh: '面向青年开放' },
-    },
-    {
-      id: 'a2',
-      status: 'completed',
-      category: 'outings',
-      title: { en: 'Autumn Outing', zh: '秋季外拍' },
-      date: '2026-11-02',
-      location: { en: 'Vancouver', zh: '温哥华' },
-      description: { en: 'Completed outing', zh: '已完成外拍' },
-      organizer: { en: 'PGPA', zh: 'PGPA' },
-      registrationStatus: { en: 'Completed', zh: '已结束' },
-      participationRequirements: { en: 'Members', zh: '协会成员' },
-    },
-  ];
+test('resolveActivityState handles America/Vancouver auto-expiry, tentative schedules, and manual overrides', () => {
+  const referenceNow = new Date('2026-12-21T12:00:00-08:00');
+  const pastUnconfirmedOuting: InstitutionalActivity = {
+    id: 'a-past',
+    status: 'upcoming',
+    startAtIso: '2026-12-14T07:30:00-08:00',
+    endAtIso: '2026-12-14T11:30:00-08:00',
+    category: 'outings',
+    title: { en: 'Winter Outing', zh: '冬日外拍' },
+    date: '2026-12-14 · 07:30 PST',
+    location: { en: 'Vancouver', zh: '温哥华' },
+    description: { en: 'Outing', zh: '外拍' },
+    organizer: { en: 'PGPA', zh: 'PGPA' },
+    registrationStatus: { en: 'Open', zh: '开放报名' },
+    participationRequirements: { en: 'Members', zh: '成员' },
+  };
 
-  assert.equal(filterInstitutionalActivities(acts, 'upcoming', 'all').length, 1);
-  assert.equal(filterInstitutionalActivities(acts, 'completed', 'outings').length, 1);
-  assert.equal(filterInstitutionalActivities(acts, 'cancelled', 'all').length, 0);
+  const tentativeFuture: InstitutionalActivity = {
+    id: 'a-tentative',
+    status: 'upcoming',
+    scheduleConfirmed: false,
+    startAtIso: '2027-01-18T14:00:00-08:00',
+    endAtIso: '2027-01-18T17:00:00-08:00',
+    category: 'workshops',
+    title: { en: 'Sideline Workshop', zh: '赛场工作坊' },
+    date: '2027-01-18 (Tentative)',
+    location: { en: 'Vancouver', zh: '温哥华' },
+    description: { en: 'Workshop', zh: '工作坊' },
+    organizer: { en: 'PGPA', zh: 'PGPA' },
+    registrationStatus: { en: 'Tentative', zh: '待确认' },
+    participationRequirements: { en: 'Open to youth', zh: '面向青年开放' },
+  };
+
+  const confirmedFuture: InstitutionalActivity = {
+    ...tentativeFuture,
+    id: 'a-confirmed',
+    scheduleConfirmed: true,
+  };
+
+  const cancelledOverride: InstitutionalActivity = {
+    ...confirmedFuture,
+    id: 'a-cancelled',
+    manualStatusOverride: 'cancelled',
+  };
+
+  const completedManual: InstitutionalActivity = {
+    id: 'a-completed',
+    status: 'completed',
+    category: 'outings',
+    title: { en: 'Autumn Outing', zh: '秋季外拍' },
+    date: '2026-11-02',
+    location: { en: 'Vancouver', zh: '温哥华' },
+    description: { en: 'Completed outing', zh: '已完成外拍' },
+    organizer: { en: 'PGPA', zh: 'PGPA' },
+    registrationStatus: { en: 'Completed', zh: '已结束' },
+    participationRequirements: { en: 'Members', zh: '协会成员' },
+  };
+
+  // Past event transitions to 'past' (NOT 'completed') and closes RSVP
+  const pastState = resolveActivityState(pastUnconfirmedOuting, referenceNow);
+  assert.equal(pastState.effectiveStatus, 'past');
+  assert.equal(pastState.rsvpOpen, false);
+  assert.equal(pastState.autoClosedByDeadline, true);
+
+  // Tentative future stays 'upcoming' with isTentative=true and RSVP held
+  const tentativeState = resolveActivityState(tentativeFuture, referenceNow);
+  assert.equal(tentativeState.effectiveStatus, 'upcoming');
+  assert.equal(tentativeState.isTentative, true);
+  assert.equal(tentativeState.rsvpOpen, false);
+
+  // Confirmed future opens RSVP
+  const confirmedState = resolveActivityState(confirmedFuture, referenceNow);
+  assert.equal(confirmedState.effectiveStatus, 'upcoming');
+  assert.equal(confirmedState.rsvpOpen, true);
+
+  // Manual override takes priority over time logic
+  const cancelledState = resolveActivityState(cancelledOverride, referenceNow);
+  assert.equal(cancelledState.effectiveStatus, 'cancelled');
+  assert.equal(cancelledState.rsvpOpen, false);
+
+  const acts = [pastUnconfirmedOuting, tentativeFuture, completedManual, cancelledOverride];
+  assert.equal(filterInstitutionalActivities(acts, 'past', 'all', referenceNow).length, 1);
+  assert.equal(filterInstitutionalActivities(acts, 'upcoming', 'all', referenceNow).length, 1);
+  assert.equal(filterInstitutionalActivities(acts, 'completed', 'outings', referenceNow).length, 1);
+  assert.equal(filterInstitutionalActivities(acts, 'cancelled', 'all', referenceNow).length, 1);
 });
 
 test('validateJoinApplication enforces guardian consent for minors and credential disclaimer', () => {

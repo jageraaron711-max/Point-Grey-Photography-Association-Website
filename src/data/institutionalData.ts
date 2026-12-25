@@ -93,7 +93,7 @@ export const HERO_IMAGES: HeroImageConfig[] = [
       zh: '体育新闻摄影',
     },
     storyPath: '/work/bc-lions-vs-redblacks-bc-place',
-    newsroomUrl: 'https://pgpavisualnewsroom.netlify.app/',
+    newsroomUrl: 'https://pgpavisualnewsroom.netlify.app/sports/bc-lions-ottawa-redblacks-bc-place',
   },
   {
     id: 'hero-floodlights-rain-soccer',
@@ -228,79 +228,114 @@ export interface NewsroomDispatchPreview {
   id: string;
   headline: BilingualText;
   category: BilingualText;
+  competitionLabel: BilingualText;
   date: string;
   credit: string;
   venue: BilingualText;
-  imageUrl: string;
+  /** Only set when the actual matching photo for this exact story exists in this repository */
+  imageUrl?: string;
+  /** Optional official team crest for typographic editorial cards when photos live on Visual Newsroom */
+  crestUrl?: string;
   aspectClass: string;
   newsroomUrl: string;
+  captureContext?: BilingualText;
   priorMemberWork?: boolean;
   summary: BilingualText;
 }
 
 /**
- * FROM THE VISUAL NEWSROOM
- * Curated previews linking directly to the standalone PGPA Visual Newsroom.
- * Full reports, photo galleries, and interviews live exclusively on the Newsroom platform.
+ * VERIFIED VISUAL NEWSROOM STORIES (Maintained per-article mapping)
+ * Every entry maps 1:1 to a live, verified HTTP-200 article on pgpavisualnewsroom.netlify.app.
+ * Never link one match to another match or pair unrelated event photos.
  */
 export const NEWSROOM_DISPATCH_PREVIEWS: NewsroomDispatchPreview[] = [
   {
-    id: 'nr-01',
+    id: 'nr-vancouver-fc-3-3',
     headline: {
-      en: 'BC Lions Celebration vs. Ottawa Redblacks at BC Place',
-      zh: 'BC Place 赛场直击：BC Lions 对阵 Ottawa Redblacks 庆祝瞬间',
+      en: 'Inter Toronto equalizes in stoppage time as Vancouver FC draws 3–3',
+      zh: '补时阶段遭扳平：Vancouver FC 主场 3–3 战平 Inter Toronto',
     },
-    category: { en: 'Sports Photojournalism · CFL', zh: '体育新闻摄影 · CFL' },
-    date: '2026-10-09',
+    category: { en: 'Vancouver FC', zh: 'Vancouver FC' },
+    competitionLabel: { en: 'CPL · Match Report & Photos', zh: 'CPL · 赛事报道与图集' },
+    date: '2026-09-23',
     credit: 'Aaron Peng',
-    venue: { en: 'BC Place, Vancouver', zh: '温哥华 · BC Place 体育场' },
-    imageUrl: '/assets/aistudio/DSC04002_83e1b42e.jpg',
-    aspectClass: 'aspect-video',
-    newsroomUrl: 'https://pgpavisualnewsroom.netlify.app/',
+    venue: { en: 'Willoughby Community Park · Langley', zh: '兰里 · Willoughby 社区球场' },
+    crestUrl: '/assets/teams/vancouver-fc.png',
+    aspectClass: 'aspect-[16/10]',
+    newsroomUrl: 'https://pgpavisualnewsroom.netlify.app/sports/2026-09-23-vancouver-fc-inter-toronto-3-3',
     summary: {
-      en: 'Sideline super-telephoto coverage from downtown Vancouver documenting BC Lions players celebrating on the turf.',
-      zh: '温哥华市中心 BC Place 边线超长焦实拍，记录 BC Lions 球员主场同框庆祝画面。',
+      en: 'Match report and full photo gallery published on PGPA Visual Newsroom.',
+      zh: '完整赛事报道与现场图集已发布于 PGPA Visual Newsroom。',
     },
   },
   {
-    id: 'nr-02',
+    id: 'nr-vancouver-canadians-5-4',
     headline: {
-      en: 'Floodlights & Pacific Rain — Touchline Action Study',
-      zh: '夜雨与球场聚光灯——大温户外足球边线纪实',
+      en: 'Vancouver Canadians walk off Eugene 5–4 in 10 innings to lead Finals 2–0',
+      zh: '第十局再见安打：Vancouver Canadians 5–4 击败 Eugene，总决赛 2–0 领先',
     },
-    category: { en: 'Prior Member Archive · Soccer', zh: '成员过往实拍 · 足球' },
-    date: '2026-03-14',
+    category: { en: 'Vancouver Canadians', zh: 'Vancouver Canadians' },
+    competitionLabel: { en: 'MiLB · Finals Game 2', zh: 'MiLB · 总决赛第二场' },
+    date: '2026-09-09',
     credit: 'Aaron Peng',
-    venue: { en: 'Swangard Stadium, Burnaby', zh: '本拿比 · 斯旺加德体育场' },
-    imageUrl: '/src/assets/images/sports_soccer_floodlights_1795623669111.jpg',
-    aspectClass: 'aspect-[3/2]',
-    newsroomUrl: 'https://pgpavisualnewsroom.netlify.app/',
-    priorMemberWork: true,
+    venue: { en: 'Nat Bailey Stadium · Vancouver', zh: '温哥华 · 纳特贝利球场' },
+    crestUrl: '/assets/teams/vancouver-canadians.png',
+    aspectClass: 'aspect-[16/10]',
+    newsroomUrl: 'https://pgpavisualnewsroom.netlify.app/sports/2026-09-09-vancouver-canadians-eugene-game-2',
     summary: {
-      en: 'High-shutter sideline study photographed in steady coastal rain prior to PGPA’s institutional transition.',
-      zh: '在持续海岸夜雨中以高速快门捕捉草坪水花与对抗节奏（成员过往实拍档案）。',
+      en: 'Extra-innings Finals Game 2 report and ballpark gallery on PGPA Visual Newsroom.',
+      zh: '总决赛第二场十局决胜战报与球场图集，完整刊载于视觉新闻室。',
     },
   },
   {
-    id: 'nr-03',
+    id: 'nr-vancouver-rise-semifinal',
     headline: {
-      en: 'Sixth-Inning Delivery at Dusk — Nat Bailey Ballpark Stills',
-      zh: '黄昏第六局——温哥华纳特贝利棒球场纪实平面',
+      en: 'Montréal beats Vancouver Rise 3–0 in semifinal opener',
+      zh: '半决赛首回合：Montréal 3–0 客胜 Vancouver Rise FC',
     },
-    category: { en: 'Prior Member Archive · Baseball', zh: '成员过往实拍 · 棒球' },
-    date: '2026-08-24',
+    category: { en: 'Vancouver Rise FC', zh: 'Vancouver Rise FC' },
+    competitionLabel: { en: 'NSL · Semifinal Opener', zh: 'NSL · 半决赛首回合' },
+    date: '2026-11-01',
     credit: 'Aaron Peng',
-    venue: { en: 'Nat Bailey Stadium, Vancouver', zh: '温哥华 · 纳特贝利球场' },
-    imageUrl: '/src/assets/images/sports_baseball_dusk_1795623668872.jpg',
-    aspectClass: 'aspect-[3/2]',
-    newsroomUrl: 'https://pgpavisualnewsroom.netlify.app/',
-    priorMemberWork: true,
+    venue: { en: 'Swangard Stadium · Burnaby', zh: '本拿比 · 斯旺加德体育场' },
+    crestUrl: '/assets/teams/vancouver-rise-fc.png',
+    aspectClass: 'aspect-[16/10]',
+    newsroomUrl: 'https://pgpavisualnewsroom.netlify.app/sports/2026-11-01-vancouver-rise-montreal-roses',
     summary: {
-      en: 'Golden-hour baseline still capturing pitching mechanics against backlit infield dust and evergreen treelines.',
-      zh: '黄金时刻低角度捕捉投手发力瞬间与逆光红土尘雾（成员过往实拍档案）。',
+      en: 'NSL semifinal match report and touchline photo gallery published on PGPA Visual Newsroom.',
+      zh: 'NSL 半决赛首回合赛事报道与边线图集，完整刊载于视觉新闻室。',
     },
   },
 ];
+
+/**
+ * Additional verified Visual Newsroom articles referenced on Press & Coverage pages
+ */
+export const ADDITIONAL_VERIFIED_NEWSROOM_STORIES = {
+  bcLionsGallery: {
+    id: 'nr-bc-lions-redblacks',
+    headline: {
+      en: 'In photos — BC Lions vs. Ottawa REDBLACKS at BC Place',
+      zh: '图集：BC Lions 对阵 Ottawa REDBLACKS（BC Place）',
+    },
+    category: { en: 'BC Lions · CFL', zh: 'BC Lions · CFL' },
+    credit: 'Aaron Peng',
+    dateLabel: { en: 'Newsroom Archive (Main site ref: 2026-10-09)', zh: '新闻室标注 Archive（主站记录：2026-10-09）' },
+    newsroomUrl: 'https://pgpavisualnewsroom.netlify.app/sports/bc-lions-ottawa-redblacks-bc-place',
+    localStorySlug: 'bc-lions-vs-redblacks-bc-place',
+  },
+  vancouverRiseSemifinal: {
+    id: 'nr-vancouver-rise-semifinal',
+    headline: {
+      en: 'Montréal beats Vancouver Rise 3–0 in semifinal opener',
+      zh: '半决赛首回合：Montréal 3–0 客胜 Vancouver Rise FC',
+    },
+    category: { en: 'Vancouver Rise FC · NSL', zh: 'Vancouver Rise FC · NSL' },
+    credit: 'Aaron Peng',
+    date: '2026-11-01',
+    newsroomUrl: 'https://pgpavisualnewsroom.netlify.app/sports/2026-11-01-vancouver-rise-montreal-roses',
+  },
+};
 
 export interface FeaturedMediaFrame {
   id: string;
@@ -396,17 +431,17 @@ export const COVERAGE_TIERS: {
     index: '01',
     label: { en: 'Major Professional Sports', zh: '顶级职业体育联赛' },
     description: {
-      en: 'Flagship Metro Vancouver professional franchises across MLS, CFL, and NLL.',
-      zh: '覆盖温哥华三大顶级职业体育俱乐部（MLS、CFL、NLL）的比赛日新闻摄影与编辑报道计划。',
+      en: 'Flagship Metro Vancouver stadium sports coverage anchored by the BC Lions (CFL).',
+      zh: '聚焦温哥华大型职业体育场赛事（CFL · BC Lions）的比赛日新闻摄影与编辑报道。',
     },
   },
   {
     id: 'local-pro-academy',
     index: '02',
-    label: { en: 'Local Professional Sports & Academy', zh: '本土职业联赛与青训学院' },
+    label: { en: 'Local Professional Sports', zh: '本土职业体育联赛' },
     description: {
-      en: 'Regional professional clubs, women’s pro leagues, minor league baseball, and elite youth academies.',
-      zh: '聚焦本土职业足球、女子职业冰球、职业棒球及精英青训梯队的持续视觉报道。',
+      en: 'Regional professional soccer (CPL, NSL) and minor league baseball (MiLB) clubs across Metro Vancouver.',
+      zh: '聚焦大温哥华本土职业足球（CPL、NSL）与职业棒球（MiLB）的持续视觉报道。',
     },
   },
   {
@@ -451,20 +486,6 @@ export const COVERAGE_TIERS: {
 export const COVERAGE_ORGANIZATIONS: CoverageOrganization[] = [
   // 01 — Major Professional Sports
   {
-    id: 'whitecaps-fc',
-    tier: 'major-pro',
-    name: { en: 'Vancouver Whitecaps FC', zh: 'Vancouver Whitecaps FC' },
-    logoUrl: '/assets/teams/vancouver-whitecaps-fc.png',
-    leagueOrCategory: { en: 'MLS', zh: 'MLS 美国职业足球大联盟' },
-    sportOrEventType: { en: 'Men’s Professional Soccer', zh: '职业男子足球' },
-    editorialFocus: {
-      en: 'Matchday touchline photojournalism, atmosphere framing, and post-match editorial recaps subject to credential approval.',
-      zh: '经官方媒体资质审核后开展比赛日边线新闻摄影、主场氛围记录与赛后视觉报道。',
-    },
-    status: 'planned',
-    newsroomUrl: 'https://pgpavisualnewsroom.netlify.app/',
-  },
-  {
     id: 'bc-lions',
     tier: 'major-pro',
     name: { en: 'BC Lions', zh: 'BC Lions' },
@@ -472,38 +493,26 @@ export const COVERAGE_ORGANIZATIONS: CoverageOrganization[] = [
     leagueOrCategory: { en: 'CFL', zh: 'CFL 加拿大职业橄榄球联赛' },
     sportOrEventType: { en: 'Canadian Football', zh: '职业加拿大式橄榄球' },
     editorialFocus: {
-      en: 'High-speed sideline action stills, touchdown celebrations, and BC Place stadium atmosphere.',
-      zh: 'BC Place 主场边线高速动作抓拍、球员庆祝瞬间与大型体育场氛围纪实。',
+      en: 'Sideline action stills and stadium matchday coverage at BC Place.',
+      zh: 'BC Place 主场边线动作与大型体育场赛事平面报道。',
     },
     status: 'covered',
-    coveragePreviewNote: {
-      en: 'BC Lions vs. Ottawa Redblacks photographed at BC Place (2026-10-09 · Aaron Peng).',
-      zh: '已完成 BC Lions 对阵 Ottawa Redblacks 赛场实拍（2026-10-09 · Aaron Peng）。',
+    hasPublishedStory: true,
+    attributionType: 'pgpa-assignment',
+    attributionNote: {
+      en: 'Published photo gallery by Aaron Peng. Main site date note (2026-10-09) vs. Newsroom Archive label pending editorial log sync.',
+      zh: '已刊图集（摄影：Aaron Peng）。注：主站记录日期（2026-10-09）与新闻室 Archive 标注待编辑部核对同步。',
     },
     localStorySlug: 'bc-lions-vs-redblacks-bc-place',
-    newsroomUrl: 'https://pgpavisualnewsroom.netlify.app/',
-  },
-  {
-    id: 'vancouver-warriors',
-    tier: 'major-pro',
-    name: { en: 'Vancouver Warriors', zh: 'Vancouver Warriors' },
-    logoUrl: '/assets/teams/vancouver-warriors.png',
-    leagueOrCategory: { en: 'NLL', zh: 'NLL 国家室内长曲棍球联赛' },
-    sportOrEventType: { en: 'Box Lacrosse', zh: '职业室内长曲棍球' },
-    editorialFocus: {
-      en: 'Fast-paced indoor arena sports photography and matchday atmosphere at Rogers Arena.',
-      zh: 'Rogers Arena 室内高节奏对抗动作摄影与比赛日现场氛围记录。',
+    newsroomUrl: 'https://pgpavisualnewsroom.netlify.app/sports/bc-lions-ottawa-redblacks-bc-place',
+    newsroomStoryUrl: 'https://pgpavisualnewsroom.netlify.app/sports/bc-lions-ottawa-redblacks-bc-place',
+    newsroomStoryTitle: {
+      en: 'In photos — BC Lions vs. Ottawa REDBLACKS at BC Place',
+      zh: '图集：BC Lions 对阵 Ottawa REDBLACKS（BC Place）',
     },
-    status: 'planned',
-    priorMemberWork: true,
-    coveragePreviewNote: {
-      en: 'Founder prior sideline experience; PGPA institutional season coverage planned subject to accreditation.',
-      zh: '创始人具备过往赛场拍摄经验；PGPA 机构赛季报道待媒体资质获批后推进。',
-    },
-    newsroomUrl: 'https://pgpavisualnewsroom.netlify.app/',
   },
 
-  // 02 — Local Professional Sports & Academy
+  // 02 — Local Professional Sports
   {
     id: 'vancouver-fc',
     tier: 'local-pro-academy',
@@ -512,15 +521,22 @@ export const COVERAGE_ORGANIZATIONS: CoverageOrganization[] = [
     leagueOrCategory: { en: 'CPL', zh: 'CPL 加拿大足球超级联赛' },
     sportOrEventType: { en: 'Men’s Professional Soccer', zh: '本土职业男子足球' },
     editorialFocus: {
-      en: 'Outdoor stadium matchday photojournalism and community football stories at Willoughby Stadium.',
-      zh: '兰里 Willoughby 球场户外足球边线摄影与本土职业足球社区故事。',
+      en: 'CPL match reports and touchline photography from Willoughby Community Park Stadium in Langley.',
+      zh: '兰里 Willoughby 社区球场 CPL 职业足球赛报与边线摄影。',
     },
     status: 'covered',
-    coveragePreviewNote: {
-      en: 'Photographed CPL matchday sideline action at Willoughby Community Park Stadium.',
-      zh: '已完成兰里 Willoughby 球场 CPL 比赛日实地边线拍摄。',
+    hasPublishedStory: true,
+    attributionType: 'pgpa-assignment',
+    attributionNote: {
+      en: 'Published coverage on PGPA Visual Newsroom (2026-09-23 · Aaron Peng).',
+      zh: '已刊发于 PGPA Visual Newsroom（2026-09-23 · Aaron Peng）。',
     },
-    newsroomUrl: 'https://pgpavisualnewsroom.netlify.app/',
+    newsroomUrl: 'https://pgpavisualnewsroom.netlify.app/sports?team=vancouver-fc',
+    newsroomStoryUrl: 'https://pgpavisualnewsroom.netlify.app/sports/2026-09-23-vancouver-fc-inter-toronto-3-3',
+    newsroomStoryTitle: {
+      en: 'Inter Toronto equalizes in stoppage time as Vancouver FC draws 3–3',
+      zh: '补时扳平：Vancouver FC 3–3 战平 Inter Toronto',
+    },
   },
   {
     id: 'vancouver-rise-fc',
@@ -530,15 +546,22 @@ export const COVERAGE_ORGANIZATIONS: CoverageOrganization[] = [
     leagueOrCategory: { en: 'NSL', zh: 'NSL 加拿大女子职业足球超级联赛' },
     sportOrEventType: { en: 'Women’s Professional Soccer', zh: '女子职业足球' },
     editorialFocus: {
-      en: 'Touchline action photography and documentary coverage of women’s professional soccer at Swangard Stadium.',
-      zh: '斯旺加德体育场女子职业足球边线新闻摄影与纪实专题报道。',
+      en: 'Women’s professional soccer reporting and matchday photography at Swangard Stadium in Burnaby.',
+      zh: '本拿比斯旺加德体育场女子职业足球赛事报道与边线摄影。',
     },
     status: 'covered',
-    coveragePreviewNote: {
-      en: 'Photographed NSL matchday touchline coverage at Swangard Stadium.',
-      zh: '已完成斯旺加德体育场 NSL 女子职业足球赛场边线实拍。',
+    hasPublishedStory: true,
+    attributionType: 'pgpa-assignment',
+    attributionNote: {
+      en: 'Published coverage on PGPA Visual Newsroom (2026-11-01 · Aaron Peng).',
+      zh: '已刊发于 PGPA Visual Newsroom（2026-11-01 · Aaron Peng）。',
     },
-    newsroomUrl: 'https://pgpavisualnewsroom.netlify.app/',
+    newsroomUrl: 'https://pgpavisualnewsroom.netlify.app/sports?team=vancouver-rise-fc',
+    newsroomStoryUrl: 'https://pgpavisualnewsroom.netlify.app/sports/2026-11-01-vancouver-rise-montreal-roses',
+    newsroomStoryTitle: {
+      en: 'Montréal beats Vancouver Rise 3–0 in semifinal opener',
+      zh: '半决赛首回合：Montréal 3–0 击败 Vancouver Rise FC',
+    },
   },
   {
     id: 'vancouver-canadians',
@@ -548,70 +571,22 @@ export const COVERAGE_ORGANIZATIONS: CoverageOrganization[] = [
     leagueOrCategory: { en: 'MiLB', zh: 'MiLB 高阶 A 级职业棒球' },
     sportOrEventType: { en: 'Professional Baseball', zh: '职业棒球' },
     editorialFocus: {
-      en: 'Golden-hour pitching mechanics, infield action, and heritage ballpark photography at Nat Bailey Stadium.',
-      zh: '纳特贝利历史球场黄昏自然光投打动作与经典球场纪实平面。',
+      en: 'Ballpark photojournalism and Finals match reporting at Nat Bailey Stadium in Vancouver.',
+      zh: '温哥华纳特贝利球场职业棒球总决赛报道与现场新闻摄影。',
     },
     status: 'covered',
-    coveragePreviewNote: {
-      en: 'Photographed MiLB ballpark fixtures and golden-hour pitching stills at Nat Bailey Stadium.',
-      zh: '已完成纳特贝利球场职业棒球赛事及黄昏投打实拍记录。',
+    hasPublishedStory: true,
+    attributionType: 'pgpa-assignment',
+    attributionNote: {
+      en: 'Published coverage on PGPA Visual Newsroom (2026-09-09 · Aaron Peng). Note: Local archival study (/work/vancouver-ballpark-dusk-essay) is separate prior member work.',
+      zh: '已刊发于 PGPA Visual Newsroom（2026-09-09 · Aaron Peng）。注：站内早先棒球场习作属于成员过往个人档案，与本篇新闻稿分别标注。',
     },
-    localStorySlug: 'vancouver-ballpark-dusk-essay',
-    newsroomUrl: 'https://pgpavisualnewsroom.netlify.app/',
-  },
-  {
-    id: 'vancouver-goldeneyes',
-    tier: 'local-pro-academy',
-    name: { en: 'Vancouver Goldeneyes', zh: 'Vancouver Goldeneyes' },
-    logoUrl: '/assets/teams/vancouver-goldeneyes.png',
-    leagueOrCategory: { en: 'PWHL', zh: 'PWHL 女子职业冰球联赛' },
-    sportOrEventType: { en: 'Women’s Professional Ice Hockey', zh: '女子职业冰球' },
-    editorialFocus: {
-      en: 'High-speed arena ice hockey photojournalism and feature coverage of Vancouver’s PWHL franchise.',
-      zh: '温哥华 PWHL 女子职业冰球队高速冰场摄影与人物专题报道。',
+    newsroomUrl: 'https://pgpavisualnewsroom.netlify.app/sports?team=vancouver-canadians',
+    newsroomStoryUrl: 'https://pgpavisualnewsroom.netlify.app/sports/2026-09-09-vancouver-canadians-eugene-game-2',
+    newsroomStoryTitle: {
+      en: 'Vancouver Canadians walk off Eugene 5–4 in 10 innings to lead Finals 2–0',
+      zh: '十局再见安打：Vancouver Canadians 5–4 胜 Eugene',
     },
-    status: 'covered',
-    coveragePreviewNote: {
-      en: 'Photographed arena ice hockey action covering Vancouver’s PWHL franchise.',
-      zh: '已完成温哥华 PWHL 女子职业冰球队现场冰场实拍。',
-    },
-    newsroomUrl: 'https://pgpavisualnewsroom.netlify.app/',
-  },
-  {
-    id: 'whitecaps-fc-2',
-    tier: 'local-pro-academy',
-    name: { en: 'Whitecaps FC 2', zh: 'Whitecaps FC 2' },
-    logoUrl: '/assets/teams/whitecaps-fc-2.png',
-    leagueOrCategory: { en: 'MLS NEXT Pro', zh: 'MLS NEXT Pro 发展联盟' },
-    sportOrEventType: { en: 'Professional Development Soccer', zh: '职业梯队发展联赛足球' },
-    editorialFocus: {
-      en: 'Emerging player development stories and pitch-level match stills across Metro Vancouver.',
-      zh: '聚焦青年职业球员成长历程与大温哥华赛场近距离平面报道。',
-    },
-    status: 'covered',
-    coveragePreviewNote: {
-      en: 'Photographed MLS NEXT Pro pitch-level matchday stills across Metro Vancouver.',
-      zh: '已完成大温哥华地区 MLS NEXT Pro 梯队赛事赛场实拍。',
-    },
-    newsroomUrl: 'https://pgpavisualnewsroom.netlify.app/',
-  },
-  {
-    id: 'whitecaps-academy',
-    tier: 'local-pro-academy',
-    name: { en: 'Whitecaps FC Academy', zh: 'Whitecaps FC Academy' },
-    logoUrl: '/assets/teams/whitecaps-fc-academy.png',
-    leagueOrCategory: { en: 'MLS NEXT / Youth Academy', zh: 'MLS NEXT 青训学院' },
-    sportOrEventType: { en: 'Elite Youth Soccer', zh: '精英青年足球青训' },
-    editorialFocus: {
-      en: 'Youth pathway coverage, tournament stills, and athlete development storytelling.',
-      zh: '记录本土精英青少年足球青训赛事与成长纪实。',
-    },
-    status: 'covered',
-    coveragePreviewNote: {
-      en: 'Photographed Whitecaps FC Academy youth pathway matches and tournament stills.',
-      zh: '已完成 Whitecaps FC Academy 青训赛事与锦标赛实拍。',
-    },
-    newsroomUrl: 'https://pgpavisualnewsroom.netlify.app/',
   },
 
   // 03 — University Sports
@@ -623,20 +598,16 @@ export const COVERAGE_ORGANIZATIONS: CoverageOrganization[] = [
     leagueOrCategory: { en: 'U SPORTS / Canada West', zh: 'U SPORTS / 加拿大西部高校联盟' },
     sportOrEventType: { en: 'Collegiate Varsity Athletics', zh: '大学高水平竞技体育' },
     editorialFocus: {
-      en: 'Comprehensive collegiate photojournalism and mini-documentary coverage across seven core UBC Thunderbirds varsity programs.',
-      zh: '围绕 UBC 雷鸟校队七大核心项目开展校园体育新闻摄影与纪实短片报道。',
+      en: 'Collegiate sports coverage beat across UBC Thunderbirds varsity programs, subject to campus athletics communications approval.',
+      zh: '面向 UBC 雷鸟校队各主要项目的高校体育报道方向，视校方体育传媒许可推进。',
     },
     subPrograms: [
-      { en: 'Men’s Soccer', zh: '男子足球' },
-      { en: 'Women’s Soccer', zh: '女子足球' },
-      { en: 'Men’s Basketball', zh: '男子篮球' },
-      { en: 'Women’s Basketball', zh: '女子篮球' },
-      { en: 'Men’s Volleyball', zh: '男子排球' },
-      { en: 'Women’s Volleyball', zh: '女子排球' },
+      { en: 'Men’s & Women’s Soccer', zh: '男女足' },
+      { en: 'Men’s & Women’s Basketball', zh: '男女篮' },
+      { en: 'Men’s & Women’s Volleyball', zh: '男女排' },
       { en: 'Canadian Football', zh: '加拿大式橄榄球' },
     ],
     status: 'planned',
-    newsroomUrl: 'https://pgpavisualnewsroom.netlify.app/',
   },
 
   // 04 — School Sports
@@ -648,11 +619,10 @@ export const COVERAGE_ORGANIZATIONS: CoverageOrganization[] = [
     leagueOrCategory: { en: 'Vancouver Secondary Schools Athletic Association', zh: '温哥华公立中学体育联盟' },
     sportOrEventType: { en: 'Secondary School Athletics', zh: '中学联赛与锦标赛' },
     editorialFocus: {
-      en: 'City championships, playoff fixtures, and student-athlete portraits across Vancouver secondary schools.',
-      zh: '记录温哥华各中学城市锦标赛、季后赛关键场次与青年运动员群像。',
+      en: 'City championships and secondary-school athletics across Vancouver.',
+      zh: '记录温哥华中学城市锦标赛与校园体育赛事。',
     },
     status: 'planned',
-    newsroomUrl: 'https://pgpavisualnewsroom.netlify.app/',
   },
   {
     id: 'bc-school-sports',
@@ -662,26 +632,26 @@ export const COVERAGE_ORGANIZATIONS: CoverageOrganization[] = [
     leagueOrCategory: { en: 'Provincial High School Championships', zh: 'BC 省中学锦标赛体系' },
     sportOrEventType: { en: 'Provincial Youth Sports', zh: '省级青少年体育赛事' },
     editorialFocus: {
-      en: 'Provincial tournament photography and multi-day feature dispatches across Lower Mainland host venues.',
-      zh: '低陆平原承办之 BC 省中学省级锦标赛多日跟踪拍摄与专题报道。',
+      en: 'Provincial tournament photojournalism across Lower Mainland host venues.',
+      zh: '低陆平原承办之 BC 省中学省级锦标赛报道方向。',
     },
     status: 'planned',
-    newsroomUrl: 'https://pgpavisualnewsroom.netlify.app/',
   },
   {
     id: 'point-grey-hounds',
     tier: 'school',
-    name: { en: 'Point Grey Hounds', zh: 'Point Grey Hounds 校队赛事' },
+    name: { en: 'Point Grey Hounds', zh: 'Point Grey Hounds 校园体育' },
     logoUrl: '/assets/teams/point-grey-hounds.png',
     leagueOrCategory: { en: 'Independent Local School Sports Coverage', zh: '独立报道 · 社区中学体育' },
     sportOrEventType: { en: 'Secondary School Athletics', zh: '中学竞技体育' },
     editorialFocus: {
-      en: 'Independent visual coverage of local Hounds fixtures, maintaining clear editorial independence from Point Grey Secondary School.',
-      zh: '以独立视觉媒体视角报道本土中学赛事，同时明确保持与 Point Grey 中学校方的机构独立性。',
+      en: 'Independent local coverage of community school fixtures, operating independently of Point Grey Secondary School administration.',
+      zh: '以独立视觉媒体视角关注本土中学赛事，独立于 Point Grey 中学校方运作。',
     },
     status: 'planned',
     priorMemberWork: true,
-    newsroomUrl: 'https://pgpavisualnewsroom.netlify.app/',
+    attributionType: 'prior-member-work',
+    localStorySlug: 'march-hounds-sideline-series',
   },
   {
     id: 'invitational-tournaments',
@@ -690,11 +660,10 @@ export const COVERAGE_ORGANIZATIONS: CoverageOrganization[] = [
     leagueOrCategory: { en: 'Regional Youth Tournaments', zh: '大温地区精选邀请赛' },
     sportOrEventType: { en: 'Multi-Sport Youth Competition', zh: '多项目青少年邀请赛' },
     editorialFocus: {
-      en: 'Targeted coverage of major regional high-school invitationals in basketball, volleyball, soccer, and track.',
-      zh: '精选覆盖大温地区具有代表性的篮球、排球、足球与田径中学邀请赛。',
+      en: 'Regional high-school invitationals in basketball, volleyball, soccer, and track.',
+      zh: '大温地区具有代表性的中学篮球、排球、足球与田径邀请赛。',
     },
     status: 'planned',
-    newsroomUrl: 'https://pgpavisualnewsroom.netlify.app/',
   },
 
   // 05 — Youth Events
@@ -705,8 +674,8 @@ export const COVERAGE_ORGANIZATIONS: CoverageOrganization[] = [
     leagueOrCategory: { en: 'Youth Diplomacy & Debate', zh: '青年外交与辩论峰会' },
     sportOrEventType: { en: 'Major Youth Conferences', zh: '大型青年会议报道' },
     editorialFocus: {
-      en: 'Committee floor photojournalism, keynote sessions, delegate portraits, and documentary recap films across Vancouver’s major student MUN conferences.',
-      zh: '深入温哥华核心学生模联大会会场，记录委员会辩论、开幕主旨演讲与青年代表纪实肖像。',
+      en: 'Committee floor photojournalism and keynote documentation for Vancouver student MUN conferences upon organizer invitation.',
+      zh: '应主办方邀请，记录温哥华学生模联大会的委员会辩论与主旨演讲现场。',
     },
     subPrograms: [
       { en: 'VMUN (Vancouver Model United Nations)', zh: 'VMUN 温哥华模拟联合国' },
@@ -715,7 +684,6 @@ export const COVERAGE_ORGANIZATIONS: CoverageOrganization[] = [
       { en: 'YVRMUN (Youth Vancouver Regional MUN)', zh: 'YVRMUN 温哥华青年区域模联' },
     ],
     status: 'planned',
-    newsroomUrl: 'https://pgpavisualnewsroom.netlify.app/',
   },
   {
     id: 'business-competitions',
@@ -724,8 +692,8 @@ export const COVERAGE_ORGANIZATIONS: CoverageOrganization[] = [
     leagueOrCategory: { en: 'Youth Entrepreneurship & Case Competitions', zh: '青年商科与创业竞赛' },
     sportOrEventType: { en: 'Major Youth Competitions', zh: '大型青年竞赛报道' },
     editorialFocus: {
-      en: 'Pitch room documentary stills, judging panels, team collaboration, and event highlight filmmaking.',
-      zh: '记录路演答辩现场、评委互动、团队协作过程及赛后高光纪实短片。',
+      en: 'Pitch room documentary photography and conference reporting across major Metro Vancouver youth business competitions.',
+      zh: '记录大温青年商业案例竞赛的路演答辩、评委互动与现场实况。',
     },
     subPrograms: [
       { en: 'Prosper', zh: 'Prosper 商业案例竞赛' },
@@ -733,7 +701,6 @@ export const COVERAGE_ORGANIZATIONS: CoverageOrganization[] = [
       { en: 'DECA', zh: 'DECA 国际商业竞赛' },
     ],
     status: 'planned',
-    newsroomUrl: 'https://pgpavisualnewsroom.netlify.app/',
   },
 
   // 06 — Occasional Coverage (explicitly secondary, NOT core homepage business)
@@ -1312,49 +1279,67 @@ export const INSTITUTIONAL_ACTIVITIES: InstitutionalActivity[] = [
   {
     id: 'act-sideline-workshop',
     status: 'upcoming',
+    scheduleConfirmed: false,
+    startAtIso: '2027-01-18T14:00:00-08:00',
+    endAtIso: '2027-01-18T16:30:00-08:00',
+    rsvpCloseAtIso: '2027-01-17T20:00:00-08:00',
     category: 'workshops',
     title: {
       en: 'Sideline Autofocus, Weather Protection & Editorial Culling Workshop',
       zh: '赛场追焦设置、雨战防护与新闻选片工作坊',
     },
-    date: '2027-01-18 · 14:00 PST',
-    location: { en: 'West Side / Point Grey, Vancouver', zh: '温哥华西区 · Point Grey' },
+    date: '2027-01-18 · 14:00 PST (Tentative)',
+    location: { en: 'West Side / Point Grey, Vancouver (Venue Pending)', zh: '温哥华西区 · Point Grey（具体场地待确认）' },
     description: {
-      en: 'Hands-on training covering fast-shutter exposure choices for Vancouver outdoor sports, rain-sleeve setup, and newsroom IPTC captioning standards.',
-      zh: '由编辑部主导的实操工作坊，涵盖温哥华户外雨战高速快门设定、防雨罩架设及视觉新闻室 IPTC 图注规范。',
+      en: 'Planned hands-on session covering fast-shutter exposure choices for Vancouver outdoor sports, rain-sleeve setup, and newsroom IPTC captioning standards.',
+      zh: '计划开展的实操工作坊，涵盖温哥华户外雨战高速快门设定、防雨罩架设及视觉新闻室 IPTC 图注规范。',
     },
     coverImage: '/src/assets/images/sports_soccer_floodlights_1795623669111.jpg',
     organizer: { en: 'PGPA Photography Department & Youth Development', zh: 'PGPA 摄影部与青年发展部' },
-    registrationStatus: { en: 'Open — Email RSVP Required', zh: '开放报名 — 须邮件预约确认' },
+    registrationStatus: {
+      en: 'Tentative — Pending Schedule Confirmation (RSVP Opens Once Confirmed)',
+      zh: '排期待确认 — 确认具体时间与场地后开放报名',
+    },
     participationRequirements: {
-      en: 'Open to youth photographers and prospective members; any interchangeable-lens camera helpful, auditing welcome.',
-      zh: '面向大温青年摄影师及意向成员开放，自带可换镜头相机为佳，亦欢迎旁听学习。',
+      en: 'Open to youth photographers and prospective members once finalized; minor participants require guardian awareness.',
+      zh: '排期确认后面向大温青年摄影师及意向成员开放；未成年参与者须获监护人知情同意。',
     },
   },
   {
     id: 'act-youth-event-briefing',
     status: 'upcoming',
+    scheduleConfirmed: false,
+    startAtIso: '2027-02-07T15:30:00-08:00',
+    endAtIso: '2027-02-07T17:30:00-08:00',
+    rsvpCloseAtIso: '2027-02-06T20:00:00-08:00',
     category: 'youth-projects',
     title: {
       en: 'Youth Conference Coverage Briefing — MUN & Business Competitions',
       zh: '大型青年会议拍摄筹备会——模联大会与青年商赛',
     },
-    date: '2027-02-07 · 15:30 PST',
-    location: { en: 'Vancouver (Location Confirmed Upon RSVP)', zh: '温哥华（具体场地报名确认后通知）' },
+    date: '2027-02-07 · 15:30 PST (Tentative)',
+    location: { en: 'Vancouver (Venue Pending Confirmation)', zh: '温哥华（具体场地待确认）' },
     description: {
-      en: 'Editorial planning session preparing PGPA photographers and reporters for upcoming regional Model UN conferences and youth business competitions.',
-      zh: '面向即将到来的大温模拟联合国大会及青年商业竞赛，开展报道选题策划、会场拍摄礼仪与多机位分工筹备。',
+      en: 'Planned editorial planning session preparing PGPA photographers and reporters for upcoming regional Model UN conferences and youth business competitions.',
+      zh: '计划开展的编辑部筹备会，面向大温模拟联合国大会及青年商业竞赛讨论选题策划与会场礼仪。',
     },
     organizer: { en: 'PGPA Editorial Department', zh: 'PGPA 编辑部' },
-    registrationStatus: { en: 'Open to Members & Applicants', zh: '面向协会成员与申请人开放' },
+    registrationStatus: {
+      en: 'Tentative — Pending Schedule Confirmation (RSVP Opens Once Confirmed)',
+      zh: '排期待确认 — 确认后通知开放登记',
+    },
     participationRequirements: {
-      en: 'Recommended for members interested in Youth Events journalism, event photography, or recap filmmaking.',
-      zh: '推荐计划参与大型青年赛事新闻报道、活动摄影或短片制作的成员参加。',
+      en: 'Intended for members interested in Youth Events journalism and event photography once dates are confirmed.',
+      zh: '排期确认后推荐计划参与大型青年赛事新闻报道与活动摄影的成员参加。',
     },
   },
   {
     id: 'act-waterfront-outing',
     status: 'upcoming',
+    scheduleConfirmed: true,
+    startAtIso: '2026-12-14T07:30:00-08:00',
+    endAtIso: '2026-12-14T10:30:00-08:00',
+    rsvpCloseAtIso: '2026-12-14T07:00:00-08:00',
     category: 'outings',
     title: {
       en: 'Winter Coastal Light — Member Documentary Outing',
@@ -1363,24 +1348,30 @@ export const INSTITUTIONAL_ACTIVITIES: InstitutionalActivity[] = [
     date: '2026-12-14 · 07:30 PST',
     location: { en: 'Coal Harbour → Gastown, Vancouver', zh: '温哥华 · 煤港至煤气镇' },
     description: {
-      en: 'Peer-led documentary walk focused on coastal diffusion, framing discipline, and visual sequencing skills applicable to editorial assignments.',
-      zh: '面向成员开放的清晨纪实外拍，训练阴雨海岸光线掌控、构图克制感与新闻组照叙事节奏。',
+      en: 'Documentary walk focused on coastal diffusion, framing discipline, and visual sequencing skills applicable to editorial assignments.',
+      zh: '面向成员的清晨纪实外拍，训练阴雨海岸光线掌控、构图克制感与新闻组照叙事节奏。',
     },
     coverImage: '/src/assets/images/urban_vancouver_harbour_1795623671372.jpg',
     organizer: { en: 'PGPA Photography Department', zh: 'PGPA 摄影部' },
-    registrationStatus: { en: 'Open — Email RSVP', zh: '开放报名 — 邮件登记' },
+    registrationStatus: {
+      en: 'Date Passed — Registration Closed (Attendance Record Pending Editorial Confirmation)',
+      zh: '已过活动日期 · 报名已截止（举办结果待编辑部核对归档）',
+    },
     participationRequirements: {
-      en: 'Open to youth photographers in Metro Vancouver; minor participants require guardian awareness.',
-      zh: '面向大温青年创作者开放；未成年参与者须获得家长或监护人知情同意。',
+      en: 'Scheduled for youth photographers in Metro Vancouver; minor participants require guardian awareness.',
+      zh: '面向大温青年创作者；未成年参与者须获得家长或监护人知情同意。',
     },
   },
   {
     id: 'act-bc-place-assignment',
     status: 'completed',
+    manualStatusOverride: 'completed',
+    startAtIso: '2026-10-09T19:00:00-07:00',
+    endAtIso: '2026-10-09T22:30:00-07:00',
     category: 'sports-assignments',
     title: {
-      en: 'BC Lions vs. Ottawa Redblacks — Sideline Photojournalism Assignment',
-      zh: 'BC Lions 对阵 Ottawa Redblacks — 赛场边线新闻摄影任务',
+      en: 'BC Lions vs. Ottawa REDBLACKS — Sideline Photojournalism Assignment',
+      zh: 'BC Lions 对阵 Ottawa REDBLACKS — 赛场边线新闻摄影任务',
     },
     date: '2026-10-09',
     location: { en: 'BC Place, Downtown Vancouver', zh: '温哥华市中心 · BC Place 体育场' },
@@ -1392,15 +1383,18 @@ export const INSTITUTIONAL_ACTIVITIES: InstitutionalActivity[] = [
     organizer: { en: 'PGPA Editorial & Photography Desk', zh: 'PGPA 编辑与摄影部' },
     registrationStatus: { en: 'Completed', zh: '已完成' },
     participationRequirements: {
-      en: 'Assigned credentialed sports photographer (Aaron Peng).',
-      zh: '由指派体育摄影师（Aaron Peng）执行。',
+      en: 'Assigned sports photographer (Aaron Peng).',
+      zh: '由体育摄影师（Aaron Peng）执行。',
     },
     storySlug: 'bc-lions-vs-redblacks-bc-place',
-    newsroomUrl: 'https://pgpavisualnewsroom.netlify.app/',
+    newsroomUrl: 'https://pgpavisualnewsroom.netlify.app/sports/bc-lions-ottawa-redblacks-bc-place',
   },
   {
     id: 'act-autumn-monograph',
     status: 'completed',
+    manualStatusOverride: 'completed',
+    startAtIso: '2026-11-02T07:00:00-08:00',
+    endAtIso: '2026-11-02T10:00:00-08:00',
     category: 'outings',
     title: {
       en: 'Marine Inversion Over Burrard Inlet — Documentary Field Session',

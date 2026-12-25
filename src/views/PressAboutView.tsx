@@ -14,13 +14,16 @@ import {
 import {
   EXTERNAL_LINKS,
   MEDIA_PARTNERS,
+  PUBLIC_CONTACT_CONFIG,
   SHOW_PREVIEW_DEMOS,
   t,
 } from '../data/siteConfig';
 import {
+  ADDITIONAL_VERIFIED_NEWSROOM_STORIES,
   GOVERNANCE_OVERSIGHT,
   INSTITUTIONAL_IDENTITY,
   INSTITUTIONAL_POLICIES,
+  NEWSROOM_DISPATCH_PREVIEWS,
 } from '../data/institutionalData';
 import {
   filterVisibleItems,
@@ -39,9 +42,35 @@ export function PressAboutView({ lang, onCopySuccess }: PressAboutViewProps) {
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   const hasNewsroom = isValidExternalUrl(EXTERNAL_LINKS.pgNewsUrl);
-  const hasMediaKitPdf = isValidExternalUrl(INSTITUTIONAL_IDENTITY.mediaKitPdfUrl);
   const visiblePartners = filterVisibleItems(MEDIA_PARTNERS, SHOW_PREVIEW_DEMOS);
   const editorialPolicy = INSTITUTIONAL_POLICIES.find((p) => p.id === 'editorial-standards');
+
+  const pressSampleStories = [
+    {
+      id: ADDITIONAL_VERIFIED_NEWSROOM_STORIES.vancouverRiseSemifinal.id,
+      kicker: ADDITIONAL_VERIFIED_NEWSROOM_STORIES.vancouverRiseSemifinal.category,
+      title: ADDITIONAL_VERIFIED_NEWSROOM_STORIES.vancouverRiseSemifinal.headline,
+      credit: ADDITIONAL_VERIFIED_NEWSROOM_STORIES.vancouverRiseSemifinal.credit,
+      date: ADDITIONAL_VERIFIED_NEWSROOM_STORIES.vancouverRiseSemifinal.date,
+      url: ADDITIONAL_VERIFIED_NEWSROOM_STORIES.vancouverRiseSemifinal.newsroomUrl,
+    },
+    {
+      id: NEWSROOM_DISPATCH_PREVIEWS[0].id,
+      kicker: NEWSROOM_DISPATCH_PREVIEWS[0].competitionLabel,
+      title: NEWSROOM_DISPATCH_PREVIEWS[0].headline,
+      credit: NEWSROOM_DISPATCH_PREVIEWS[0].credit,
+      date: NEWSROOM_DISPATCH_PREVIEWS[0].date,
+      url: NEWSROOM_DISPATCH_PREVIEWS[0].newsroomUrl,
+    },
+    {
+      id: NEWSROOM_DISPATCH_PREVIEWS[1].id,
+      kicker: NEWSROOM_DISPATCH_PREVIEWS[1].competitionLabel,
+      title: NEWSROOM_DISPATCH_PREVIEWS[1].headline,
+      credit: NEWSROOM_DISPATCH_PREVIEWS[1].credit,
+      date: NEWSROOM_DISPATCH_PREVIEWS[1].date,
+      url: NEWSROOM_DISPATCH_PREVIEWS[1].newsroomUrl,
+    },
+  ];
 
   useEffect(() => {
     if (!location.hash) return;
@@ -57,15 +86,15 @@ export function PressAboutView({ lang, onCopySuccess }: PressAboutViewProps) {
 
   const handleCopyPressEmail = async () => {
     try {
-      await navigator.clipboard.writeText(INSTITUTIONAL_IDENTITY.primaryContactEmail);
+      await navigator.clipboard.writeText(PUBLIC_CONTACT_CONFIG.primaryEmail);
     } catch {
       // Fallback handled by toast
     }
     setCopiedEmail(true);
     onCopySuccess(
       lang === 'en'
-        ? `Copied ${INSTITUTIONAL_IDENTITY.primaryContactEmail}`
-        : `已复制 ${INSTITUTIONAL_IDENTITY.primaryContactEmail}`
+        ? `Copied ${PUBLIC_CONTACT_CONFIG.primaryEmail}`
+        : `已复制 ${PUBLIC_CONTACT_CONFIG.primaryEmail}`
     );
     window.setTimeout(() => setCopiedEmail(false), 2200);
   };
@@ -78,89 +107,144 @@ export function PressAboutView({ lang, onCopySuccess }: PressAboutViewProps) {
   const subnavItems = [
     { id: 'newsroom', label: { en: 'Visual Newsroom', zh: '视觉新闻室' } },
     { id: 'masthead', label: { en: 'Masthead', zh: '编辑与管理名录' } },
-    { id: 'media-kit', label: { en: 'Media Kit', zh: '媒体资料' } },
+    { id: 'media-kit', label: { en: 'Web Media Kit', zh: '网页版媒体资料' } },
     { id: 'editorial-standards', label: { en: 'Editorial Standards', zh: '编辑标准' } },
     { id: 'media-relations', label: { en: 'Media Relations', zh: '媒体关系与资质' } },
-    { id: 'partnerships', label: { en: 'Partnerships & Licensing', zh: '合作与授权' } },
+    { id: 'partnerships', label: { en: 'Partners & Licensing', zh: '合作与授权' } },
     { id: 'press-contact', label: { en: 'Press Contact', zh: '媒体联络' } },
   ];
 
   return (
     <div className="bg-white">
-      {/* Header Band + Primary Press Verification Strip */}
+      {/* Header Band + First-Screen Verification Strip + 3 Sample Stories */}
       <section className="bg-[#07152D] text-white border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16 space-y-6">
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#7DD3FC]">
-            {lang === 'zh'
-              ? 'PGPA 媒体与公关中心 · 面向联赛、俱乐部与赛事主办方'
-              : 'PGPA PRESS & MEDIA · FOR LEAGUES, TEAMS & EVENT ORGANIZERS'}
-          </p>
-          <h1 className="font-serif text-4xl sm:text-5xl font-bold tracking-tight text-white">
-            {lang === 'zh' ? '媒体与公关中心' : 'Press & Media'}
-          </h1>
-          <p className="text-sm sm:text-base text-slate-200 leading-relaxed max-w-3xl">
-            {lang === 'zh'
-              ? '提供 Point Grey 青年摄影协会（PGPA）已确认管理名录、机构媒体资料概览、编辑伦理准则、赛事媒体证联络流程、已确认合作伙伴及合规版权授权咨询。'
-              : 'Official institutional press center for Point Grey Photography Association (PGPA): verified masthead, media kit overview, editorial standards, accreditation verification, confirmed partners, and licensing inquiries.'}
-          </p>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-14 space-y-6">
+          <div className="space-y-3 max-w-3xl">
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#7DD3FC]">
+              {lang === 'zh'
+                ? 'PGPA 媒体与公关中心 · 面向球队、联赛与赛事主办方'
+                : 'PGPA PRESS & MEDIA · FOR TEAMS, LEAGUES & EVENT ORGANIZERS'}
+            </p>
+            <h1 className="font-serif text-4xl sm:text-5xl font-bold tracking-tight text-white">
+              {lang === 'zh' ? '媒体与公关中心' : 'Press & Media'}
+            </h1>
+            <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
+              {lang === 'zh'
+                ? '一屏直达 PGPA 采访委派核验人、公开联络邮箱、已发表报道样本及网页版机构媒体资料。'
+                : 'Verify a PGPA photographer assignment, review published sample stories, and access our Web Media Kit and editorial policies.'}
+            </p>
+          </div>
 
-          {/* Verified Primary Press Contact Strip */}
+          {/* First-Screen Primary Verification Box */}
           <div
             data-testid="press-action-strip"
-            className="bg-white/[0.06] border border-white/15 p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5"
+            className="bg-white/[0.06] border border-white/15 p-5 sm:p-6 space-y-4"
           >
-            <div className="space-y-1.5">
-              <p className="font-mono text-[11px] uppercase tracking-wider text-[#B89758] font-semibold">
-                {lang === 'zh'
-                  ? '官方媒体关系与任务核验联系人'
-                  : 'PRIMARY MEDIA RELATIONS & ASSIGNMENT VERIFICATION'}
-              </p>
-              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <span className="font-serif text-xl font-bold text-white">
-                  {GOVERNANCE_OVERSIGHT.executiveLead.name}
-                </span>
-                <span className="font-mono text-xs text-[#7DD3FC]">
-                  {t(GOVERNANCE_OVERSIGHT.executiveLead.titles, lang)}
-                </span>
+            <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+              <div className="space-y-1.5">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-[#B89758] font-semibold">
+                  {lang === 'zh'
+                    ? '采访委派核验与媒体联络负责人'
+                    : 'ASSIGNMENT VERIFICATION & PRESS DESK'}
+                </p>
+                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <span className="font-serif text-xl font-bold text-white">
+                    {PUBLIC_CONTACT_CONFIG.primaryLeadName}
+                  </span>
+                  <span className="font-mono text-xs text-[#7DD3FC]">
+                    {t(PUBLIC_CONTACT_CONFIG.primaryLeadRole, lang)}
+                  </span>
+                </div>
+                <p className="font-mono text-xs text-slate-100">
+                  {PUBLIC_CONTACT_CONFIG.primaryEmail}
+                </p>
+                <p className="text-xs text-slate-300 max-w-2xl leading-relaxed">
+                  {lang === 'zh'
+                    ? '核验方法：请致函上方邮箱并注明摄影师/记者姓名、赛事名称与日期，总编辑将直接确认该次采访委派是否由 PGPA 发出。'
+                    : 'How to verify: Email the address above with the photographer’s name, fixture/event, and date to confirm whether an assignment was issued by PGPA.'}
+                </p>
               </div>
-              <p className="font-mono text-xs text-slate-200">
-                {INSTITUTIONAL_IDENTITY.primaryContactEmail}
-              </p>
+
+              <div className="flex flex-wrap items-center gap-3 shrink-0">
+                <a
+                  href={buildMailtoUrl({
+                    to: PUBLIC_CONTACT_CONFIG.primaryEmail,
+                    subject:
+                      lang === 'zh'
+                        ? '[PGPA 委派核验 / 媒体联络]'
+                        : '[PGPA Assignment Verification / Press Inquiry]',
+                  })}
+                  data-keep-light="true"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-white text-[#0B1F3F] text-xs font-semibold hover:bg-slate-100 transition-colors"
+                >
+                  <Mail className="w-3.5 h-3.5 text-[#0B4F8C]" aria-hidden="true" />
+                  <span>{lang === 'zh' ? '发送核验 / 联络邮件' : 'Email Press Desk'}</span>
+                </a>
+
+                <button
+                  type="button"
+                  onClick={handleCopyPressEmail}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded border border-white/25 text-xs font-mono text-white hover:border-[#7DD3FC] transition-colors cursor-pointer"
+                >
+                  {copiedEmail ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 text-[#7DD3FC]" aria-hidden="true" />
+                      <span>{lang === 'zh' ? '已复制邮箱' : 'Copied'}</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>{lang === 'zh' ? '复制邮箱' : 'Copy Email'}</span>
+                    </>
+                  )}
+                </button>
+              </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3">
-              <a
-                href={buildMailtoUrl({
-                  to: INSTITUTIONAL_IDENTITY.primaryContactEmail,
-                  subject:
-                    lang === 'zh'
-                      ? '[PGPA 媒体与公关咨询]'
-                      : '[PGPA Press & Media Relations Inquiry]',
-                })}
-                data-keep-light="true"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-white text-[#0B1F3F] text-xs font-semibold hover:bg-slate-100 transition-colors"
-              >
-                <Mail className="w-3.5 h-3.5 text-[#00B4D8]" aria-hidden="true" />
-                <span>{lang === 'zh' ? '发送媒体联络邮件' : 'Email Press Desk'}</span>
-              </a>
+            {/* First-Screen 3 Live Published Sample Stories */}
+            <div className="pt-4 border-t border-white/15 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-[#7DD3FC] font-semibold">
+                  {lang === 'zh'
+                    ? '已刊发报道样本（直连 PGPA Visual Newsroom）'
+                    : 'PUBLISHED SAMPLE STORIES (LIVE ON PGPA VISUAL NEWSROOM)'}
+                </p>
+                <a
+                  href={EXTERNAL_LINKS.selectedCoverageUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-mono text-[11px] text-slate-200 hover:text-white transition-colors"
+                >
+                  <span>{lang === 'zh' ? '精选报道总览' : 'All Selected Coverage'}</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#7DD3FC]" aria-hidden="true" />
+                </a>
+              </div>
 
-              <button
-                type="button"
-                onClick={handleCopyPressEmail}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded border border-white/25 text-xs font-mono text-white hover:border-[#00B4D8] transition-colors cursor-pointer"
-              >
-                {copiedEmail ? (
-                  <>
-                    <Check className="w-3.5 h-3.5 text-[#7DD3FC]" aria-hidden="true" />
-                    <span>{lang === 'zh' ? '已复制邮箱' : 'Copied'}</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>{lang === 'zh' ? '复制邮箱' : 'Copy Email'}</span>
-                  </>
-                )}
-              </button>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                {pressSampleStories.map((story) => (
+                  <a
+                    key={story.id}
+                    href={story.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group p-3.5 rounded bg-white/[0.05] border border-white/15 hover:border-[#7DD3FC] transition-colors flex flex-col justify-between gap-2"
+                  >
+                    <div className="space-y-1">
+                      <div className="flex items-center justify-between gap-2 font-mono text-[10px] text-slate-300">
+                        <span className="text-[#7DD3FC]">{t(story.kicker, lang)}</span>
+                        <span>{story.date}</span>
+                      </div>
+                      <p className="font-serif text-sm font-semibold text-white group-hover:text-[#7DD3FC] leading-snug transition-colors">
+                        {t(story.title, lang)}
+                      </p>
+                    </div>
+                    <div className="flex items-center justify-between text-[11px] font-mono text-slate-300">
+                      <span>{story.credit}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[#7DD3FC]" aria-hidden="true" />
+                    </div>
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -205,35 +289,42 @@ export function PressAboutView({ lang, onCopySuccess }: PressAboutViewProps) {
               </h2>
               <p className="text-sm sm:text-base text-slate-200 leading-relaxed max-w-2xl">
                 {lang === 'zh'
-                  ? 'PGPA 采用双站分离架构：所有完整比赛报道、新闻稿件、大型图集、人物专访与纪录短片均独立发布于 PGPA Visual Newsroom，方便联赛公关团队与读者集中查阅已发表作品。'
-                  : 'Under PGPA’s dual-website architecture, all full match reports, editorial articles, photo galleries, interviews, and documentary films publish on our dedicated PGPA Visual Newsroom.'}
+                  ? 'PGPA 采用双站分离架构：完整赛事报道、新闻文章与比赛图集均独立发布于 PGPA Visual Newsroom，便于联赛公关团队与读者直接查阅。'
+                  : 'Under PGPA’s dual-website architecture, full match reports, editorial articles, and photo galleries publish on our dedicated PGPA Visual Newsroom.'}
               </p>
-              {hasNewsroom && (
-                <p className="font-mono text-xs text-slate-300 break-all">
-                  {EXTERNAL_LINKS.pgNewsUrl}
-                </p>
-              )}
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 font-mono text-xs text-slate-300 pt-1">
+                {hasNewsroom && <span>{EXTERNAL_LINKS.pgNewsUrl}</span>}
+                <a
+                  href={ADDITIONAL_VERIFIED_NEWSROOM_STORIES.bcLionsGallery.newsroomUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-[#7DD3FC] hover:text-white"
+                >
+                  <span>{lang === 'zh' ? 'BC Lions 图集' : 'BC Lions Gallery'}</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </a>
+              </div>
             </div>
 
             <div className="lg:col-span-4 flex flex-wrap lg:flex-col gap-3 lg:items-end">
               {hasNewsroom && (
                 <a
-                  href={EXTERNAL_LINKS.pgNewsUrl}
+                  href={EXTERNAL_LINKS.selectedCoverageUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   data-testid="newsroom-direct-link"
                   data-keep-light="true"
                   className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold bg-white text-[#0B1F3F] rounded hover:bg-slate-100 transition-colors whitespace-nowrap"
                 >
-                  <span>{lang === 'zh' ? '访问 PGPA Visual Newsroom' : 'Open PGPA Visual Newsroom'}</span>
-                  <ExternalLink className="w-4 h-4 text-[#00B4D8]" aria-hidden="true" />
+                  <span>{lang === 'zh' ? '浏览精选报道' : 'Open Selected Coverage'}</span>
+                  <ExternalLink className="w-4 h-4 text-[#0B4F8C]" aria-hidden="true" />
                 </a>
               )}
               <Link
                 to="/coverage"
                 className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-mono text-slate-200 border border-white/25 rounded hover:border-white hover:text-white transition-colors whitespace-nowrap"
               >
-                <span>{lang === 'zh' ? '浏览报道范围体系' : 'View Coverage Scope'}</span>
+                <span>{lang === 'zh' ? '查看已刊报道与报道方向' : 'View Published & Planned Coverage'}</span>
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
               </Link>
             </div>
@@ -243,7 +334,7 @@ export function PressAboutView({ lang, onCopySuccess }: PressAboutViewProps) {
         {/* 02 / VERIFIED MASTHEAD */}
         <section id="masthead" className="scroll-mt-32 pt-12 border-t border-[#E2E8F0] space-y-8">
           <div className="max-w-3xl space-y-2">
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#00B4D8] font-semibold">
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#0B4F8C] font-semibold">
               {lang === 'zh' ? '01 · 编辑与管理名录' : '01 · VERIFIED MASTHEAD'}
             </p>
             <h2 className="font-serif text-3xl font-bold text-[#0B1F3F]">
@@ -266,14 +357,14 @@ export function PressAboutView({ lang, onCopySuccess }: PressAboutViewProps) {
                   <h3 className="font-serif text-xl font-bold text-[#0B1F3F]">
                     {GOVERNANCE_OVERSIGHT.executiveLead.name}
                   </h3>
-                  <p className="font-mono text-xs text-[#00B4D8] font-medium">
+                  <p className="font-mono text-xs text-[#0B4F8C] font-medium">
                     {t(GOVERNANCE_OVERSIGHT.executiveLead.titles, lang)}
                   </p>
                 </div>
               </div>
 
               <div className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#0B1F3F] bg-[#F8FAFC] border border-[#CBD5E1] px-2.5 py-1">
-                <ShieldCheck className="w-3.5 h-3.5 text-[#00B4D8]" aria-hidden="true" />
+                <ShieldCheck className="w-3.5 h-3.5 text-[#0B4F8C]" aria-hidden="true" />
                 <span>
                   {lang === 'zh'
                     ? '官方任务核验与媒体资质联络人'
@@ -289,27 +380,30 @@ export function PressAboutView({ lang, onCopySuccess }: PressAboutViewProps) {
                 {t(GOVERNANCE_OVERSIGHT.executiveLead.directDepartments, lang)}
               </p>
 
-              <div className="pt-3 border-t border-[#E2E8F0]">
+              <div className="pt-3 border-t border-[#E2E8F0] space-y-1.5">
                 <a
-                  href={`mailto:${GOVERNANCE_OVERSIGHT.executiveLead.email}`}
-                  className="inline-flex items-center gap-1.5 font-mono text-xs text-[#0B1F3F] hover:text-[#00B4D8]"
+                  href={`mailto:${PUBLIC_CONTACT_CONFIG.primaryEmail}`}
+                  className="inline-flex items-center gap-1.5 font-mono text-xs text-[#0B1F3F] hover:text-[#0B4F8C]"
                 >
-                  <Mail className="w-3.5 h-3.5 text-[#00B4D8]" aria-hidden="true" />
-                  <span>{GOVERNANCE_OVERSIGHT.executiveLead.email}</span>
+                  <Mail className="w-3.5 h-3.5 text-[#0B4F8C]" aria-hidden="true" />
+                  <span>{PUBLIC_CONTACT_CONFIG.primaryEmail}</span>
                 </a>
+                <p className="text-[11px] text-[#64748B] leading-relaxed">
+                  {t(PUBLIC_CONTACT_CONFIG.organizationEmailStatusNote, lang)}
+                </p>
               </div>
             </article>
           </div>
         </section>
 
-        {/* 03 / INSTITUTIONAL MEDIA KIT */}
+        {/* 03 / WEB MEDIA KIT (Direct web presentation; no "pending PDF upload" placeholder) */}
         <section id="media-kit" className="scroll-mt-32 pt-12 border-t border-[#E2E8F0] space-y-6">
           <div className="max-w-3xl space-y-2">
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#00B4D8] font-semibold">
-              {lang === 'zh' ? '02 · 机构媒体资料包' : '02 · INSTITUTIONAL MEDIA KIT'}
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#0B4F8C] font-semibold">
+              {lang === 'zh' ? '02 · 网页版媒体资料（WEB MEDIA KIT）' : '02 · WEB MEDIA KIT'}
             </p>
             <h2 className="font-serif text-3xl font-bold text-[#0B1F3F]">
-              {lang === 'zh' ? '官方身份档案与媒体概览' : 'Official Organization Fact Sheet'}
+              {lang === 'zh' ? '官方身份档案与快速核验资料' : 'Official Organization Fact Sheet & Web Media Kit'}
             </h2>
           </div>
 
@@ -333,6 +427,10 @@ export function PressAboutView({ lang, onCopySuccess }: PressAboutViewProps) {
                   value: t(INSTITUTIONAL_IDENTITY.organizationType, lang),
                 },
                 {
+                  label: { en: 'Published Platform', zh: '新闻发布平台' },
+                  value: 'PGPA Visual Newsroom — pgpavisualnewsroom.netlify.app',
+                },
+                {
                   label: { en: 'Legal & Non-Profit Status', zh: '非营利筹备状态' },
                   value: t(INSTITUTIONAL_IDENTITY.statusDisclosure, lang),
                 },
@@ -354,52 +452,46 @@ export function PressAboutView({ lang, onCopySuccess }: PressAboutViewProps) {
 
             <div className="lg:col-span-5 border border-[#E2E8F0] bg-[#F8FAFC] p-6 flex flex-col justify-between space-y-5">
               <div className="space-y-3">
-                <div className="inline-flex items-center gap-2 font-mono text-xs text-[#B89758] font-semibold uppercase tracking-wider">
+                <div className="inline-flex items-center gap-2 font-mono text-xs text-[#0B4F8C] font-semibold uppercase tracking-wider">
                   <FileText className="w-4 h-4" aria-hidden="true" />
-                  <span>{lang === 'zh' ? 'PDF 媒体手册状态' : 'PDF MEDIA KIT STATUS'}</span>
+                  <span>{lang === 'zh' ? '媒体包与委派函服务' : 'PRESS MATERIALS & ASSIGNMENT LETTERS'}</span>
                 </div>
                 <h3 className="font-serif text-xl font-bold text-[#0B1F3F]">
-                  {hasMediaKitPdf
-                    ? lang === 'zh'
-                      ? '下载 PGPA 官方媒体手册 (PDF)'
-                      : 'Download PGPA Official Media Kit (PDF)'
-                    : lang === 'zh'
-                      ? 'PDF 媒体手册定稿中，支持邮件索取'
-                      : 'PDF Media Kit Pending Final Upload'}
+                  {lang === 'zh'
+                    ? '在线查阅标准档案，或邮件索取定制介绍信'
+                    : 'Use This Web Media Kit or Request Tailored Materials'}
                 </h3>
                 <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
-                  {hasMediaKitPdf
-                    ? lang === 'zh'
-                      ? '包含协会官方简介、报道样本链接、视觉规范及联系人信息。'
-                      : 'Includes official organization profile, published coverage references, brand mark usage, and press verification contact.'
-                    : lang === 'zh'
-                      ? '为避免提供无效下载链接，新版机构 PDF 媒体资料包正在终稿排版中。联赛公关团队或赛事主办方可直接致函索取最新媒体介绍信与作品参考。'
-                      : 'Rather than linking to a placeholder file, our finalized PDF Media Kit is pending publication. Leagues and event organizers may request a tailored accreditation letter and portfolio overview directly by email.'}
+                  {lang === 'zh'
+                    ? '本页已完整列出 PGPA 的机构定位、已刊代表作直链、负责人核验信息与采编准则，可直接用于媒体资质审核；如赛事主办方需要单场委派函、高分辨率协会徽标或定制资料，欢迎随时通过邮件索取。'
+                    : 'Everything required for press verification—organization identity, published sample stories, assignment verifier, and editorial charter—is published directly on this page. Email us anytime for a match-specific assignment letter, high-resolution emblem, or tailored press package.'}
                 </p>
               </div>
 
-              {hasMediaKitPdf ? (
-                <a
-                  href={INSTITUTIONAL_IDENTITY.mediaKitPdfUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-[#0B1F3F] text-white text-xs font-semibold hover:bg-[#132E5B] transition-colors"
-                >
-                  <span>{lang === 'zh' ? '下载媒体手册 PDF' : 'Download Media Kit PDF'}</span>
-                  <ArrowUpRight className="w-4 h-4 text-[#00B4D8]" aria-hidden="true" />
-                </a>
-              ) : (
+              <div className="space-y-2.5">
                 <a
                   href={buildMailtoUrl({
-                    to: INSTITUTIONAL_IDENTITY.primaryContactEmail,
-                    subject: '[PGPA Media Kit Request]',
+                    to: PUBLIC_CONTACT_CONFIG.primaryEmail,
+                    subject:
+                      lang === 'zh'
+                        ? '[PGPA 媒体资料 / 委派函索取]'
+                        : '[PGPA Press Materials / Assignment Letter Request]',
                   })}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-[#0B1F3F] text-white text-xs font-semibold hover:bg-[#132E5B] transition-colors"
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-[#0B1F3F] text-white text-xs font-semibold hover:bg-[#132E5B] transition-colors"
                 >
-                  <Mail className="w-3.5 h-3.5 text-[#00B4D8]" aria-hidden="true" />
-                  <span>{lang === 'zh' ? '邮件索取媒体资料包' : 'Request Media Kit via Email'}</span>
+                  <Mail className="w-3.5 h-3.5 text-[#7DD3FC]" aria-hidden="true" />
+                  <span>{lang === 'zh' ? '邮件索取定制资料 / 委派函' : 'Request Materials via Email'}</span>
                 </a>
-              )}
+                <a
+                  href={EXTERNAL_LINKS.selectedCoverageUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded border border-[#CBD5E1] bg-white text-[#0B1F3F] text-xs font-mono font-semibold hover:border-[#0B1F3F] transition-colors"
+                >
+                  <span>{lang === 'zh' ? '查看已刊精选报道' : 'View Selected Coverage'}</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#0B4F8C]" aria-hidden="true" />
+                </a>
+              </div>
             </div>
           </div>
         </section>
@@ -411,8 +503,8 @@ export function PressAboutView({ lang, onCopySuccess }: PressAboutViewProps) {
         >
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="space-y-2 max-w-2xl">
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#00B4D8] font-semibold">
-                {lang === 'zh' ? '03 · 编辑与采编标准' : '03 · EDITORIAL STANDARDS'}
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#0B4F8C] font-semibold">
+                {lang === 'zh' ? '03 · 编辑与采编标准（工作草案框架）' : '03 · EDITORIAL STANDARDS (DRAFT FRAMEWORK)'}
               </p>
               <h2 className="font-serif text-3xl font-bold text-[#0B1F3F]">
                 {lang === 'zh' ? '新闻独立性、零 AI 篡改与透明署名' : 'Editorial Ethics & Photojournalism Charter'}
@@ -421,9 +513,9 @@ export function PressAboutView({ lang, onCopySuccess }: PressAboutViewProps) {
 
             <Link
               to="/policies"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B1F3F] hover:text-[#00B4D8]"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B1F3F] hover:text-[#0B4F8C]"
             >
-              <span>{lang === 'zh' ? '阅读全部 8 项制度与合规政策' : 'Read All 8 Institutional Policies'}</span>
+              <span>{lang === 'zh' ? '阅读全部 8 项制度草案' : 'Read All 8 Policy Drafts'}</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
           </div>
@@ -453,7 +545,7 @@ export function PressAboutView({ lang, onCopySuccess }: PressAboutViewProps) {
           className="scroll-mt-32 pt-12 border-t border-[#E2E8F0] space-y-6"
         >
           <div className="max-w-3xl space-y-2">
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#00B4D8] font-semibold">
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#0B4F8C] font-semibold">
               {lang === 'zh' ? '04 · 媒体关系与赛事资质' : '04 · MEDIA RELATIONS & ACCREDITATION'}
             </p>
             <h2 className="font-serif text-3xl font-bold text-[#0B1F3F]">
@@ -463,7 +555,7 @@ export function PressAboutView({ lang, onCopySuccess }: PressAboutViewProps) {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="border border-[#E2E8F0] bg-[#F8FAFC] p-6 space-y-2">
-              <p className="font-mono text-[11px] text-[#00B4D8] font-semibold">STEP 01</p>
+              <p className="font-mono text-[11px] text-[#0B4F8C] font-semibold">STEP 01</p>
               <h3 className="font-serif text-lg font-bold text-[#0B1F3F]">
                 {lang === 'zh' ? '官方发函与单场/赛季申请' : 'Formal Assignment Requests'}
               </h3>
@@ -474,7 +566,7 @@ export function PressAboutView({ lang, onCopySuccess }: PressAboutViewProps) {
               </p>
             </div>
             <div className="border border-[#E2E8F0] bg-[#F8FAFC] p-6 space-y-2">
-              <p className="font-mono text-[11px] text-[#00B4D8] font-semibold">STEP 02</p>
+              <p className="font-mono text-[11px] text-[#0B4F8C] font-semibold">STEP 02</p>
               <h3 className="font-serif text-lg font-bold text-[#0B1F3F]">
                 {lang === 'zh' ? '严格遵守场馆媒体区纪律' : 'Strict Venue & Broadcast Compliance'}
               </h3>
@@ -485,7 +577,7 @@ export function PressAboutView({ lang, onCopySuccess }: PressAboutViewProps) {
               </p>
             </div>
             <div className="border border-[#E2E8F0] bg-[#F8FAFC] p-6 space-y-2">
-              <p className="font-mono text-[11px] text-[#00B4D8] font-semibold">STEP 03</p>
+              <p className="font-mono text-[11px] text-[#0B4F8C] font-semibold">STEP 03</p>
               <h3 className="font-serif text-lg font-bold text-[#0B1F3F]">
                 {lang === 'zh' ? '青年赛事与活动邀约报道' : 'Youth Event Coverage Invitations'}
               </h3>
@@ -498,25 +590,24 @@ export function PressAboutView({ lang, onCopySuccess }: PressAboutViewProps) {
           </div>
         </section>
 
-        {/* 06 / CONFIRMED PARTNERSHIPS & LICENSING INQUIRY */}
+        {/* 06 / MEDIA PARTNER & LICENSING INQUIRY */}
         <section
           id="partnerships"
           className="scroll-mt-32 pt-12 border-t border-[#E2E8F0] space-y-8"
         >
           <div className="max-w-3xl space-y-2">
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#00B4D8] font-semibold">
-              {lang === 'zh' ? '05 · 媒体合作与图片授权咨询' : '05 · CONFIRMED PARTNERS & LICENSING'}
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#0B4F8C] font-semibold">
+              {lang === 'zh' ? '05 · 媒体协作与图片授权咨询' : '05 · MEDIA PARTNER & LICENSING'}
             </p>
             <h2 className="font-serif text-3xl font-bold text-[#0B1F3F]">
-              {lang === 'zh' ? '已确认合作伙伴及合规授权声明' : 'Verified Media Partner & Licensing Guidelines'}
+              {lang === 'zh' ? '媒体合作方与合规授权说明' : 'Media Partner & Licensing Guidelines'}
             </h2>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            {/* Confirmed Partner (CTD Images preserved truthfully) */}
             <div className="lg:col-span-6 space-y-4">
               <p className="font-mono text-xs uppercase tracking-wider text-[#64748B]">
-                {lang === 'zh' ? '已确认媒体合作伙伴' : 'CONFIRMED MEDIA PARTNER'}
+                {lang === 'zh' ? '媒体合作方' : 'MEDIA PARTNER'}
               </p>
               {visiblePartners.map((partner) => (
                 <div
@@ -591,18 +682,18 @@ export function PressAboutView({ lang, onCopySuccess }: PressAboutViewProps) {
               <div className="pt-3 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3">
                 <Link
                   to="/policies#copyright"
-                  className="text-xs font-mono text-[#00B4D8] hover:text-[#0B1F3F]"
+                  className="text-xs font-mono text-[#0B4F8C] hover:text-[#0B1F3F]"
                 >
                   {lang === 'zh' ? '阅读版权与授权政策 →' : 'Read Copyright Policy →'}
                 </Link>
                 <a
                   href={buildMailtoUrl({
-                    to: INSTITUTIONAL_IDENTITY.primaryContactEmail,
+                    to: PUBLIC_CONTACT_CONFIG.primaryEmail,
                     subject: '[PGPA Licensing / Partnership Inquiry]',
                   })}
                   className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-[#0B1F3F] text-white text-xs font-semibold hover:bg-[#132E5B] transition-colors"
                 >
-                  <Mail className="w-3.5 h-3.5 text-[#00B4D8]" aria-hidden="true" />
+                  <Mail className="w-3.5 h-3.5 text-[#7DD3FC]" aria-hidden="true" />
                   <span>{lang === 'zh' ? '发送授权咨询邮件' : 'Send Licensing Inquiry'}</span>
                 </a>
               </div>
@@ -616,23 +707,23 @@ export function PressAboutView({ lang, onCopySuccess }: PressAboutViewProps) {
           className="scroll-mt-32 pt-12 border-t border-[#E2E8F0] flex flex-col md:flex-row md:items-center justify-between gap-6"
         >
           <div className="space-y-1.5">
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#00B4D8] font-semibold">
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#0B4F8C] font-semibold">
               {lang === 'zh' ? '06 · 官方媒体联络专席' : '06 · PRESS CONTACT'}
             </p>
             <h2 className="font-serif text-2xl font-bold text-[#0B1F3F]">
-              {GOVERNANCE_OVERSIGHT.executiveLead.name} · {INSTITUTIONAL_IDENTITY.primaryContactEmail}
+              {PUBLIC_CONTACT_CONFIG.primaryLeadName} · {PUBLIC_CONTACT_CONFIG.primaryEmail}
             </h2>
             <p className="text-sm text-[#475569]">
               {lang === 'zh'
-                ? '如需浏览 PGPA 官方 Instagram、小红书及微信社群，请访问联络与渠道页。'
-                : 'For PGPA official social media accounts and community channels, visit our Contact page.'}
+                ? '如需反馈事实勘误、查看官方社交渠道或了解成员群加入说明，请访问联络与渠道页。'
+                : 'For factual corrections, official social media accounts, or member community details, visit our Contact page.'}
             </p>
           </div>
           <Link
             to="/contact"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded border border-[#0B1F3F] text-sm font-semibold text-[#0B1F3F] hover:bg-[#0B1F3F] hover:text-white transition-colors shrink-0 self-start md:self-auto"
           >
-            <span>{lang === 'zh' ? '前往联络与官方渠道' : 'Contact & Social Channels'}</span>
+            <span>{lang === 'zh' ? '前往联络与官方渠道' : 'Contact & Official Channels'}</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Link>
         </section>

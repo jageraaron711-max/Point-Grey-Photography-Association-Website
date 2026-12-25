@@ -68,6 +68,10 @@ html.dark .bg-\[\#F8FAFC\] {
   background-color: #102038;
 }
 
+html.dark .bg-\[\#F4F7FA\] {
+  background-color: #0F1E36;
+}
+
 html.dark .bg-\[\#F8FAFC\]\/60 {
   background-color: rgba(16, 32, 56, 0.65);
 }
@@ -81,7 +85,15 @@ html.dark .hover\:bg-\[\#F8FAFC\]\/60:hover {
 }
 
 html.dark .bg-\[\#0B1F3F\] {
-  background-color: #16376B;
+  background-color: #102A54;
+}
+
+html.dark .bg-\[\#0B4F8C\] {
+  background-color: #1B6CB5;
+}
+
+html.dark .hover\:bg-\[\#083D6D\]:hover {
+  background-color: #227ACA;
 }
 
 html.dark .hover\:bg-\[\#163464\]:hover {
@@ -94,6 +106,14 @@ html.dark .bg-\[\#07152D\] {
 
 html.dark .text-\[\#0B1F3F\] {
   color: #F1F5F9;
+}
+
+html.dark .text-\[\#0B4F8C\] {
+  color: #60A5FA;
+}
+
+html.dark .hover\:text-\[\#083D6D\]:hover {
+  color: #93C5FD;
 }
 
 html.dark .hover\:text-\[\#0B1F3F\]:hover {

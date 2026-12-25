@@ -543,12 +543,12 @@ export function resolveRouteSeo({
   if (path === '/contact') {
     const title =
       lang === 'zh'
-        ? '联络专席与官方社交渠道 – Point Grey 青年摄影协会 (PGPA)'
-        : 'Contact Desks & Official Channels – PGPA Vancouver';
+        ? '加入与联系 PGPA – 开放岗位、联络专席与官方渠道'
+        : 'Join & Contact PGPA – Open Roles, Desks & Channels';
     const description =
       lang === 'zh'
-        ? '联系 Point Grey 青年摄影协会（PGPA）媒体关系与编辑专席，或访问官方 Visual Newsroom、Instagram、小红书及微信社群。'
-        : 'Contact Point Grey Photography Association media relations and editorial desks, or follow PGPA on Visual Newsroom, Instagram, RedNotes, and WeChat.';
+        ? '申请加入温哥华 Point Grey 青年摄影协会（PGPA），查看开放青年岗位，或联系媒体与编辑专席及官方社交渠道。'
+        : 'Join Point Grey Photography Association in Vancouver, explore open youth roles, or contact PGPA press desks and official channels.';
     return {
       title,
       description,
@@ -566,16 +566,40 @@ export function resolveRouteSeo({
   }
 
   // Default Home route
+  if (path === '/') {
+    return {
+      title:
+        lang === 'zh'
+          ? 'Point Grey 青年摄影协会 (PGPA) – 温哥华青年视觉新闻媒体'
+          : 'Point Grey Photography Association (PGPA) – Visual Media',
+      description:
+        lang === 'zh'
+          ? '立足大温哥华的青年摄影与报道团队，记录体育赛事、校园生活和球迷文化。访问 PGPA Visual Newsroom 阅读原创报道。'
+          : 'Independent, youth-led visual media organization in Vancouver, BC covering sports journalism, editorial photography, filmmaking, and youth events.',
+      robots: 'index, follow',
+      canonicalUrl,
+      ogType: 'website',
+      siteName: SITE_NAME,
+      locale,
+      alternateLocale,
+      imageUrl: defaultImage,
+      imageAlt: DEFAULT_OG_IMAGE_ALT,
+      twitterCard: 'summary_large_image',
+      jsonLd: buildOrganizationJsonLd(origin),
+    };
+  }
+
+  // Unknown route — explicit 404 metadata (noindex)
   return {
     title:
       lang === 'zh'
-        ? 'Point Grey 青年摄影协会 (PGPA) – 新一代视觉新闻力量'
-        : 'Point Grey Photography Association (PGPA) – Visual Media',
+        ? '页面未找到 (404) – Point Grey 青年摄影协会 (PGPA)'
+        : 'Page Not Found (404) – Point Grey Photography Association',
     description:
       lang === 'zh'
-        ? '立足温哥华的独立青年主导视觉媒体机构，秉持非营利使命，专注体育新闻报道、纪实与编辑摄影、影视制作及大型青年活动。'
-        : 'Independent, youth-led visual media organization in Vancouver, BC covering sports journalism, editorial photography, filmmaking, and youth events.',
-    robots: 'index, follow',
+        ? '您访问的页面不存在或尚未公开发表，请返回 PGPA 官方网站首页或前往视觉新闻室。'
+        : 'The requested page on the Point Grey Photography Association website could not be found.',
+    robots: 'noindex, nofollow',
     canonicalUrl,
     ogType: 'website',
     siteName: SITE_NAME,

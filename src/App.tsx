@@ -21,16 +21,33 @@ import { WorkDetailView } from './views/WorkDetailView';
 import { ActivitiesView } from './views/ActivitiesView';
 import { PressAboutView } from './views/PressAboutView';
 import { ContactView } from './views/ContactView';
-import { JoinView } from './views/JoinView';
 import { PoliciesView } from './views/PoliciesView';
 import { InternalWorkspaceView } from './views/InternalWorkspaceView';
+import { NotFoundView } from './views/NotFoundView';
 
 function ScrollToTopOnRouteChange() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
     if (!hash) {
       window.scrollTo({ top: 0, behavior: 'auto' });
+      return;
     }
+
+    const rawId = hash.replace(/^#/, '');
+    const resolvedId = pathname === '/press' && rawId === 'archive' ? 'newsroom' : rawId;
+    const scrollToTarget = () => {
+      const target = document.getElementById(resolvedId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'auto', block: 'start' });
+      }
+    };
+
+    const rafId = window.requestAnimationFrame(scrollToTarget);
+    const timerId = window.setTimeout(scrollToTarget, 80);
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      window.clearTimeout(timerId);
+    };
   }, [pathname, hash]);
   return null;
 }
@@ -148,7 +165,7 @@ function AppShell() {
           />
           <Route path="/press-dossier" element={<Navigate to="/press#media-kit" replace />} />
           <Route path="/media-kit" element={<Navigate to="/press#media-kit" replace />} />
-          <Route path="/join" element={<JoinView lang={lang} />} />
+          <Route path="/join" element={<Navigate to="/contact#join" replace />} />
           <Route path="/policies" element={<PoliciesView lang={lang} />} />
           <Route
             path="/contact"
@@ -163,7 +180,7 @@ function AppShell() {
             path="/internal/workspace"
             element={<InternalWorkspaceView lang={lang} />}
           />
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<NotFoundView lang={lang} />} />
         </Routes>
       </main>
 

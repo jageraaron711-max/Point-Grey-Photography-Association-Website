@@ -9,13 +9,13 @@ test('buildMailtoUrl builds a clean mailto URI with recipient only', () => {
 
 test('buildMailtoUrl supports multiple recipients joined by comma', () => {
   const url = buildMailtoUrl({
-    to: [' hcxfr1230@gmail.com ', ' jageraaron711@gmail.com '],
+    to: [' editors@example.org ', ' jageraaron711@gmail.com '],
     subject: '[PGPA Editorial] Inquiry',
   });
 
   assert.equal(
     url,
-    'mailto:hcxfr1230@gmail.com,jageraaron711@gmail.com?subject=%5BPGPA%20Editorial%5D%20Inquiry'
+    'mailto:editors@example.org,jageraaron711@gmail.com?subject=%5BPGPA%20Editorial%5D%20Inquiry'
   );
 });
 
@@ -37,10 +37,10 @@ test('buildMailtoUrl encodes subject and multiline bilingual body using %20 spac
 
 test('buildMailtoUrl omits blank subject or body parameters', () => {
   const url = buildMailtoUrl({
-    to: 'justin930408@gmail.com',
+    to: 'member@example.org',
     subject: '   ',
     body: '   ',
   });
 
-  assert.equal(url, 'mailto:justin930408@gmail.com');
+  assert.equal(url, 'mailto:member@example.org');
 });

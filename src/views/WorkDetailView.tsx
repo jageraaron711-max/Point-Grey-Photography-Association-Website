@@ -85,11 +85,11 @@ export function WorkDetailView({ lang, onCopySuccess }: WorkDetailViewProps) {
           <p className="text-sm text-[#475569] leading-relaxed">{t(copy.notFoundBody, lang)}</p>
           <div className="pt-3">
             <Link
-              to="/press#archive"
+              to="/coverage"
               className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-medium bg-[#0B1F3F] text-white rounded hover:bg-[#163464] transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5 text-[#00B4D8]" aria-hidden="true" />
-              <span>{t(copy.backToArchive, lang)}</span>
+              <span>{lang === 'zh' ? '返回报道与作品列表' : 'Back to Coverage & Works'}</span>
             </Link>
           </div>
         </div>
@@ -124,11 +124,11 @@ export function WorkDetailView({ lang, onCopySuccess }: WorkDetailViewProps) {
       <div className="border-b border-[#E2E8F0] bg-[#F8FAFC]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-3">
           <Link
-            to="/press#archive"
+            to="/coverage"
             className="inline-flex items-center gap-2 font-mono text-xs text-[#475569] hover:text-[#0B1F3F] transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>{t(copy.backToArchive, lang)}</span>
+            <span>{lang === 'zh' ? '返回报道与作品列表' : 'Back to Coverage & Works'}</span>
           </Link>
 
           <button

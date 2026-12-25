@@ -27,6 +27,12 @@ export type CoverageTierId =
 
 export type CoverageStatus = 'covered' | 'planned';
 
+export type AttributionType =
+  | 'pgpa-assignment'
+  | 'prior-member-work'
+  | 'external-assignment'
+  | 'street-outside-stadium';
+
 export interface CoverageOrganization {
   id: string;
   tier: CoverageTierId;
@@ -36,9 +42,14 @@ export interface CoverageOrganization {
   sportOrEventType: BilingualText;
   editorialFocus: BilingualText;
   status: CoverageStatus;
+  hasPublishedStory?: boolean;
   priorMemberWork?: boolean;
+  attributionType?: AttributionType;
+  attributionNote?: BilingualText;
   coveragePreviewNote?: BilingualText;
   newsroomUrl?: string;
+  newsroomStoryUrl?: string;
+  newsroomStoryTitle?: BilingualText;
   localStorySlug?: string;
   subPrograms?: BilingualText[];
 }
@@ -75,7 +86,15 @@ export interface EquipmentShowcaseItem {
   notes?: BilingualText;
 }
 
-export type ActivityStatus = 'upcoming' | 'ongoing' | 'completed' | 'cancelled';
+export type ActivityStatus =
+  | 'upcoming'
+  | 'ongoing'
+  | 'past'
+  | 'completed'
+  | 'postponed'
+  | 'cancelled';
+
+export type ManualActivityStatus = 'completed' | 'postponed' | 'cancelled';
 
 export type ActivityCategoryId =
   | 'workshops'
@@ -89,6 +108,11 @@ export type ActivityCategoryId =
 export interface InstitutionalActivity {
   id: string;
   status: ActivityStatus;
+  manualStatusOverride?: ManualActivityStatus;
+  scheduleConfirmed?: boolean;
+  startAtIso?: string;
+  endAtIso?: string;
+  rsvpCloseAtIso?: string;
   category: ActivityCategoryId;
   title: BilingualText;
   date: string;
@@ -100,6 +124,13 @@ export interface InstitutionalActivity {
   participationRequirements: BilingualText;
   storySlug?: string;
   newsroomUrl?: string;
+}
+
+export interface ResolvedActivityState {
+  effectiveStatus: ActivityStatus;
+  rsvpOpen: boolean;
+  isTentative: boolean;
+  autoClosedByDeadline: boolean;
 }
 
 export type AgeRangeOption = 'under-16' | '16-18' | '19-22' | '23-plus';
@@ -203,13 +234,120 @@ export function filterEquipmentShowcase(
   });
 }
 
+export function getVancouverDateString(now: Date = new Date()): string {
+  const formatter = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Vancouver',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  });
+  return formatter.format(now);
+}
+
+function parseTimestampMs(iso?: string): number | null {
+  if (!iso) return null;
+  const ms = Date.parse(iso);
+  return Number.isNaN(ms) ? null : ms;
+}
+
+function extractLeadingIsoDate(dateLabel: string): string | null {
+  const match = dateLabel.match(/^(\d{4})[-.](\d{2})[-.](\d{2})/);
+  if (!match) return null;
+  return `${match[1]}-${match[2]}-${match[3]}`;
+}
+
+/**
+ * Resolves live activity status and RSVP availability using America/Vancouver time.
+ * Priority:
+ * 1. Explicit manual status override or terminal manual status (cancelled, postponed, completed).
+ * 2. Automatic deadline transition in America/Vancouver time: past cutoff moves upcoming/ongoing
+ *    to `past` (registration closed) without auto-assuming `completed`.
+ * 3. Unconfirmed future dates (`scheduleConfirmed === false`) remain marked tentative with RSVP closed.
+ */
+export function resolveActivityState(
+  activity: InstitutionalActivity,
+  now: Date = new Date()
+): ResolvedActivityState {
+  const manualStatus =
+    activity.manualStatusOverride ??
+    (activity.status === 'cancelled' ||
+    activity.status === 'postponed' ||
+    activity.status === 'completed'
+      ? activity.status
+      : undefined);
+
+  if (manualStatus) {
+    return {
+      effectiveStatus: manualStatus,
+      rsvpOpen: false,
+      isTentative: false,
+      autoClosedByDeadline: false,
+    };
+  }
+
+  const nowMs = now.getTime();
+  const startMs = parseTimestampMs(activity.startAtIso);
+  const endMs = parseTimestampMs(activity.endAtIso) ?? startMs;
+  const rsvpCloseMs = parseTimestampMs(activity.rsvpCloseAtIso) ?? startMs ?? endMs;
+  const isTentative = activity.scheduleConfirmed === false;
+
+  if (endMs !== null) {
+    if (nowMs >= endMs) {
+      return {
+        effectiveStatus: 'past',
+        rsvpOpen: false,
+        isTentative: false,
+        autoClosedByDeadline: true,
+      };
+    }
+    if (startMs !== null && nowMs >= startMs && nowMs < endMs) {
+      return {
+        effectiveStatus: 'ongoing',
+        rsvpOpen: !isTentative && (rsvpCloseMs === null || nowMs < rsvpCloseMs),
+        isTentative,
+        autoClosedByDeadline: rsvpCloseMs !== null && nowMs >= rsvpCloseMs,
+      };
+    }
+    const deadlinePassed = rsvpCloseMs !== null && nowMs >= rsvpCloseMs;
+    return {
+      effectiveStatus: 'upcoming',
+      rsvpOpen: !isTentative && !deadlinePassed,
+      isTentative,
+      autoClosedByDeadline: deadlinePassed,
+    };
+  }
+
+  // Fallback to calendar-date comparison in America/Vancouver timezone
+  const leadingDate = extractLeadingIsoDate(activity.date);
+  if (leadingDate) {
+    const todayVancouver = getVancouverDateString(now);
+    if (leadingDate < todayVancouver) {
+      return {
+        effectiveStatus: 'past',
+        rsvpOpen: false,
+        isTentative: false,
+        autoClosedByDeadline: true,
+      };
+    }
+  }
+
+  return {
+    effectiveStatus: activity.status,
+    rsvpOpen: !isTentative && (activity.status === 'upcoming' || activity.status === 'ongoing'),
+    isTentative,
+    autoClosedByDeadline: false,
+  };
+}
+
 export function filterInstitutionalActivities(
   items: InstitutionalActivity[],
   status: 'all' | ActivityStatus,
-  category: 'all' | ActivityCategoryId
+  category: 'all' | ActivityCategoryId,
+  now: Date = new Date()
 ): InstitutionalActivity[] {
   return items.filter((item) => {
-    if (status !== 'all' && item.status !== status) return false;
+    const resolved = resolveActivityState(item, now);
+    if (status !== 'all' && resolved.effectiveStatus !== status) return false;
     if (category !== 'all' && item.category !== category) return false;
     return true;
   });

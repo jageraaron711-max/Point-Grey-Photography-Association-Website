@@ -37,22 +37,24 @@ export const BRAND_ASSETS = {
 export const EXTERNAL_LINKS = {
   /** Official external Visual Newsroom URL */
   pgNewsUrl: 'https://pgpavisualnewsroom.netlify.app/',
+  /** Verified Selected Coverage index on Visual Newsroom */
+  selectedCoverageUrl: 'https://pgpavisualnewsroom.netlify.app/selected-coverage/',
   /** Optional featured external article shown on Home only when pgNewsUrl is configured */
   featuredNewsStory: null as null | {
     title: BilingualText;
     date: string;
     url: string;
   },
-  /** Official Instagram handle & URL */
+  /** Official Instagram handle & URL (originated as student photography club account; operated independently of school administration) */
   instagramHandle: '@pg_photography_club',
   instagramUrl:
     'https://www.instagram.com/pg_photography_club?fqnt=djA5ejYzOXV3NGJ1&utm_source=qr',
-  /** Official WeChat Group QR code */
+  /** Member WeChat group — invite-only after member review (no public QR exposed) */
   wechatGroupName: {
-    en: 'PG Photography Club · WeChat Group',
-    zh: '群聊：PG摄影俱乐部',
+    en: 'PGPA Member WeChat Group (Invite-Only)',
+    zh: 'PGPA 成员微信社群（审核通过后邀请）',
   },
-  wechatQrUrl: '/assets/aistudio/dc78c41c3d7cf74ec955d062a10c4802_7b7b0989.jpg',
+  wechatQrUrl: '',
   /** Official RedNotes (小红书) profile URL */
   redNotesUrl: 'https://xhslink.cn/m/7B1bQ9fJgbH',
   /** Official Video Channel (YouTube / Bilibili) profile URL (hidden until configured) */
@@ -61,10 +63,28 @@ export const EXTERNAL_LINKS = {
   workshopFormUrl: '',
   /** External Google Form for Contest Submissions (hidden until configured) */
   contestFormUrl: '',
-  /** Confirmed Media Partner official website */
+  /** Media Partner official website */
   ctdImagesWebsiteUrl: 'https://www.ctdimages.com/',
   /** Optional formal society/non-profit registration number if obtained later */
   formalRegistrationNumber: '',
+};
+
+/**
+ * UNIFIED PUBLIC CONTACT CONFIGURATION
+ * Only approved public work channels are bundled to the frontend.
+ * Youth members' personal email addresses are excluded from public pages.
+ */
+export const PUBLIC_CONTACT_CONFIG = {
+  primaryEmail: 'jageraaron711@gmail.com',
+  primaryLeadName: 'Aaron Peng',
+  primaryLeadRole: {
+    en: 'Founder & President · Editor-in-Chief',
+    zh: '创始人兼主席 · 总编辑',
+  },
+  organizationEmailStatusNote: {
+    en: 'Dedicated organization domain email (e.g. editors@...) is pending setup by PGPA leadership; until active, all public press, editorial, corrections, and membership inquiries route through the approved interim work address above.',
+    zh: '协会独立域名邮箱正在由管理层筹备配置中；在正式启用前，所有媒体联络、采编勘误与加入咨询均统一由上述已核准工作邮箱收件分流。',
+  },
 };
 
 export interface ContactDesk {
@@ -82,56 +102,55 @@ export const CONTACT_DESKS: ContactDesk[] = [
   {
     id: 'press',
     code: 'DESK 01',
-    contactName: 'Aaron Peng',
+    contactName: PUBLIC_CONTACT_CONFIG.primaryLeadName,
     role: {
-      en: 'Press & Accreditation Desk',
-      zh: '媒体资质与采访申请专席',
+      en: 'Press, Accreditation & Coverage Requests',
+      zh: '媒体资质、委派核验与报道邀约',
     },
     description: {
-      en: 'Assignment verification, matchday press credential requests, sideline photo access, and league communications.',
-      zh: '采访指派核验、体育赛事媒体证申请、边线平面摄影准入及公关联络。',
+      en: 'Verify a PGPA photographer assignment, request event or matchday coverage, or coordinate media accreditation.',
+      zh: '核实摄影师采访委派、邀请赛事或活动报道，以及协调单场/赛季媒体资质。',
     },
-    email: 'jageraaron711@gmail.com',
+    email: PUBLIC_CONTACT_CONFIG.primaryEmail,
     subjectPreset: {
-      en: '[PGPA Press Inquiry] Media Credential Request',
-      zh: '[PGPA 媒体资质] 官方采访与拍摄许可联系',
+      en: '[PGPA Press Inquiry] Assignment Verification / Coverage Request',
+      zh: '[PGPA 媒体联络] 采访委派核验 / 报道邀约',
     },
   },
   {
     id: 'editorial',
     code: 'DESK 02',
-    contactName: 'Amber Hao & Aaron Peng',
+    contactName: PUBLIC_CONTACT_CONFIG.primaryLeadName,
     role: {
-      en: 'Editorial & Partnerships',
-      zh: '编辑部与机构合作',
+      en: 'Editorial, Corrections & Partnerships',
+      zh: '编辑部、事实更正与机构合作',
     },
     description: {
-      en: 'Editorial pitches, community event coverage invitations, and confirmed non-profit media collaborations.',
-      zh: '专题报道策划、社区活动报道邀约及非营利媒体协作对接。',
+      en: 'Report a factual or attribution correction, pitch an editorial story, or discuss non-profit media collaborations.',
+      zh: '反馈事实或署名更正、联系编辑部沟通报道选题，或探讨非营利媒体协作。',
     },
-    email: 'hcxfr1230@gmail.com',
-    additionalEmails: ['jageraaron711@gmail.com'],
+    email: PUBLIC_CONTACT_CONFIG.primaryEmail,
     subjectPreset: {
-      en: '[PGPA Editorial] Coverage & Collaboration Inquiry',
-      zh: '[PGPA 编辑部] 报道与合作联系',
+      en: '[PGPA Editorial / Correction] Inquiry',
+      zh: '[PGPA 编辑部 / 勘误更正] 联系说明',
     },
   },
   {
     id: 'operations',
     code: 'DESK 03',
-    contactName: 'Justin Zhang',
+    contactName: PUBLIC_CONTACT_CONFIG.primaryLeadName,
     role: {
-      en: 'Operations & Youth Inquiries',
-      zh: '日常运营与青年事务',
+      en: 'Membership, Activities & Youth Inquiries',
+      zh: '青年加入、协会活动与未成年人事务',
     },
     description: {
-      en: 'Youth membership inquiries, workshop schedules, urban photowalk logistics, and open call coordination.',
-      zh: '青年成员加入咨询、课堂排期、外拍统筹及征稿相关事宜。',
+      en: 'Unified intake for Join PGPA inquiries, activity RSVPs, youth safeguarding questions, and invite-only member group onboarding.',
+      zh: '统一受理青年成员加入咨询、活动报名确认、未成年人保护问询及审核后成员群邀请。',
     },
-    email: 'justin930408@gmail.com',
+    email: PUBLIC_CONTACT_CONFIG.primaryEmail,
     subjectPreset: {
-      en: '[PGPA Operations] Workshop & Membership Inquiry',
-      zh: '[PGPA 运营] 课堂与成员咨询',
+      en: '[PGPA Membership & Activities] Inquiry',
+      zh: '[PGPA 加入与活动咨询]',
     },
   },
 ];
@@ -760,8 +779,8 @@ export const MASTHEAD_MEMBERS: MastheadMember[] = [
       zh: '编辑部统筹 · 体育新闻摄影 · 官方媒体资质与采访指派核验',
     },
     bio: {
-      en: 'Vancouver youth photojournalist co-leading PGPA’s editorial standards, regional sports coverage desk, and formal venue accreditation correspondence. Coverage includes Vancouver Canadians, Vancouver Rise FC, BC Lions, and Vancouver Warriors.',
-      zh: '温哥华青年摄影记者，共同统筹 PGPA 编辑部视觉标准，主导大温体育赛事报道及场馆官方媒体资质核验联络。曾拍摄报道 Vancouver Canadians、Vancouver Rise FC、BC Lions 及 Vancouver Warriors 等赛事。',
+      en: 'Vancouver youth photojournalist co-leading PGPA’s editorial standards, regional sports coverage desk, and formal venue accreditation correspondence. Coverage includes Vancouver Canadians, Vancouver Rise FC, Vancouver FC, and BC Lions.',
+      zh: '温哥华青年摄影记者，共同统筹 PGPA 编辑部视觉标准，主导大温体育赛事报道及场馆官方媒体资质核验联络。曾拍摄报道 Vancouver Canadians、Vancouver Rise FC、Vancouver FC 及 BC Lions 等赛事。',
     },
     isAssignmentVerifier: true,
     email: 'jageraaron711@gmail.com',
@@ -783,7 +802,6 @@ export const MASTHEAD_MEMBERS: MastheadMember[] = [
       en: 'Vancouver youth photographer co-leading PGPA’s editorial direction, coastal and architectural visual monographs, and youth operations across Greater Vancouver.',
       zh: '温哥华青年摄影师，共同统筹 PGPA 编辑部方向，负责城市建筑与太平洋海岸风景专题策划及协会日常运营与青年外拍活动。',
     },
-    email: 'justin930408@gmail.com',
   },
   {
     id: 'm-03',
@@ -802,7 +820,6 @@ export const MASTHEAD_MEMBERS: MastheadMember[] = [
       en: 'Directs PGPA’s editorial partnerships, institutional collaborations, bilingual editorial workflow, and community outreach across Greater Vancouver.',
       zh: '负责 PGPA 编辑部与机构合作对接、双语内容审校、专题协作以及大温社区与活动对外联络。',
     },
-    email: 'hcxfr1230@gmail.com',
   },
   {
     id: 'm-04',
@@ -856,16 +873,6 @@ export const COVERED_VENUES: VenueCoverageRecord[] = [
     note: {
       en: 'Home stadium for the BC Lions (Canadian Football League); large-scale stadium football coverage in downtown Vancouver.',
       zh: 'BC Lions（CFL 职业橄榄球队）主场，覆盖温哥华市中心大型体育场赛事报道。',
-    },
-  },
-  {
-    id: 'v-03',
-    publishStatus: 'published',
-    venue: { en: 'Rogers Arena, Downtown Vancouver', zh: '温哥华市中心 · 罗杰斯体育馆 (Rogers Arena)' },
-    category: { en: 'Vancouver Warriors · NLL Lacrosse', zh: 'Vancouver Warriors · NLL 职业长曲棍球' },
-    note: {
-      en: 'Home arena for the Vancouver Warriors (National Lacrosse League); indoor arena action photography and matchday atmosphere.',
-      zh: 'Vancouver Warriors（NLL 职业室内长曲棍球队）主场，记录高节奏室内对抗与赛场氛围。',
     },
   },
   {
@@ -1067,10 +1074,10 @@ export const UI_COPY = {
     activities: { en: 'Activities', zh: '协会活动' },
     academy: { en: 'Academy', zh: '摄影学院' },
     gear: { en: 'Equipment', zh: '器材租赁' },
-    press: { en: 'Press & Media', zh: '媒体合作' },
-    join: { en: 'Join Us', zh: '加入我们' },
+    press: { en: 'Press & Media', zh: '媒体与公关' },
+    join: { en: 'Join PGPA', zh: '加入 PGPA' },
     pgNews: { en: 'Visual Newsroom', zh: '视觉新闻室' },
-    contact: { en: 'Contact', zh: '联系我们' },
+    contact: { en: 'Join & Contact', zh: '加入与联系' },
     mediaKit: { en: 'Media Kit', zh: '媒体手册' },
     langToggleAria: { en: 'Switch language to Simplified Chinese', zh: '切换语言为英文' },
     menuOpen: { en: 'Open navigation menu', zh: '打开导航菜单' },
@@ -1461,50 +1468,50 @@ export const UI_COPY = {
     },
   },
   contact: {
-    index: 'CONTACT /',
-    title: { en: 'Press Desks & Official Channels', zh: '联系专席与官方渠道' },
+    index: 'JOIN & CONTACT /',
+    title: { en: 'Join & Contact PGPA', zh: '加入与联系 PGPA' },
     subtitle: {
-      en: 'Reach Point Grey Photography Association directly via email for press credentials, editorial collaborations, or youth membership inquiries.',
-      zh: '欢迎通过官方邮箱专席直接联系Point Grey 青年摄影协会，洽谈赛事媒体资质、专题合作或青年成员加入事宜。',
+      en: 'Explore open youth roles in sports journalism and visual media, or contact Point Grey Photography Association directly for press credentials, collaborations, and official channels.',
+      zh: '查看大温哥华青年视觉新闻开放招募岗位，或直接联系 Point Grey 青年摄影协会洽谈赛事媒体资质、专题合作与官方渠道。',
     },
     emails: {
-      kicker: 'OFFICIAL DIRECT EMAIL DESKS',
+      kicker: 'PUBLIC CONTACT CHANNELS',
       subtitle: {
-        en: 'Copy an address or click Send Email to open your default mail app. Press accreditation requests are verified by Aaron Peng.',
-        zh: '支持一键复制邮箱或直接调起默认邮件客户端发送邮件；赛事媒体证与指派核验由总编辑 Aaron Peng 负责回复。',
+        en: 'To protect youth privacy, personal emails are not published. All press, editorial, corrections, and membership inquiries route through our unified public desk (Aaron Peng) until a dedicated organization domain email is provisioned.',
+        zh: '为保护青年成员隐私，本站不公开成员个人邮箱。在协会独立域名邮箱启用前，媒体联络、编辑勘误与成员加入咨询均统一由公开联络窗口（Aaron Peng）受理分流。',
       },
-      openMail: { en: 'Send Email', zh: '发送邮件' },
+      openMail: { en: 'Open Mail Draft', zh: '打开邮件草稿' },
       copy: { en: 'Copy', zh: '复制' },
       copied: { en: 'Copied', zh: '已复制' },
     },
-    channelsHeading: { en: 'VERIFIED PUBLIC CHANNELS', zh: '已启用的官方公开渠道' },
+    channelsHeading: { en: 'PUBLIC CHANNELS & COMMUNITY ACCESS', zh: '公开渠道与成员社群说明' },
     redNotes: {
       kicker: 'REDNOTES (小红书)',
       title: { en: 'PGPA Official Column', zh: 'Point Grey 青年摄影协会官方专栏' },
       desc: {
-        en: 'Vancouver urban documentary notes, optical gear logs, and behind-the-scenes stories.',
-        zh: '温哥华城市纪实图文、光学器材笔记与拍摄幕后记录。',
+        en: 'Vancouver documentary notes, matchday behind-the-scenes stories, and youth photography updates.',
+        zh: '温哥华纪实图文、赛事拍摄幕后笔记与青年摄影动态。',
       },
       cta: { en: 'Open RedNotes', zh: '打开小红书主页' },
     },
     instagram: {
-      kicker: 'CLUB INSTAGRAM',
+      kicker: 'INSTAGRAM · @PG_PHOTOGRAPHY_CLUB',
       desc: {
-        en: 'Published matchday stills, urban photo essays, and official PGPA community updates.',
-        zh: '已发表赛事精选瞬间、城市视觉专题与俱乐部官方动态。',
+        en: 'Published matchday highlights and community updates. Note: This account retains its historical student photography club handle (@pg_photography_club) while PGPA operates independently of Point Grey Secondary School.',
+        zh: '发布精选赛事与社区更新。说明：该账号沿用了早期学生摄影社团名称（@pg_photography_club），PGPA 现作为独立青年视觉媒体运作，不代表 Point Grey 中学校方。',
       },
-      cta: { en: 'Open Club Instagram', zh: '打开俱乐部 Instagram' },
+      cta: { en: 'Open Instagram', zh: '打开 Instagram' },
     },
     wechat: {
-      kicker: 'WECHAT GROUP · 微信群聊',
-      title: { en: 'PG Photography Club WeChat', zh: '群聊：PG摄影俱乐部' },
+      kicker: 'MEMBER WECHAT GROUP · 审核后邀请',
+      title: { en: 'Invite-Only Member Community', zh: 'PGPA 成员微信群（仅限审核后邀请）' },
       desc: {
-        en: 'Scan in WeChat to join member photowalk coordination, gear booking check-ins, and matchday updates.',
-        zh: '微信扫一扫加入群聊，同步外拍集合、器材租借沟通与赛事动态。',
+        en: 'To safeguard youth members and keep group coordination reliable, PGPA does not publish public WeChat QR codes online.',
+        zh: '为保护青年成员隐私与群内交流安全，协会不在公开网页放置微信群二维码。',
       },
       note: {
-        en: 'WeChat group QR codes refresh every 7 days. If expired, email Amber Hao or Aaron Peng for an invite.',
-        zh: '注：微信群二维码 7 天内有效；如已过期，请联系运营或总编邮箱获取最新入群邀请。',
+        en: 'After completing an initial email introduction or member review, approved contributors receive a direct invitation to the PGPA member group.',
+        zh: '完成邮件自我介绍或成员审核后，负责人将直接向您发送 PGPA 成员群邀请。',
       },
     },
     video: {

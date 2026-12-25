@@ -1,0 +1,107 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Legacy aliases redirected cleanly to canonical routes (never redirecting unknown paths to /)
+[[redirects]]
+  from = "/join"
+  to = "/contact#join"
+  status = 301
+
+[[redirects]]
+  from = "/press-dossier"
+  to = "/press#media-kit"
+  status = 301
+
+[[redirects]]
+  from = "/media-kit"
+  to = "/press#media-kit"
+  status = 301
+
+[[redirects]]
+  from = "/archive"
+  to = "/press#newsroom"
+  status = 301
+
+[[redirects]]
+  from = "/equipment"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/gear"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/gears"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/academy"
+  to = "/"
+  status = 301
+
+# Explicit 200 rewrites for valid static routes and published work pages (static files & assets take precedence)
+[[redirects]]
+  from = "/about"
+  to = "/about/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/coverage"
+  to = "/coverage/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/activities"
+  to = "/activities/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/press"
+  to = "/press/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/policies"
+  to = "/policies/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/contact"
+  to = "/contact/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/internal/workspace"
+  to = "/internal/workspace/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/work/bc-lions-vs-redblacks-bc-place"
+  to = "/work/bc-lions-vs-redblacks-bc-place/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/work/march-hounds-sideline-series"
+  to = "/work/march-hounds-sideline-series/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/work/vancouver-ballpark-dusk-essay"
+  to = "/work/vancouver-ballpark-dusk-essay/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/work/burrard-inlet-marine-fog"
+  to = "/work/burrard-inlet-marine-fog/index.html"
+  status = 200
+
+# Unknown routes intentionally fall through to dist/404.html with a real HTTP 404 status.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { GoogleGenAI } from '@google/genai';
 import { injectSeoIntoHtml, resolveRouteSeo } from './src/utils/seo.ts';
+import { LEGACY_REDIRECT_RULES, isKnownAppRoute } from './src/utils/staticRoutes.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -54,7 +55,7 @@ function buildSystemInstruction(lang: 'en' | 'zh'): string {
     '- Institutional Status: PGPA is preparing formal British Columbia non-profit society registration. Until registration is finalized, never claim PGPA is already a registered non-profit society or registered charity. PGPA operates independently of Point Grey Secondary School and does not imply official school endorsement.',
     '- Dual-Website Architecture: PGPA Official Website handles institutional overview, governance, coverage scope, equipment capabilities, activities, PGPA Academy, Press & Media, and recruitment. PGPA Visual Newsroom (https://pgpavisualnewsroom.netlify.app/) is the standalone journalism platform for full articles, match reports, photo galleries, interviews, and films.',
     '- Leadership & Governance: Board of Directors governance framework is in formation. Confirmed executive leadership is Aaron Peng (Founder & President / Editor-in-Chief, jageraaron711@gmail.com), directly managing the Editorial Department, Photography Department, and Media Relations. Department heads for Film & Production, Youth Development, and Technology & Design are pending confirmation.',
-    '- Core Editorial Focus: Sports Journalism and Youth Events across Photography and Film & Production. Coverage tiers include Major Professional Sports (Vancouver Whitecaps FC, BC Lions, Vancouver Warriors), Local Professional Sports & Academy (Vancouver FC, Vancouver Rise FC, Vancouver Canadians, Vancouver Goldeneyes, Whitecaps FC 2, Whitecaps FC Academy), University Sports (UBC Thunderbirds), School Sports (VSSAA, BC School Sports, Point Grey Hounds, Selected Invitational Tournaments), and Youth Events (VMUN, CAHSMUN, CAIMUN, YVRMUN, Prosper, Momentum, DECA). Clearly distinguish planned coverage targets from confirmed official partnerships.',
+    '- Core Editorial Focus: Sports Journalism and Youth Events across Photography and Film & Production. Coverage tiers include Major Professional Sports (BC Lions), Local Professional Sports (Vancouver FC, Vancouver Rise FC, Vancouver Canadians), University Sports (UBC Thunderbirds), School Sports (VSSAA, BC School Sports, Point Grey Hounds, Selected Invitational Tournaments), and Youth Events (VMUN, CAHSMUN, CAIMUN, YVRMUN, Prosper, Momentum, DECA). Clearly distinguish planned coverage targets from confirmed official partnerships.',
     '- Ethics: Strict editorial independence; zero generative AI manipulation in news/sports photography; original RAW retention; transparent labeling of prior personal member work; youth safeguarding and guardian consent for minors under 19.',
     '- Equipment & Production Capabilities (/equipment): Member-owned Sony Alpha cameras (A7R VI, A7 V, A6700), Sony telephoto/editorial lenses (FE 200-600mm G, FE 100-400mm GM, FE 24-105mm F4 G, FE 14mm F1.8 GM), and DJI stabilization/aerial/action systems (Mavic 3 Pro, RS 4 Pro, Osmo Action 6, Osmo Action 5 Pro), plus planned roadmap expansions.',
     '- Confirmed Media Partner & Official Channels: Confirmed partner CTD Images (https://www.ctdimages.com/, @ctd_images_sh); Visual Newsroom (https://pgpavisualnewsroom.netlify.app/); Instagram (@pg_photography_club); RedNotes (https://xhslink.cn/m/7B1bQ9fJgbH).',
@@ -254,16 +255,24 @@ async function startServer() {
         return;
       }
       try {
+        const cleanPath = req.originalUrl.split('?')[0] || '/';
+        const normalizedPath = cleanPath.length > 1 ? cleanPath.replace(/\/+$/, '') : '/';
+        const legacyRule = LEGACY_REDIRECT_RULES.find((r) => r.from === normalizedPath);
+        if (legacyRule) {
+          res.redirect(legacyRule.status, legacyRule.to);
+          return;
+        }
         const indexPath = path.resolve(__dirname, 'index.html');
         const rawHtml = fs.readFileSync(indexPath, 'utf-8');
+        const statusCode = isKnownAppRoute(normalizedPath) ? 200 : 404;
         const seoMeta = resolveRouteSeo({
-          pathname: req.originalUrl,
+          pathname: normalizedPath,
           lang: 'en',
           origin: resolveRequestOrigin(req),
         });
         const injectedHtml = injectSeoIntoHtml(rawHtml, seoMeta);
         const transformed = await vite.transformIndexHtml(req.originalUrl, injectedHtml);
-        res.status(200).set({ 'Content-Type': 'text/html' }).end(transformed);
+        res.status(statusCode).set({ 'Content-Type': 'text/html' }).end(transformed);
       } catch (err) {
         next(err);
       }
@@ -273,18 +282,26 @@ async function startServer() {
       '/src/assets/images',
       express.static(path.resolve(__dirname, 'src/assets/images'))
     );
-    app.use(express.static(distPath, { index: false }));
+    app.use(express.static(distPath, { index: false, redirect: false }));
     app.get('*', (req, res) => {
+      const cleanPath = req.originalUrl.split('?')[0] || '/';
+      const normalizedPath = cleanPath.length > 1 ? cleanPath.replace(/\/+$/, '') : '/';
+      const legacyRule = LEGACY_REDIRECT_RULES.find((r) => r.from === normalizedPath);
+      if (legacyRule) {
+        res.redirect(legacyRule.status, legacyRule.to);
+        return;
+      }
       const indexFile = path.join(distPath, 'index.html');
       if (fs.existsSync(indexFile)) {
         const rawHtml = fs.readFileSync(indexFile, 'utf-8');
+        const statusCode = isKnownAppRoute(normalizedPath) ? 200 : 404;
         const seoMeta = resolveRouteSeo({
-          pathname: req.originalUrl,
+          pathname: normalizedPath,
           lang: 'en',
           origin: resolveRequestOrigin(req),
         });
         res
-          .status(200)
+          .status(statusCode)
           .set({ 'Content-Type': 'text/html' })
           .send(injectSeoIntoHtml(rawHtml, seoMeta));
       } else {

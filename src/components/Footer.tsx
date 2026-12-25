@@ -18,7 +18,7 @@ export function Footer({ lang }: FooterProps) {
     { to: '/coverage', label: t(UI_COPY.nav.coverage, lang) },
     { to: '/activities', label: t(UI_COPY.nav.activities, lang) },
     { to: '/press', label: t(UI_COPY.nav.press, lang) },
-    { to: '/join', label: t(UI_COPY.nav.join, lang) },
+    { to: '/contact', label: t(UI_COPY.nav.contact, lang) },
   ];
 
   return (
@@ -69,12 +69,6 @@ export function Footer({ lang }: FooterProps) {
                   {item.label}
                 </Link>
               ))}
-              <Link
-                to="/contact"
-                className="text-xs text-[#475569] hover:text-[#0B1F3F] transition-colors"
-              >
-                {t(UI_COPY.nav.contact, lang)}
-              </Link>
             </nav>
           </div>
 
@@ -85,20 +79,31 @@ export function Footer({ lang }: FooterProps) {
                 {lang === 'zh' ? '独立视觉新闻平台' : 'Visual Newsroom'}
               </p>
               {hasVisualNewsroom && (
-                <a
-                  href={EXTERNAL_LINKS.pgNewsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-[#0B1F3F] text-white text-xs font-medium hover:bg-[#132E5B] transition-colors"
-                >
-                  <span>{lang === 'zh' ? '访问 PGPA Visual Newsroom' : 'Visit PGPA Visual Newsroom'}</span>
-                  <ExternalLink className="w-3.5 h-3.5 text-[#00B4D8]" aria-hidden="true" />
-                </a>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <a
+                    href={EXTERNAL_LINKS.pgNewsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-[#0B1F3F] text-white text-xs font-medium hover:bg-[#132E5B] transition-colors"
+                  >
+                    <span>{lang === 'zh' ? '访问 PGPA Visual Newsroom' : 'Visit PGPA Visual Newsroom'}</span>
+                    <ExternalLink className="w-3.5 h-3.5 text-[#00B4D8]" aria-hidden="true" />
+                  </a>
+                  <a
+                    href={EXTERNAL_LINKS.selectedCoverageUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-[#0B4F8C] hover:text-[#083D6D] transition-colors"
+                  >
+                    <span>{lang === 'zh' ? '精选报道' : 'Selected coverage'}</span>
+                    <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                  </a>
+                </div>
               )}
               <p className="text-[11px] text-[#64748B] mt-2 leading-relaxed">
                 {lang === 'zh'
-                  ? '完整新闻报道、比赛图集、赛后采访与纪实影片均发布于独立视觉新闻室。'
-                  : 'Full match reports, photo galleries, interviews, and documentary films publish on our standalone newsroom.'}
+                  ? '完整赛事报道、现场图集与视觉专题均发布于独立视觉新闻室。'
+                  : 'Full match reports, photo galleries, and visual stories publish on our standalone newsroom.'}
               </p>
             </div>
 
@@ -122,7 +127,7 @@ export function Footer({ lang }: FooterProps) {
 
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#0B1F3F] font-semibold mb-2">
-                {lang === 'zh' ? '官方渠道与合作伙伴' : 'Channels & Partner'}
+                {lang === 'zh' ? '官方渠道与合作方' : 'Channels & Partner'}
               </p>
               <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-[#475569]">
                 <a
@@ -144,7 +149,7 @@ export function Footer({ lang }: FooterProps) {
                   <ExternalLink className="w-3 h-3 text-[#00B4D8]" aria-hidden="true" />
                 </a>
                 <Link to="/contact" className="hover:text-[#0B1F3F] transition-colors">
-                  {lang === 'zh' ? '微信社群' : 'WeChat'}
+                  {lang === 'zh' ? '微信群（审核后邀请）' : 'WeChat (Invite-Only)'}
                 </Link>
                 <a
                   href={EXTERNAL_LINKS.ctdImagesWebsiteUrl}

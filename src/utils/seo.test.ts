@@ -6,6 +6,7 @@ import {
   injectSeoIntoHtml,
   resolveRouteSeo,
 } from './seo';
+import { getAllStaticHtmlRoutes, isKnownAppRoute } from './staticRoutes';
 
 const ORIGIN = 'https://pgpa.example.org';
 
@@ -55,7 +56,7 @@ test('resolveRouteSeo builds dynamic article OpenGraph & NewsArticle JSON-LD for
   assert.match(bcLionsMeta.title, /BC Lions/);
 });
 
-test('resolveRouteSeo marks missing /work/:slug and /internal/workspace routes as noindex', () => {
+test('resolveRouteSeo marks missing /work/:slug, /internal/workspace, and unknown routes as noindex', () => {
   const missingStory = resolveRouteSeo({
     pathname: '/work/non-existent-slug',
     lang: 'en',
@@ -70,6 +71,32 @@ test('resolveRouteSeo marks missing /work/:slug and /internal/workspace routes a
     origin: ORIGIN,
   });
   assert.equal(internalWorkspace.robots, 'noindex, nofollow');
+
+  const unknownPage = resolveRouteSeo({
+    pathname: '/definitely-not-a-real-route',
+    lang: 'en',
+    origin: ORIGIN,
+  });
+  assert.equal(unknownPage.robots, 'noindex, nofollow');
+  assert.match(unknownPage.title, /Not Found|404/i);
+});
+
+test('staticRoutes lists all canonical and published work routes while rejecting unknown paths', () => {
+  const routes = getAllStaticHtmlRoutes();
+  assert.ok(routes.includes('/press'));
+  assert.ok(!routes.includes('/join'));
+  assert.ok(routes.includes('/activities'));
+  assert.ok(routes.includes('/contact'));
+  assert.ok(routes.includes('/coverage'));
+  assert.ok(routes.includes('/about'));
+  assert.ok(routes.includes('/policies'));
+  assert.ok(routes.includes('/work/bc-lions-vs-redblacks-bc-place'));
+
+  assert.equal(isKnownAppRoute('/press'), true);
+  assert.equal(isKnownAppRoute('/join'), true);
+  assert.equal(isKnownAppRoute('/work/bc-lions-vs-redblacks-bc-place'), true);
+  assert.equal(isKnownAppRoute('/nonexistent-route-check'), false);
+  assert.equal(isKnownAppRoute('/work/non-existent-slug'), false);
 });
 
 test('resolveRouteSeo supports all institutional bilingual routes', () => {
@@ -77,7 +104,7 @@ test('resolveRouteSeo supports all institutional bilingual routes', () => {
   const coverageZh = resolveRouteSeo({ pathname: '/coverage', lang: 'zh', origin: ORIGIN });
   const equipmentZh = resolveRouteSeo({ pathname: '/equipment', lang: 'zh', origin: ORIGIN });
   const pressEn = resolveRouteSeo({ pathname: '/press', lang: 'en', origin: ORIGIN });
-  const joinEn = resolveRouteSeo({ pathname: '/join', lang: 'en', origin: ORIGIN });
+  const contactEn = resolveRouteSeo({ pathname: '/contact', lang: 'en', origin: ORIGIN });
   const policiesZh = resolveRouteSeo({ pathname: '/policies', lang: 'zh', origin: ORIGIN });
 
   assert.match(aboutEn.title, /About PGPA/i);
@@ -85,7 +112,7 @@ test('resolveRouteSeo supports all institutional bilingual routes', () => {
   assert.match(coverageZh.title, /报道范围/);
   assert.match(equipmentZh.title, /影像器材/);
   assert.match(pressEn.title, /Press & Media/i);
-  assert.match(joinEn.title, /Join PGPA/i);
+  assert.match(contactEn.title, /Join & Contact PGPA/i);
   assert.match(policiesZh.title, /制度与合规/);
 });
 

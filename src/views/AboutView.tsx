@@ -61,7 +61,7 @@ export function AboutView({ lang }: AboutViewProps) {
       </section>
 
       {/* 1. Official Introduction & Institutional Independence */}
-      <section id="overview" className="scroll-mt-20 border-b border-[#E2E8F0]">
+      <section id="overview" className="scroll-mt-24 border-b border-[#E2E8F0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid grid-cols-1 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-4 space-y-3">
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#00B4D8] font-semibold">
@@ -108,8 +108,8 @@ export function AboutView({ lang }: AboutViewProps) {
                   </p>
                   <p className="text-[#475569]">
                     {lang === 'zh'
-                      ? '独立发布完整体育赛事新闻报道、现场照片图集、人物采访与纪实影视作品。'
-                      : 'Dedicated journalism platform publishing full articles, match reports, photo galleries, interviews, and documentary visual stories.'}
+                      ? '独立发布完整体育赛事新闻报道、现场照片图集与视觉专题。'
+                      : 'Dedicated journalism platform publishing full articles, match reports, photo galleries, and visual stories.'}
                   </p>
                   <a
                     href={EXTERNAL_LINKS.pgNewsUrl}
@@ -128,7 +128,7 @@ export function AboutView({ lang }: AboutViewProps) {
       </section>
 
       {/* 2. Mission & History + Legal Standing Disclosures */}
-      <section id="mission" className="scroll-mt-20 bg-[#F8FAFC] border-b border-[#E2E8F0]">
+      <section id="mission" className="scroll-mt-24 bg-[#F8FAFC] border-b border-[#E2E8F0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid grid-cols-1 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-6 space-y-4">
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#00B4D8] font-semibold">
@@ -167,7 +167,7 @@ export function AboutView({ lang }: AboutViewProps) {
       </section>
 
       {/* 3. Leadership & Team */}
-      <section id="leadership" className="scroll-mt-20 border-b border-[#E2E8F0]">
+      <section id="leadership" className="scroll-mt-24 border-b border-[#E2E8F0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-10">
           <div className="max-w-3xl space-y-2">
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#00B4D8] font-semibold">
@@ -238,7 +238,7 @@ export function AboutView({ lang }: AboutViewProps) {
               </div>
               <div>
                 <Link
-                  to="/join"
+                  to="/contact#join"
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-[#0B1F3F] text-white text-sm font-semibold hover:bg-[#132E5B] transition-colors"
                 >
                   <span>{lang === 'zh' ? '查看开放岗位并申请加入' : 'View Open Roles & Apply'}</span>
@@ -251,7 +251,7 @@ export function AboutView({ lang }: AboutViewProps) {
       </section>
 
       {/* 4. Governance & 6-Department Organizational Structure */}
-      <section id="governance" className="scroll-mt-20 bg-[#F8FAFC] border-b border-[#E2E8F0]">
+      <section id="governance" className="scroll-mt-24 bg-[#F8FAFC] border-b border-[#E2E8F0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-12">
           {/* Governance Tier */}
           <div className="space-y-6">
@@ -305,7 +305,7 @@ export function AboutView({ lang }: AboutViewProps) {
           </div>
 
           {/* 6 Departments */}
-          <div id="departments" className="scroll-mt-20 space-y-6">
+          <div id="departments" className="scroll-mt-24 space-y-6">
             <div className="max-w-3xl space-y-2">
               <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#00B4D8] font-semibold">
                 {lang === 'zh' ? '06 · 六大核心职能部门' : '06 · ORGANIZATIONAL DEPARTMENTS'}
@@ -359,7 +359,7 @@ export function AboutView({ lang }: AboutViewProps) {
       </section>
 
       {/* 5. Editorial Standards Summary + Contact Links */}
-      <section id="standards" className="scroll-mt-20 bg-white">
+      <section id="standards" className="scroll-mt-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-7 space-y-4">
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#00B4D8] font-semibold">

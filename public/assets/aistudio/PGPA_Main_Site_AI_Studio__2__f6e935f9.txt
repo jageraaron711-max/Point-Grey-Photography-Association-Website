@@ -1,0 +1,48 @@
+请在现有 Point Grey Photography Association（PGPA）协会主站项目中直接改代码并提供预览。主站为 https://pgpa.netlify.app/ ，新闻站为 https://pgpavisualnewsroom.netlify.app/ 。本轮修改范围只限协会主站。保留当前 Netlify 项目、双语、主题、标志、已核实的摄影署名、招募、活动与制度页面。不要创建第三套新闻内容库，不要改写新闻站、替我公开发布、发邮件、提交表单或启用付费服务。
+
+定位与优先级
+
+主站向访客回答三个问题。在哪里看 PGPA 的原创作品？如何邀请报道或核实摄影师委派？如何加入或报名？保留可独立分享的内页，主页只展示最有用的入口。按当前项目和实际部署方式核实下面的现象，已修的补测试即可。
+
+第一步  先修可分享性
+
+2026 年 12 月 21 日浏览器复查时，首页内点击 /press、/join、/activities、/contact 可以打开，但新标签直接打开这些路径会进入 Netlify Page not found。/work/bc-lions-vs-redblacks-bc-place 从首页进入后刷新也出现同一问题。这是发布前优先级最高的缺陷。
+
+• 确认框架、构建命令、发布目录、路由表、现有 _redirects 或 netlify.toml，排除无效规则、冲突及文件未进入发布目录等原因。优先生成每个有效路由的静态 HTML，或从实际路由表和作品 slug 生成对应的 200 rewrite，保留未知路径的真实 404。如果项目使用单页应用兜底，则处理未知地址并说明实际 HTTP 状态差异。禁止把所有链接 301 或 302 跳回首页。保留现有静态资源、API 及独立页面优先级。
+• 测试首页导航、新标签直达、复制链接、浏览器刷新、后退、带锚点的深链。包括 /press#media-kit、/press#masthead、/press#media-relations、/policies#safeguarding、/about#leadership、/coverage、各 /work/ 路径及实际中文路径。确认锚点落在正确区块，固定页头不能遮挡标题。检查作品页 Back to Press & Archive 指向的 /press#archive 是否有真实目标。若没有目标则指向正确的作品列表。
+• 官网说明可参考
+https://docs.netlify.com/resources/troubleshooting/page-not-found-error-guide/
+https://docs.netlify.com/manage/routing/redirects/rewrites-proxies/
+
+第二步  缩短首页
+
+如果附有 PGPA_Main_Site.png，按示意图实现首屏和推荐区层级，使用项目内获得许可的原照片和当前 Logo。示意图仅供排版参考，不可用整张截图作背景。没有图中某张照片就用本项目已获准的照片，不能自行下载、生成或虚构赛事现场。
+
+• 桌面端在空间充足时直接展示 About、Activities、Join PGPA、Press & Media、Contact、双语切换和主题。窄屏使用可键盘访问的折叠菜单。首页保留深蓝色与衬线标题。可用左右分栏，把文字和照片主体分开。手机优先展示一张好照片，避免过多叠字、自动轮播和冗余按钮。
+• 首屏用协会全称，配一句准确自然的简介。英文建议 “We’re a youth-led team covering sports, campus life and supporter culture across Metro Vancouver.” 中文建议“我们是扎根大温哥华的青年摄影与报道团队，记录体育赛事、校园生活和球迷文化。” 两个主要入口为 Visit Visual Newsroom 和 Join PGPA。
+• 紧接一条深蓝的媒体联络区，写清可核实采访委派、邀请报道、联系编辑。Selected Coverage 直达新闻站代表作，Press & Media 直达本项目 /press。在 390×844 常规字体下，尽量在首屏看到这三种用途，绝不锁定高度、压缩字距或截断内容。
+• 下方仅放三条不同的真实作品，分别直接进入对应文章。可再展示一场已确认且未过期的活动及一个加入入口。页脚保留 About、Contact、政策、版权、更正与青年保护。英文首页目前实测约 13,849 CSS px，常规字号下目标为约 3 至 4 屏。允许文字缩放、长译文自然撑开。
+• 将完整部门图、治理框架、注册进度、八项制度、器材流程、全部球队清单移回相应内页。首页不列空缺负责人。简述青年主导与独立性，保留注册筹备中以及与学校的真实关系，未经确认不能自称已注册的慈善机构、学校代表或球队官方合作媒体。
+• PGPA Films 上线且有审核通过的公开作品后再显示独立入口。同步更新 Press 页现有 “all ... documentary films publish on ... Visual Newsroom” 等描述。未上线时不创建无效链接或样片播放按钮。
+
+第三步  修正两站跳转
+
+现有三条 Read on Newsroom 和 Coverage 页多个球队入口都指向新闻站首页。建立可维护的逐篇映射。选文、标题、封面、原作者、时间和实际内容需匹配。旧作品没有对应新闻稿时，仅链接站内已有作品详情，或换成另一篇真实可用的新闻稿。禁止将一场比赛链接到另一场比赛。主站不必复制完整图集。以下是备选的真实地址，生成预览前还要检查可用性。
+
+代表作 https://pgpavisualnewsroom.netlify.app/selected-coverage/
+Vancouver Rise FC https://pgpavisualnewsroom.netlify.app/sports/2026-11-01-vancouver-rise-montreal-roses
+Vancouver FC https://pgpavisualnewsroom.netlify.app/sports/2026-09-23-vancouver-fc-inter-toronto-3-3
+Vancouver Canadians https://pgpavisualnewsroom.netlify.app/sports/2026-09-09-vancouver-canadians-eugene-game-2
+球迷游行 https://pgpavisualnewsroom.netlify.app/sports/whitecaps-playoff-march-granville-homer-amber-hao
+BC Lions 图集 https://pgpavisualnewsroom.netlify.app/sports/bc-lions-ottawa-redblacks-bc-place
+球迷专题 https://pgpavisualnewsroom.netlify.app/supporters/vancouver-southsiders
+
+在报道范围页优先显示已刊作品，球队入口优先指向 /sports?team=vancouver-canadians、/sports?team=vancouver-rise-fc、/sports?team=vancouver-fc 及已有 BC Lions 档案。把潜在选题和已报道项目分开。球迷游行清楚写明是在场外拍摄。个人以往作品、PGPA 正式委派和其他机构委派须区分，不能从照片推断入场许可或委派归属。跨站语言链接使用经过核实的实际地址。
+
+第四步  让主站值得信任
+
+• Press 页面第一屏放实际负责人、可复制的公共工作邮箱、三篇样稿和核实委派的说明。现有网页资料足够时直接使用网页 Media Kit。没有 PDF 就去掉 PDF Media Kit Pending Final Upload，保留邮件索取资料的选项。审核未完成的机构政策仍须标注草案状态。仅在确有依据且允许公布时使用 Verified 或 Confirmed Partner。
+• 用统一配置管理已核准的公开工作联系渠道。减少公开个人邮箱，特别是青年成员的个人地址。个人联系方式未确认可公开时，不向前端打包。仍需由负责人提供真实可用的协会邮箱，不能编造。Join 当前让申请人发给负责人，而 Contact 将招募分给另一工作窗口，请统一收件人或说明分工。保留邮件草稿、复制地址与更正入口，不能伪造发送成功。公开会员群二维码改为审核后邀请。核实 Instagram 的学校社团名称与协会的实际关系，准确标注。
+• 已过期的 2026-12-14 Winter Coastal Light 在检查时仍为 Upcoming 且可报名。按 America/Vancouver 时间和活动截止时间自动关闭已过期 RSVP。已过日期但尚未确认是否举办的项可归入 Past 或报名结束，不自动认定 Completed。取消、延期和人工状态应优先。确认 2027-01-18 与 2027-02-07 两场安排真实后再展示开放报名。
+• 整理两站编辑核对表。主站对 BC Lions 对 Ottawa 写了 2026-10-09，新闻站图集仍显示 Archive。核对摄影师拍摄记录、委派材料和署名后才同步。活动日期、拍摄日期、网页首发日期分别处理。主站 Contact 与新闻站的公开编辑邮箱状态待统一。新闻站 About、Contact 和页脚应补协会主站回链，这些请列为跨项目待办，不能声称已修改。
+• 提供中英文可访问性检查、键盘焦点、合理图片尺寸和加载策略。测试 320、390、768、1024、1440px，检查日间与夜间模式。交付改动文件清单、生成后的路由和跳转测试表、手机和电脑预览、实际构建与测试结果、需编辑确认的信息。若只有本地预览，明确标记 Netlify 真实直达验证仍待完成。

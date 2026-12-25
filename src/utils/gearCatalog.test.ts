@@ -302,8 +302,8 @@ test('validateGearRequest and formatGearRequestSummary include payment & recipie
   assert.ok(bad.errors.dates);
 
   const validInput = {
-    borrowerName: 'Justin Zhang',
-    borrowerEmail: 'justin930408@gmail.com',
+    borrowerName: 'Alex Chen',
+    borrowerEmail: 'member@example.org',
     borrowerRole: 'member' as const,
     paymentMethod: 'wechat' as const,
     startDate: '2026-12-05',
